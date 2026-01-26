@@ -37,32 +37,21 @@ const protectedRoutes: ProtectedRoutesConfig = {
 };
 
 // Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+// add import
+import { VT323, Geist, Geist_Mono } from "next/font/google";
 
-const heading = Geist({
+// use VT323 for headings
+const heading = VT323({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
-const body = Geist({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const label = Geist({
-  variable: "--font-label",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const code = Geist_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  display: "swap",
-});
+// keep body/label/code as-is (Geist, Geist_Mono)
+const body = Geist({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+const label = Geist({ variable: "--font-label", subsets: ["latin"], display: "swap" });
+const code  = Geist_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
 
 const fonts: FontsConfig = {
   heading: heading,
@@ -82,7 +71,7 @@ const style: StyleConfig = {
   border: "playful", // rounded | playful | conservative
   surface: "translucent", // filled | translucent
   transition: "all", // all | micro | macro
-  scaling: "100", // 90 | 95 | 100 | 105 | 110
+  scaling: "90", // 90 | 95 | 100 | 105 | 110
 };
 
 const dataStyle: DataStyleConfig = {
