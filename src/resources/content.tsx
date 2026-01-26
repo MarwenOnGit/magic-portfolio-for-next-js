@@ -2,18 +2,19 @@ import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Marwen",
-  lastName: "Ben Hmed",
-  name: `Marwen Ben Hmed`,
-  role: "Cybersecurity Enthusiast/Software Engineering Student",
+  firstName: "m0rgxn",
+  lastName: "",
+  name: `m0rgxn`,
+  role: "Cybersecurity Enthusiast/Software Engineering Student @ENIT",
   avatar: "/images/dexterlove.jpg",
   email: "marwenbenahmed89@gmail.com",
   location: "Africa/Tunis", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "French", "Arabic"], // optional: Leave the array empty if you don't want to display languages
+  languages: ["English", "French", "Arabic"],
+   // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: <>My weekly newsletter about creativity and engineering</>,
 };
@@ -40,12 +41,7 @@ const social: Social = [
     link: "https://www.instagram.com/once_ui/",
     essential: false,
   },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
-    essential: true,
-  },
+  
   {
     name: "Email",
     icon: "email",
@@ -94,7 +90,7 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
+    display: false,
     link: "https://cal.com",
   },
   intro: {
@@ -102,15 +98,13 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Selene is a Jakarta-based design engineer with a passion for transforming complex challenges
-        into simple, elegant design solutions. Her work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        I am a passionate cybersecurity enthusiast and a dedicated software engineering student. My journey in the tech world has been driven by a deep curiosity for understanding how systems work and a strong desire to create secure and efficient solutions. I thrive on challenges that allow me to apply my knowledge and skills to protect digital assets and contribute to the advancement of technology. I am currently ranked top 9 in Tunisia in HackTheBox. 
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
-    title: "Work Experience",
+    display: false, // set to false to hide this section
+    title: "Current Projects",
     experiences: [
       {
         company: "FLY",
@@ -159,13 +153,10 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
+        name: "Internation Engineering School of Tunis",
+        description: <>Studying software engineering.</>,
       },
-      {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
-      },
+      
     ],
   },
   technical: {
@@ -173,50 +164,34 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Figma",
+        title: "Web & Active Directory Penetration Testing",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>Currently focusing on AD penetration testing through HackTheBox active machines, which can be engaging and very well put-together just like real world infrastructures. I also focus on publishing writeups for the labs that I find the most enjoyable and challenging.</>
         ),
         tags: [
           {
-            name: "Figma",
-            icon: "figma",
+            name: "HackTheBox",
+            icon: "hackthebox",
           },
         ],
         // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        title: "Next.js",
+        title: "Red Teaming",
         description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
+          <>Currently working on building a cloud infrastructure for an Evilginx phishing campaign tools like terraform and ansible to make deployment easier. You can check the project on my Github.</>
         ),
         tags: [
           {
-            name: "JavaScript",
-            icon: "javascript",
+            name: "Terraform",
+            icon: "terraform",
           },
           {
-            name: "Next.js",
-            icon: "nextjs",
+            name: "Ansible",
+            icon: "ansible",
           },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
+    
         ],
         // optional: leave the array empty if you don't want to display images
         images: [

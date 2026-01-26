@@ -1,6 +1,5 @@
 import { IconType } from "react-icons";
-
-import {
+  import {
   HiArrowUpRight,
   HiOutlineLink,
   HiArrowTopRightOnSquare,
@@ -27,9 +26,13 @@ import {
   SiNextdotjs,
   SiFigma,
   SiSupabase,
+  SiHackthebox,
+  SiAnsible,
+  SiTerraform,
 } from "react-icons/si";
 
 import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import { Annapurna_SIL } from "next/font/google";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
@@ -64,6 +67,9 @@ export const iconLibrary: Record<string, IconType> = {
   reddit: FaReddit,
   telegram: FaTelegram,
   instagram: FaInstagram,
+  hackthebox: SiHackthebox,
+  terraform: SiTerraform,
+  ansible: SiAnsible, 
 };
 
 export type IconLibrary = typeof iconLibrary;
