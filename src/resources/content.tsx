@@ -56,9 +56,9 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Ethical hacker exploring the intersection of cybersecurity and software engineering</>,
   featured: {
-    display: true,
+    display: false,
     title: (
       <Row gap="12" vertical="center">
         <strong className="ml-4">Once UI</strong>{" "}
@@ -72,7 +72,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Selene, a design engineer at <Text as="span" size="xl" weight="strong">ONCE UI</Text>, where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      I'm Marwen, a software engineering student at <Text as="span" size="xl" weight="strong">ENIT</Text>, I was always intrigued by complicated systems and getting a deep understanding of how everything works. That's where the ethical hacking journey has begun.  
     </>
   ),
 };
@@ -203,7 +203,7 @@ const about: About = {
 
 const blog: Blog = {
   path: "/blog",
-  label: "Blog",
+  label: "Writeups",
   title: "Writeups",
   description: `Capture box walkthroughs and security notes by ${person.name}`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
@@ -212,8 +212,8 @@ const blog: Blog = {
 
 const work: Work = {
   path: "/work",
-  label: "Work",
-  title: `Projects – ${person.name}`,
+  label: "Notes",
+  title: `Notes – ${person.name}`,
   description: `Design and dev projects by ${person.name}`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
