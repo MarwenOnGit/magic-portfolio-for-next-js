@@ -72,7 +72,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Marwen, a software engineering student at <Text as="span" size="xl" weight="strong">ENIT</Text>, I was always intrigued by complicated systems and getting a deep understanding of how everything works. That's where the ethical hacking journey has begun.  
+      I'm Marwen, a software engineering student @ <Text as="span" size="xl" weight="strong">ENIT</Text>, I was always intrigued by complicated systems and getting a deep understanding of how everything works. That's where the ethical hacking journey has begun.  
     </>
   ),
 };
