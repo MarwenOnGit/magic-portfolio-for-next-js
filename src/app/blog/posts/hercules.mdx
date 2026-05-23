@@ -92,16 +92,13 @@ Service Info: Host: DC; OS: Windows; CPE: cpe:/o:microsoft:windows
 
 ### HTTP & HTTPS
 
-I wanted to figure out what is the backend was running exactly, but I wasn't successful, I wanted to see what kind of ASP.NET framework it used.
-The application turned out to be running `ASP.NET`.
+The server appeared to be running ASP.NET on an IIS webserver.
 
 ![Pasted image 20260220132909.png](/images/projects/hercules/Pasted%20image%2020260220132909.png)
 
 #### Foothold
 
-The web application had a login form that I managed to fuzz, I noticed that there was a regex filter that prevents the user from performing LDAP injection, I tried to remove the html attribute that scanned the user input, but it didn't make any difference, so there must be a safety measure as well server side.
-The login form had SSO which stands for Single Sign On, which might indicate that the login is linked to the Active Directory Environment.
-I should point out also that the Login page was using WIndows Forms Authentication.
+I managed to fuzz a login portal, and looked through the HTML content of the page. There was a regex filter on the HTML code that was sanatizing the user input and preventing LDAP injection, I tried to remove the attribute and try to inject but no help, so there must have been a filter on the server side that was preventing that as well. 
 
 ![Pasted image 20260218222952.png](/images/projects/hercules/Pasted%20image%2020260218222952.png)
 
@@ -118,7 +115,7 @@ Here is the HTML code that stood up in recon:
  ```
 
 After playing with the request for a while and trying different LDAP injection techniques,in burp and getting, I got this one error that seemed interesting.
-The username in the screenshot below is just `a*` URL encoded.
+The username in the screenshot below is just `a*` double-URL encoded.
 
 ![Pasted image 20260218211643.png](/images/projects/hercules/Pasted%20image%2020260218211643.png)
 However, there is a CRSF token in place which is `__RequestVerificationToken` it's the default Anti-CSRF protection built into Microsoft's ASP.NET framework. This would make scripting a little harder since we have to fetch a new token every time we make a request(Ideally).
@@ -814,7 +811,7 @@ This description appears to be a temporary password kept in the user object, we 
 change*th1s_p@ssw()rd!!
 ```
 
-#### Password Spraying against list
+#### Password Spraying
 I immediately synced the time for kerberos since NTLM authenticated was disabled on this box, and generated a kerberos config file with netexec and sprayed the password on the users list that we gathered.
 I got a hit back:
 
@@ -840,7 +837,7 @@ ken.w:change*th1s_p@ssw()rd!!
 ```
 
 I tried to enumerate SMB, but the user wasn't able to access it, not even list the shares. I also ran bloodhound at this point and same thing.
-I logged into the website with the credentials and looked through some mails that were sent to the user.
+I logged into the website with the credentials and looked through some mails that stood up.
 
 ![Pasted image 20260219205915.png](/images/projects/hercules/Pasted%20image%2020260219205915.png)
 ## User
@@ -853,14 +850,14 @@ I thought with the leaked machine code we can get remote code execution on the b
 The web application ran pure ASP.NET MVC most probably and it didn't use the `VIEWSTATE` plugin that we can exploit with deserialization attack to get a reverse shell.
 I managed to break the authentication of the application and I used this github repo, https://github.com/liquidsec/aspnetCryptTools.
 I ran the project in my Windows VM with visual studio and generated two binaries for decryption and encryption of session cookies.
-This is the decrypted session cookie of the user ken.w
+This is the decrypted session cookie of the user `ken.w`
 
 ![Pasted image 20260220205626.png](/images/projects/hercules/Pasted%20image%2020260220205626.png)
 
 I then tried to forge a session cookie for the user `web_admin`.
  
 I changed up the code from the repo a little since it had some syntax problems, nothing too serious though. The code for the Decryptor code was working correctly but the Encryptor had some issues.
-Here is my version of the Encryptor
+Here is my version of the Encryptor.
 
 ```csharp
 using System;

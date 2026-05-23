@@ -1,7 +1,7 @@
 
 
 ![[Pasted image 20260227000007.png]]
-# Machine overview
+## Machine overview
 
 This machine was really complex as it required deep knowledge in a lot of fields such as : Advanced and very Specific web exploitation techniques, exploitation of .NET exploitation, DACL abuse, Kerberos Resource Based  Delegation SPN-less attacks, ADCS abuse, deep active directory enumeration and a lot of custom scripting. We are given the IP of a domain controller within Active Directory that had a web application running, directory/file fuzzing revealed a login form that was using SSO synced with the active directory database, I identified blind LDAP injection that lead to getting a domain user list through brute force, and using that same foothold we can also bruteforce attributes in the user object, revealed a password in the description of a user, password spray lead to valid credentials to the web app and the domain, found a file read vulnerability in a file download utility in the web app and read web.config which leaked machine keys,  priv esc in the web app, unlocked a file upload utility that accepted odt file format, uploaded a weaponized odt file that allowed for NTLMv2 hash capture due to using outdated libroffice version , cracked the hash and ran bloodhound to find out that the user we captured had GenericWrite over a bunch of users, shadow credentials attack on all the users and DACL enumeration leads to finding an overprivileged user, that allowed me to add the user auditor that can WINRM to the box in the OU that the user who's hash we captured can perform shadow credentials attack, and at that point got a shell on the box.
 ## Nmap
