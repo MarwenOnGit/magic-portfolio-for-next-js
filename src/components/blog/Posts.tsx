@@ -8,6 +8,7 @@ interface PostsProps {
   thumbnail?: boolean;
   direction?: "row" | "column";
   exclude?: string[];
+  filterTag?: string;
 }
 
 export function Posts({
@@ -16,6 +17,7 @@ export function Posts({
   thumbnail = false,
   exclude = [],
   direction,
+  filterTag,
 }: PostsProps) {
   let allBlogs = getPosts(["src", "app", "blog", "posts"]);
 
@@ -28,9 +30,17 @@ export function Posts({
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
+  let filtered = sortedBlogs;
+  if (filterTag) {
+    filtered = filtered.filter((post) => {
+      const tag = post.metadata.tag;
+      return tag === filterTag || (Array.isArray(tag) && tag.includes(filterTag));
+    });
+  }
+
   const displayedBlogs = range
-    ? sortedBlogs.slice(range[0] - 1, range.length === 2 ? range[1] : sortedBlogs.length)
-    : sortedBlogs;
+    ? filtered.slice(range[0] - 1, range.length === 2 ? range[1] : filtered.length)
+    : filtered;
 
   return (
     <>
