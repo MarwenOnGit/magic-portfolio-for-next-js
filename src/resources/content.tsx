@@ -1,11 +1,11 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
+import { Line, Row, SmartLink, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "m0rgxn",
   lastName: "",
   name: `m0rgxn`,
-  role: "Cybersecurity Enthusiast/Software Engineering Student @ENIT",
+  role: "Junior Penetration Tester",
   avatar: "/images/dexterlove.jpg",
   email: "marwenbenahmed89@gmail.com",
   location: "Africa/Tunis", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
@@ -41,7 +41,6 @@ const social: Social = [
     link: "https://www.instagram.com/once_ui/",
     essential: false,
   },
-  
   {
     name: "Email",
     icon: "email",
@@ -50,13 +49,20 @@ const social: Social = [
   },
 ];
 
+const homeHeadlineText =
+  "Junior penetration tester breaking Active Directory, web apps, and Azure for a living";
+
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Ethical hacker exploring the intersection of cybersecurity and software engineering</>,
+  headline: (
+    <span className="glitch" data-text={homeHeadlineText}>
+      {homeHeadlineText}
+    </span>
+  ),
   featured: {
     display: false,
     title: (
@@ -72,7 +78,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Marwen, a software engineering student @ <Text as="span" size="xl" weight="strong">ENIT</Text>, I was always intrigued by complicated systems and getting a deep understanding of how everything works. That's where the ethical hacking journey has begun.  
+      I'm Marouan, an engineering student @ <Text as="span" size="xl" weight="strong">ENIT</Text> specializing in offensive security. Currently ranked Top 5 nationally on HackTheBox, I enjoy tearing apart complex systems and turning what I find into practical offensive tooling.
     </>
   ),
 };
@@ -97,66 +103,32 @@ const about: About = {
     display: true,
     title: "Introduction",
     description: (
-      <>
-        I am a passionate cybersecurity enthusiast and a dedicated software engineering student. My journey in the tech world has been driven by a deep curiosity for understanding how systems work and a strong desire to create secure and efficient solutions. I thrive on challenges that allow me to apply my knowledge and skills to protect digital assets and contribute to the advancement of technology. I am currently ranked top 9 in Tunisia in HackTheBox. 
-      </>
+      <Text as="span">
+        I am a passionate cybersecurity enthusiast and a dedicated software engineering student. My journey in the tech world has been driven by a deep curiosity for understanding how systems work and a strong desire to create secure and efficient solutions. I thrive on challenges that allow me to apply my knowledge and skills to protect digital assets and contribute to the advancement of technology. I am currently ranked <Text as="span" weight="strong">Top 5 in Tunisia on HackTheBox</Text>. You can find my full CV <SmartLink href="/files/marouan-ben-hmed-cv.pdf">here</SmartLink>.
+      </Text>
     ),
   },
   work: {
     display: false, // set to false to hide this section
-    title: "Current Projects",
-    experiences: [
-      {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
-        achievements: [
-          <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
-          </>,
-          <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
-          </>,
-        ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
-      },
-      {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
-        achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
-        ],
-        images: [],
-      },
-    ],
+    title: "Professional Experience",
+    experiences: [],
   },
   studies: {
     display: true, // set to false to hide this section
     title: "Studies",
     institutions: [
       {
-        name: "Internation Engineering School of Tunis",
-        description: <>Studying software engineering.</>,
+        name: "National Engineering School of Tunis (El Manar, Tunisia)",
+        description: (
+          <>Engineering Degree in Computer Science &mdash; Sept 2023 &ndash; present.</>
+        ),
       },
-      
+      {
+        name: "Preparatory Institute for Engineering Studies El Manar (El Manar, Tunisia)",
+        description: (
+          <>Preparatory Studies for Engineering in Physics and Technology &mdash; Sept 2020 &ndash; Jul 2023. Ranked top 8% in the National Entrance Exam to Engineering Schools.</>
+        ),
+      },
     ],
   },
   technical: {
@@ -166,36 +138,37 @@ const about: About = {
       {
         title: "Web & Active Directory Penetration Testing",
         description: (
-          <>Currently focusing on AD penetration testing through HackTheBox active machines, which can be engaging and very well put-together just like real world infrastructures. I also focus on publishing writeups for the labs that I find the most enjoyable and challenging.</>
+          <>Currently focusing on AD and web application penetration testing through HackTheBox active machines, ranked Top 5 nationally with 70+ machines solved. I publish writeups for the labs I find most enjoyable and challenging while preparing for the CPTS certification.</>
         ),
         tags: [
-          {
-            name: "HackTheBox",
-            icon: "hackthebox",
-          },
+          { name: "HackTheBox", icon: "hackthebox" },
+          { name: "Burp Suite", icon: "burpsuite" },
+          { name: "Nmap" },
         ],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Red Teaming",
         description: (
-          <>Currently working on building a cloud infrastructure for an Evilginx phishing campaign tools like terraform and ansible to make deployment easier. You can check the project on my Github.</>
+          <>Building out red team infrastructure on AWS &mdash; C2 frameworks, redirectors, and OPSEC-safe tooling &mdash; to simulate lateral movement and privilege escalation across hybrid Active Directory / EntraID environments.</>
         ),
         tags: [
-          {
-            name: "Terraform",
-            icon: "terraform",
-          },
-          {
-            name: "Ansible",
-            icon: "ansible",
-          },
-    
+          { name: "AWS", icon: "aws" },
+          { name: "Terraform", icon: "terraform" },
+          { name: "Ansible", icon: "ansible" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-         ],
+        images: [],
+      },
+      {
+        title: "AI for Security",
+        description: (
+          <>Experience building NLP models and data pipelines, which I'm now applying toward AI-assisted security tooling &mdash; from automating recon and log triage to experimenting with LLMs for vulnerability analysis.</>
+        ),
+        tags: [
+          { name: "Python", icon: "python" },
+          { name: "NLP" },
+        ],
+        images: [],
       },
     ],
   },

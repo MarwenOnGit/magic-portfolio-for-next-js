@@ -13,12 +13,13 @@ interface PostProps {
 export default function Post({ post, thumbnail, direction }: PostProps) {
   return (
     <Card
+      className="hud-card"
       fillWidth
       key={post.slug}
       href={`/blog/${post.slug}`}
       transition="micro-medium"
       direction={direction}
-      border="transparent"
+      border="neutral-alpha-weak"
       background="transparent"
       padding="4"
       radius="l-4"
@@ -52,8 +53,12 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
             {post.metadata.title}
           </Text>
           {post.metadata.tag && (
-            <Text variant="label-strong-s" onBackground="neutral-weak">
-              {post.metadata.tag}
+            <Text
+              className="hud-tag"
+              variant="label-strong-s"
+              onBackground="accent-medium"
+            >
+              [{post.metadata.tag}]
             </Text>
           )}
         </Column>

@@ -52,7 +52,7 @@ export default async function RootLayout({
               (function() {
                 try {
                   const root = document.documentElement;
-                  const defaultTheme = 'system';
+                  const defaultTheme = '${style.theme}';
                   
                   // Set defaults from config
                   const config = ${JSON.stringify({
@@ -81,8 +81,8 @@ export default async function RootLayout({
                     return themeValue;
                   };
                   
-                  // Apply saved theme
-                  const savedTheme = localStorage.getItem('data-theme');
+                  // Apply saved theme (fall back to the configured default, not raw system pref)
+                  const savedTheme = localStorage.getItem('data-theme') || defaultTheme;
                   const resolvedTheme = resolveTheme(savedTheme);
                   root.setAttribute('data-theme', resolvedTheme);
                   

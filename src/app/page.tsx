@@ -53,7 +53,9 @@ export default function Home() {
               paddingLeft="12"
             >
               <Badge
+                className="hud-card hud-tag"
                 background="brand-alpha-weak"
+                border="brand-alpha-medium"
                 paddingX="12"
                 paddingY="4"
                 onBackground="neutral-strong"
@@ -71,7 +73,12 @@ export default function Home() {
             </Heading>
           </RevealFx>
           <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
+            <Text
+              wrap="balance"
+              onBackground="neutral-weak"
+              variant="heading-default-xl"
+              className="cursor-blink"
+            >
               {home.subline}
             </Text>
           </RevealFx>
@@ -111,7 +118,10 @@ export default function Home() {
           <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
             <Row flex={1} paddingLeft="l" paddingTop="24">
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                Latest from the blog
+                <Text onBackground="brand-medium" style={{ fontFamily: "var(--font-code)" }}>
+                  {"> "}
+                </Text>
+                Latest writeups
               </Heading>
             </Row>
             <Row flex={3} paddingX="20">

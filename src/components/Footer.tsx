@@ -30,6 +30,13 @@ export const Footer = () => {
             <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
           </Text>
         </Text>
+        <Text
+          variant="body-default-xs"
+          onBackground="neutral-weak"
+          style={{ fontFamily: "var(--font-code)" }}
+        >
+          [EOF]
+        </Text>
         <Row gap="16">
           {social.map(
             (item) =>

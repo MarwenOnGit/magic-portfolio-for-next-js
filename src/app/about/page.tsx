@@ -98,6 +98,12 @@ export default function About() {
               <Icon onBackground="accent-weak" name="globe" />
               {person.location}
             </Row>
+            <Row gap="8" vertical="center">
+              <span className="status-dot" />
+              <Text className="hud-tag" onBackground="brand-medium">
+                STATUS: ACTIVE
+              </Text>
+            </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8">
                 {person.languages.map((language, index) => (

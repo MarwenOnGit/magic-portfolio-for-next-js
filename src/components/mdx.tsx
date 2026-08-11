@@ -135,18 +135,36 @@ function createCodeBlock(props: any) {
     const label = language.charAt(0).toUpperCase() + language.slice(1);
 
     return (
-      <CodeBlock
+      <Column
         marginTop="8"
         marginBottom="16"
-        codes={[
-          {
-            code: children,
-            language,
-            label,
-          },
-        ]}
-        copyButton={true}
-      />
+        radius="m"
+        overflow="hidden"
+        border="neutral-alpha-medium"
+      >
+        <Row
+          vertical="center"
+          horizontal="between"
+          className="terminal-chrome-bar"
+        >
+          <span className="terminal-chrome-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span className="terminal-chrome-label">{label}</span>
+        </Row>
+        <CodeBlock
+          codes={[
+            {
+              code: children,
+              language,
+              label,
+            },
+          ]}
+          copyButton={true}
+        />
+      </Column>
     );
   }
 

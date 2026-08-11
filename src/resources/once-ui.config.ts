@@ -38,7 +38,7 @@ const protectedRoutes: ProtectedRoutesConfig = {
 
 // Import and set font for each variant
 // add import
-import { VT323, Geist, Geist_Mono } from "next/font/google";
+import { VT323, Inter, JetBrains_Mono } from "next/font/google";
 
 // use VT323 for headings
 const heading = VT323({
@@ -48,10 +48,10 @@ const heading = VT323({
   display: "swap",
 });
 
-// keep body/label/code as-is (Geist, Geist_Mono)
-const body = Geist({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const label = Geist({ variable: "--font-label", subsets: ["latin"], display: "swap" });
-const code  = Geist_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
+// body/label with Inter, code with JetBrains_Mono
+const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+const label = Inter({ variable: "--font-label", subsets: ["latin"], display: "swap" });
+const code  = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
 
 const fonts: FontsConfig = {
   heading: heading,
@@ -62,16 +62,16 @@ const fonts: FontsConfig = {
 
 // default customization applied to the HTML in the main layout.tsx
 const style: StyleConfig = {
-  theme: "system", // dark | light | system
-  neutral: "gray", // sand | gray | slate | custom
+  theme: "dark", // dark | light | system
+  neutral: "slate", // sand | gray | slate | custom
   brand: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   accent: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
-  solid: "contrast", // color | contrast
+  solid: "color", // color | contrast
   solidStyle: "flat", // flat | plastic
-  border: "playful", // rounded | playful | conservative
+  border: "conservative", // rounded | playful | conservative
   surface: "translucent", // filled | translucent
   transition: "all", // all | micro | macro
-  scaling: "90", // 90 | 95 | 100 | 105 | 110
+  scaling: "95", // 90 | 95 | 100 | 105 | 110
 };
 
 const dataStyle: DataStyleConfig = {
@@ -96,28 +96,28 @@ const effects: EffectsConfig = {
     radius: 100,
   },
   gradient: {
-    display: false,
-    opacity: 100,
+    display: true,
+    opacity: 60,
     x: 50,
-    y: 60,
+    y: 0,
     width: 100,
-    height: 50,
+    height: 60,
     tilt: 0,
-    colorStart: "accent-background-strong",
+    colorStart: "brand-background-strong",
     colorEnd: "page-background",
   },
   dots: {
     display: true,
-    opacity: 40,
+    opacity: 50,
     size: "2",
     color: "brand-background-strong",
   },
   grid: {
-    display: false,
-    opacity: 100,
-    color: "neutral-alpha-medium",
-    width: "0.25rem",
-    height: "0.25rem",
+    display: true,
+    opacity: 12,
+    color: "accent-alpha-weak",
+    width: "2rem",
+    height: "2rem",
   },
   lines: {
     display: false,

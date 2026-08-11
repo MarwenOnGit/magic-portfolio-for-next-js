@@ -31,7 +31,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   link,
 }) => {
   return (
-    <Column fillWidth gap="m">
+    <Column
+      className="hud-card"
+      fillWidth
+      gap="m"
+      border="neutral-alpha-weak"
+      radius="l-4"
+      padding="4"
+    >
       <Carousel
         sizes="(max-width: 960px) 100vw, 960px"
         items={images.map((image) => ({
@@ -69,7 +76,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={href}
                 >
-                  <Text variant="body-default-s">Read case study</Text>
+                  <Text className="hud-tag" variant="body-default-s" onBackground="accent-medium">
+                    [&gt;] Read case study
+                  </Text>
                 </SmartLink>
               )}
               {link && (
@@ -78,7 +87,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={link}
                 >
-                  <Text variant="body-default-s">View project</Text>
+                  <Text className="hud-tag" variant="body-default-s" onBackground="accent-medium">
+                    [↗] View project
+                  </Text>
                 </SmartLink>
               )}
             </Flex>

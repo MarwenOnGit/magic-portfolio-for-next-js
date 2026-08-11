@@ -1,0 +1,81 @@
+---
+title: "Azure Managed Identities: From Research to Implementation"
+summary: "Building an automated exploitation toolkit for Azure Managed Identity abuse. Technical deep-dive into the attack surface, implementation details, and the security implications of Azure's identity model."
+publishedAt: "2026-08-11"
+tag: "Azure Security"
+subtitle: "Lessons learned studying Azure identity and building tools for systematic exploitation"
+---
+
+## Context: Why Azure Caught My Attention
+
+I've spent the last year studying Active Directory exploitation and Red Team techniques, continuously tracking new CVEs and attack vectors as Windows Server versions evolve. Microsoft's engineering is impressive; they've made corporate infrastructure management dramatically easier to scale.
+
+In recent years, Microsoft extended this to hybrid environments by enabling synchronization between on-premises Active Directory and Azure tenants through three policies: Password Hash Synchronization, Pass-through Authentication, and Federation. This lets on-prem users access cloud services like Microsoft 365 and Azure. That hybrid bridge is where things get interesting.
+
+Azure immediately caught my attention because Entra ID resembles Active Directory so closely, yet the role model is fundamentally different. Azure RBAC roles are granular and scope-specific in ways that AD roles aren't. Digging into App Registrations, Enterprise Apps, and Managed Identities revealed an underdocumented attack surface with security defaults that seemed worth exploring.
+
+## App Registrations and Service Principals
+
+App Registrations present an enormous attack surface. Misconfigurations can lead to full tenant compromise, or worse, on-premises domain takeover if the hybrid sync is in place.
+
+An App Registration is how an application identifies itself to Entra ID. It's given specific permissions and privileges over other objects and services needed for the application to function. When you register an app, you assign it a unique identity, define the permission scope (what the service principal can do), decide who can authenticate to it, and attach credentials: client secrets or certificates.
+
+The App Registration is the definition; the service principal is the runtime. When an app is registered, a service principal is created in the cloud tenant as a user object that inherits the permissions defined for the app. It's essentially the cloud equivalent of a service account in Active Directory. Like AD service accounts, they can become over-privileged and require credential rotation and ongoing management.
+
+## Managed Identities: Service Accounts Without the Secrets
+
+Managed Identities are closer to Group Managed Service Accounts (gMSA) in Active Directory than to traditional service principals. gMSA were introduced to Active Directory to solve password management at scale: the Domain Controller automatically rotates the password, eliminating manual credential hygiene. Managed Identities apply the same philosophy to Azure.
+
+Rather than expecting developers to rotate service account credentials and implement all the security controls themselves, Azure infrastructure handles it automatically. You get a credential-less identity that applications can use to authenticate.
+
+![Managed Identity Compromise Surface](/images/projects/azure-managed-identities/compromise-surface.png)
+
+### Two Flavors with Different Risk Models
+
+Managed Identities come in two types, and the distinction matters more for the attack surface than it might initially appear.
+
+A system-assigned identity is created and bound to a single resource's lifecycle. It lives when the resource is created and dies when the resource is deleted, taking its role assignments with it. It's a 1:1 relationship: one identity, one resource, no sharing.
+
+A user-assigned identity, by contrast, is a standalone Azure object with its own lifecycle, independent of any resource. It can be attached to multiple resources at once. This is operationally convenient: instead of provisioning a new identity for every VM in a fleet, you create one "deployment pipeline" identity and attach it to all of them.
+
+Convenience comes with a cost. A user-assigned identity concentrates risk. If it's over-privileged or its host resource is compromised, that same identity, and all its permissions, are now exposed across every resource it's attached to, not just one. A system-assigned identity keeps the blast radius contained by design.
+
+### The IMDS Attack Path
+
+While Managed Identities improve security posture overall, the attack surface doesn't shrink. Implementation flaws can lead to full tenant compromise.
+
+Every Azure resource with a Managed Identity (VMs, Function Apps, Logic Apps, Automation Accounts) can request a token for that identity from the Instance Metadata Service at `169.254.169.254`. This is a link-local endpoint, theoretically reachable only by the resource itself. No credential is required to make the request. That's the whole point.
+
+But if an attacker gains code execution or request-forwarding capability on that resource, they inherit the Managed Identity's permissions instantly, with zero need to hunt for stored secrets.
+
+If an attacker has low privileges over Azure resources but those resources run with Managed Identities, they can leverage that access to obtain tokens scoped to whatever they need: Azure Resource Manager, Storage accounts, Key Vaults. A small misconfiguration becomes a privilege escalation or lateral movement vector.
+
+## Building the Tool
+
+I watched Karl Fossaen's DEFCON 32 talk on MicroBurst, which helped crystallize the problem space. Then I read the Team AXON research on Managed Identity exploitation, which tackled it directly and comprehensively.
+
+That research, combined with hands-on testing, led me to build a Python tool using the Azure SDK for systematic enumeration and exploitation of Managed Identities.
+
+### Workflow
+
+Authentication happens first via MSAL (supporting device code, interactive, and ROPC flows), with tokens cached for reuse across scopes.
+
+Enumeration starts at the subscription level and walks down to Resource Groups. The tool builds a tree of objects the authenticated user has any privilege over, annotating each with the specific privilege (Contributor, Reader, etc.). It filters to only show Resource Groups where the user has interesting privileges that could lead to Managed Identity compromise.
+
+At the Resource Group level, the tool queries every role assignment for the user. When it detects a Managed Identity, it investigates the identity's roles and the resources it controls.
+
+Exploitation extracts access tokens from resources carrying the Managed Identity. The extraction path depends on the resource type: VMs use RunCommand to hit IMDS, App Services use Kudu execution, Logic Apps use callbacks, Container Groups use exec endpoints. Each service exposes the identity differently.
+
+Post-exploitation uses the extracted token to enumerate what the Managed Identity can access and what capabilities it actually has. This reveals the real blast radius: not just the one compromised resource, but every resource group, subscription, and data plane the stolen identity touches.
+
+### Why Automation Matters
+
+Doing this manually is tedious and error-prone. Each resource type has a different extraction path, each requires different permissions from the compromised user, and understanding which RBAC roles actually enable exploitation requires deep knowledge of Azure's privilege model.
+
+The tool handles this complexity systematically. It answers the question: "If I have this level of access to this resource group, how far does Managed Identity abuse take me?" That's a question worth automating because the answer determines whether the attack is worth continuing.
+
+## Key Takeaways
+
+Managed Identities are a legitimate security improvement: credential-less authentication, automatic rotation, no secrets in code. But implementation flaws and misconfiguration can lead to catastrophic compromise. The attack surface is large and the path from initial access to tenant-wide exposure is often shorter than organizations realize.
+
+Understanding that path is what separates good security assessment from surface-level testing.

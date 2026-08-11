@@ -1,54 +1,227 @@
-/* :root {
-  /*
-  /* Example setup for custom colors */
-/* Generate at: https://once-ui.com/customize */
-/*
-  --scheme-brand-100: #08002f;
-  --scheme-brand-200:  #04025c;
-  --scheme-brand-300:  #1f398e;
-  --scheme-brand-400:  #3856ae;
-  --scheme-brand-500:  #5071cc;
-  --scheme-brand-600:  #6f94f1;
-  --scheme-brand-700:  #8db3ff;
-  --scheme-brand-800:  #b2dbff;
-  --scheme-brand-900:  #bfe8ff;
-  --scheme-brand-1000: #ccf6ff;
-  --scheme-brand-1100: #d2fcff;
-  --scheme-brand-1200: #d2fcff;
-  --scheme-brand-600-10: rgba(111,148,241,0.1);
-  --scheme-brand-600-30: rgba(111,148,241,0.3);
-  --scheme-brand-600-50: rgba(111,148,241,0.5);
+/* ==========================================================================
+   Cyberpunk / red-team HUD theme
+   Layered on top of Once UI's token system (--brand-*, --accent-*, --neutral-*).
+   Brand = cyan, Accent = red (see once-ui.config.ts). To restyle the base
+   palette, generate a scheme at https://once-ui.com/customize and paste the
+   --scheme-* variables below, then set brand/accent/neutral to "custom".
+   ========================================================================== */
 
-  --scheme-accent-100:  #030b10;
-  --scheme-accent-200:  #0d181d;
-  --scheme-accent-300:  #364248;
-  --scheme-accent-400:  #505d64;
-  --scheme-accent-500:  #69777e;
-  --scheme-accent-600:  #8a989f;
-  --scheme-accent-700:  #a8b7bf;
-  --scheme-accent-800:  #c8d7df;
-  --scheme-accent-900:  #d5e4ec;
-  --scheme-accent-1000: #e2f1f9;
-  --scheme-accent-1100: #e9f8ff;
-  --scheme-accent-1200: #efffff;
-  --scheme-accent-600-10: rgba(138,152,159,0.1);
-  --scheme-accent-600-30: rgba(138,152,159,0.3);
-  --scheme-accent-600-50: rgba(138,152,159,0.5);
+:root {
+  --glow-brand-sm: 0 0 6px var(--brand-solid-strong);
+  --glow-brand-md: 0 0 14px var(--brand-alpha-strong), 0 0 2px var(--brand-solid-strong);
+  --glow-brand-lg: 0 0 28px var(--brand-alpha-medium), 0 0 6px var(--brand-solid-strong);
+  --glow-accent-sm: 0 0 6px var(--accent-solid-strong);
+  --glow-accent-md: 0 0 14px var(--accent-alpha-strong), 0 0 2px var(--accent-solid-strong);
+}
 
-  --scheme-neutral-100:  #020b10;
-  --scheme-neutral-200:  #0b181d;
-  --scheme-neutral-300:  #344248;
-  --scheme-neutral-400:  #4f5d64;
-  --scheme-neutral-500:  #68777e;
-  --scheme-neutral-600:  #89989f;
-  --scheme-neutral-700:  #a7b7be;
-  --scheme-neutral-800:  #c7d7df;
-  --scheme-neutral-900:  #d4e4ec;
-  --scheme-neutral-1000: #e1f2f9;
-  --scheme-neutral-1100: #e7f8ff;
-  --scheme-neutral-1200: #eeffff;
-  --scheme-neutral-600-10: rgba(137,152,159,0.1);
-  --scheme-neutral-600-30: rgba(137,152,159,0.3);
-  --scheme-neutral-600-50: rgba(137,152,159,0.5);
-  /*
-}*/
+/* ---- global texture: faint CRT scanlines + slow flicker -------------------- */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  animation: scanline-flicker 6s linear infinite;
+}
+
+@keyframes scanline-flicker {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.5; }
+  92% { opacity: 0.2; }
+}
+
+/* ---- selection / scrollbar / focus ----------------------------------------- */
+
+::selection {
+  background: var(--brand-alpha-strong);
+  color: var(--brand-on-solid-strong);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-solid-medium) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-solid-medium);
+  border-radius: 0;
+  box-shadow: var(--glow-brand-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-solid-strong) !important;
+  outline-offset: 2px;
+  box-shadow: var(--glow-brand-md);
+}
+
+/* ---- glitch text ------------------------------------------------------------
+   Usage: <span className="glitch" data-text="SAME TEXT AS CHILDREN">TEXT</span>
+   The data-text attribute drives the ::before/::after duplicates. */
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  clip-path: inset(0 0 0 0);
+}
+
+.glitch::before {
+  color: var(--brand-solid-strong);
+  animation: glitch-shift-1 5s infinite linear;
+  z-index: -1;
+}
+
+.glitch::after {
+  color: var(--accent-solid-strong);
+  animation: glitch-shift-2 5s infinite linear;
+  z-index: -1;
+}
+
+@keyframes glitch-shift-1 {
+  0%, 93%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); opacity: 0; }
+  94% { transform: translate(-2px, 1px); clip-path: inset(10% 0 60% 0); opacity: 0.9; }
+  95% { transform: translate(2px, -1px); clip-path: inset(60% 0 10% 0); opacity: 0.9; }
+  96% { transform: translate(-1px, 0); clip-path: inset(30% 0 40% 0); opacity: 0.9; }
+  97% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes glitch-shift-2 {
+  0%, 91%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); opacity: 0; }
+  92% { transform: translate(2px, -1px); clip-path: inset(20% 0 50% 0); opacity: 0.9; }
+  93% { transform: translate(-2px, 1px); clip-path: inset(50% 0 20% 0); opacity: 0.9; }
+  94.5% { transform: translate(1px, 0); clip-path: inset(5% 0 70% 0); opacity: 0.9; }
+  96% { transform: translate(0, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after { animation: none; display: none; }
+  body::after { animation: none; opacity: 0.3; }
+}
+
+/* ---- blinking terminal cursor ---------------------------------------------- */
+
+.cursor-blink::after {
+  content: "\2588";
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--brand-solid-strong);
+  animation: cursor-blink 1s steps(1) infinite;
+  text-shadow: var(--glow-brand-sm);
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---- HUD status dot (Header "online" indicator) ---------------------------- */
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-solid-strong);
+  box-shadow: var(--glow-brand-sm);
+  flex-shrink: 0;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--brand-solid-strong);
+  animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---- HUD hover glow for cards/links ----------------------------------------- */
+
+.hud-card {
+  position: relative;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hud-card:hover {
+  box-shadow: var(--glow-brand-lg);
+  transform: translateY(-2px);
+}
+
+.hud-tag {
+  font-family: var(--font-code);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- terminal window chrome (used to wrap MDX code blocks) ----------------- */
+
+.terminal-chrome-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--static-space-8);
+  padding: var(--static-space-8) var(--static-space-12);
+  background: var(--neutral-background-strong);
+  border: 1px solid var(--neutral-alpha-medium);
+  border-bottom: none;
+}
+
+.terminal-chrome-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.terminal-chrome-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-chrome-dots span:nth-child(1) { background: var(--accent-solid-strong); box-shadow: var(--glow-accent-sm); }
+.terminal-chrome-dots span:nth-child(2) { background: #ffbd2e; }
+.terminal-chrome-dots span:nth-child(3) { background: var(--brand-solid-strong); box-shadow: var(--glow-brand-sm); }
+
+.terminal-chrome-label {
+  font-family: var(--font-code);
+  font-size: var(--font-size-body-s, 0.8125rem);
+  color: var(--neutral-on-background-weak);
+  letter-spacing: 0.03em;
+}
+
+/* ---- headings: tighter, wider tracking for the pixel/terminal display font -- */
+
+h1, h2, h3, .heading-tracking {
+  letter-spacing: 0.01em;
+}

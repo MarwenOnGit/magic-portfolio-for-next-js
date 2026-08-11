@@ -1,36 +1,110 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+/vendor
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
 
-# testing
-/coverage
-
-# next.js
+# Next.js
 /.next/
 /out/
+.next/
 
-# production
+# Build artifacts
 /build
+/dist
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
+# Testing
+/coverage
+.nyc_output
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
 .DS_Store
-*.pem
+.AppleDouble
+.LSOverride
+*.sublime-project
+*.sublime-workspace
+.editorconfig
+.vscode-settings.json
 
-# debug
+# OS specific
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Logging
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+lerna-debug.log*
+*.log
+logs/
 
-# local env files
-.env*.local
+# Temporary / Cache
+.cache
+.eslintcache
+.stylelintcache
+*.cache
+.parcel-cache
+.turbo
 
-# vercel
+# SSL certificates & secrets
+*.pem
+*.key
+*.cert
+*.crt
+.env.*.key
+secrets/
+private/
+
+# Vercel
 .vercel
+.env.production.local
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Turbo
+.turbo
+
+# Miscellaneous
+.npmrc
+.yarnrc.yml
+.pnpmfile.cjs
+
+# Security & scanning tools
+graphify-out/
+.trivy-cache/
+scan-results/
+
+# Development
+.claude/
+.claude.md
+*.local.json
+settings.local.json
+
+# Temporary downloads
+temp/
+tmp/
+.tmp/
