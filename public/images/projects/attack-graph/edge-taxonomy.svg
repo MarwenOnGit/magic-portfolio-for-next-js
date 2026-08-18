@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Helvetica, Arial, 'Segoe UI', system-ui, sans-serif">
+  <rect x="0.75" y="0.75" width="958.5" height="558.5" rx="6" fill="#ffffff" stroke="#dfe3e8" stroke-width="1.5"/>
+  <text x="32" y="42" fill="#374151" font-size="15" font-weight="700">Figure 2.</text>
+  <text x="105" y="42" fill="#374151" font-size="15">The five edge types</text>
+  <text x="32" y="62" fill="#6b7280" font-size="12.5">Each edge is a directed step, gated by a concrete RBAC precondition.</text>
+
+  <!-- column headers -->
+  <text x="48" y="102" fill="#9aa3af" font-size="11" font-weight="700" letter-spacing="0.6">EDGE</text>
+  <text x="300" y="102" fill="#9aa3af" font-size="11" font-weight="700" letter-spacing="0.6">FROM  →  TO</text>
+  <text x="620" y="102" fill="#9aa3af" font-size="11" font-weight="700" letter-spacing="0.6">PRECONDITION</text>
+  <line x1="32" y1="114" x2="928" y2="114" stroke="#cfd5db" stroke-width="1"/>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="32" y="130" width="4" height="60" fill="#b03a2e"/>
+    <text x="52" y="156" fill="#1f2933" font-size="14" font-weight="600">control-plane-execute</text>
+    <text x="52" y="178" fill="#6b7280" font-size="11.5">run code on a host you control</text>
+    <text x="300" y="156" fill="#374151" font-size="12">principal → compute resource</text>
+    <text x="300" y="178" fill="#9aa3af" font-size="10.5" font-family="ui-monospace, 'Courier New', monospace">RunCommand / Kudu / runbook</text>
+    <text x="620" y="156" fill="#b03a2e" font-size="11" font-family="ui-monospace, 'Courier New', monospace">Contributor, VM Contributor,</text>
+    <text x="620" y="173" fill="#b03a2e" font-size="11" font-family="ui-monospace, 'Courier New', monospace">Website/Logic App Contributor …</text>
+  </g>
+  <line x1="32" y1="204" x2="928" y2="204" stroke="#edf0f3" stroke-width="1"/>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="32" y="222" width="4" height="60" fill="#2e8b6f"/>
+    <text x="52" y="248" fill="#1f2933" font-size="14" font-weight="600">imds-token</text>
+    <text x="52" y="270" fill="#6b7280" font-size="11.5">steal the host's identity token</text>
+    <text x="300" y="248" fill="#374151" font-size="12">compute resource → managed identity</text>
+    <text x="300" y="270" fill="#9aa3af" font-size="10.5" font-family="ui-monospace, 'Courier New', monospace">GET 169.254.169.254</text>
+    <text x="620" y="256" fill="#2e8b6f" font-size="11">code execution on the host</text>
+  </g>
+  <line x1="32" y1="296" x2="928" y2="296" stroke="#edf0f3" stroke-width="1"/>
+
+  <!-- row 3 -->
+  <g>
+    <rect x="32" y="314" width="4" height="60" fill="#b03a2e"/>
+    <text x="52" y="340" fill="#1f2933" font-size="14" font-weight="600">identity-attach</text>
+    <text x="52" y="362" fill="#6b7280" font-size="11.5">attach a UAI to a host you control</text>
+    <text x="300" y="340" fill="#374151" font-size="12">principal → user-assigned identity</text>
+    <text x="300" y="362" fill="#9aa3af" font-size="10.5" font-family="ui-monospace, 'Courier New', monospace">write host + assign identity</text>
+    <text x="620" y="340" fill="#b03a2e" font-size="11" font-family="ui-monospace, 'Courier New', monospace">Managed Identity Operator</text>
+    <text x="620" y="357" fill="#b03a2e" font-size="11">+ a host-write role</text>
+  </g>
+  <line x1="32" y1="388" x2="928" y2="388" stroke="#edf0f3" stroke-width="1"/>
+
+  <!-- row 4 -->
+  <g>
+    <rect x="32" y="406" width="4" height="60" fill="#b03a2e"/>
+    <text x="52" y="432" fill="#1f2933" font-size="14" font-weight="600">self-role-assignment</text>
+    <text x="52" y="454" fill="#6b7280" font-size="11.5">grant yourself a data-plane role</text>
+    <text x="300" y="432" fill="#374151" font-size="12">principal → data resource</text>
+    <text x="300" y="454" fill="#9aa3af" font-size="10.5" font-family="ui-monospace, 'Courier New', monospace">roleAssignments/write</text>
+    <text x="620" y="432" fill="#b03a2e" font-size="11" font-family="ui-monospace, 'Courier New', monospace">Owner, User Access Admin,</text>
+    <text x="620" y="449" fill="#b03a2e" font-size="11" font-family="ui-monospace, 'Courier New', monospace">RBAC Administrator</text>
+  </g>
+  <line x1="32" y1="480" x2="928" y2="480" stroke="#edf0f3" stroke-width="1"/>
+
+  <!-- row 5 -->
+  <g>
+    <rect x="32" y="498" width="4" height="44" fill="#9aa3af"/>
+    <text x="52" y="518" fill="#1f2933" font-size="14" font-weight="600">sync-boundary</text>
+    <text x="52" y="538" fill="#6b7280" font-size="11.5">cross the on-prem AD ↔ Entra ID trust</text>
+    <text x="300" y="524" fill="#374151" font-size="12">directory → directory</text>
+    <text x="620" y="524" fill="#5b6470" font-size="11">Entra Connect sync (context edge)</text>
+  </g>
+</svg>
