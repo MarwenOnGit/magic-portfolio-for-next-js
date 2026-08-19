@@ -1,0 +1,251 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.terminal {
+  width: 100%;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--neutral-background-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--brand-alpha-weak),
+    0 24px 70px -28px rgba(0, 0, 0, 0.65),
+    var(--glow-brand-sm);
+}
+
+.body {
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--neutral-on-background-medium);
+  padding: var(--static-space-24);
+}
+
+/* ---- banner + boot -------------------------------------------------------- */
+
+.banner {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: var(--brand-on-background-strong);
+  text-shadow: var(--glow-brand-md);
+  margin-bottom: var(--static-space-4);
+}
+
+.bannerSub {
+  color: var(--neutral-on-background-weak);
+  margin-bottom: var(--static-space-20);
+}
+
+.boot {
+  white-space: pre-wrap;
+  color: var(--neutral-on-background-weak);
+}
+
+.ok {
+  color: var(--brand-on-background-strong);
+}
+
+.accent {
+  color: var(--accent-on-background-strong);
+}
+
+.dim {
+  color: var(--neutral-on-background-weak);
+}
+
+.rule {
+  border: none;
+  border-top: 1px dashed var(--neutral-alpha-medium);
+  margin: var(--static-space-20) 0 var(--static-space-4);
+}
+
+/* ---- command blocks ------------------------------------------------------- */
+
+.block {
+  margin-top: var(--static-space-20);
+}
+
+.promptLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--static-space-8);
+  flex-wrap: wrap;
+}
+
+.prompt {
+  color: var(--brand-on-background-strong);
+  text-shadow: var(--glow-brand-sm);
+  white-space: nowrap;
+}
+
+.cmd {
+  color: var(--neutral-on-background-strong);
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: calc(var(--n, 4) * 1ch);
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.output {
+  margin-top: var(--static-space-8);
+}
+
+.quote {
+  color: var(--neutral-on-background-medium);
+
+  a {
+    color: var(--brand-on-background-strong);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* whoami id-card */
+.idcard {
+  display: flex;
+  gap: var(--static-space-20);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border: 1px solid var(--brand-solid-strong);
+  box-shadow: var(--glow-brand-sm);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.kv {
+  display: block;
+}
+
+.key {
+  color: var(--brand-on-background-medium);
+  display: inline-block;
+  width: 8ch;
+}
+
+.val {
+  color: var(--neutral-on-background-strong);
+}
+
+.statusRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--static-space-8);
+}
+
+/* ls -la education */
+.fileRow {
+  margin-top: var(--static-space-12);
+}
+
+.perm {
+  color: var(--accent-on-background-medium);
+  margin-right: 1ch;
+}
+
+.fileName {
+  color: var(--neutral-on-background-strong);
+}
+
+.fileDesc {
+  color: var(--neutral-on-background-weak);
+}
+
+/* skills */
+.skill {
+  margin-top: var(--static-space-16);
+}
+
+.marker {
+  color: var(--accent-on-background-strong);
+  margin-right: 1ch;
+}
+
+.skillTitle {
+  color: var(--neutral-on-background-strong);
+}
+
+.skillDesc {
+  color: var(--neutral-on-background-medium);
+  margin-top: 2px;
+}
+
+.tags {
+  margin-top: var(--static-space-8);
+}
+
+.contact {
+  margin-top: var(--static-space-8);
+}
+
+.endPrompt {
+  margin-top: var(--static-space-24);
+}
+
+.eof {
+  margin-top: var(--static-space-8);
+  color: var(--neutral-on-background-weak);
+  letter-spacing: 0.05em;
+}
+
+/* ---- reveal + typewriter animations --------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: term-reveal 0.32s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+.type {
+  animation: term-type calc(var(--n, 4) * 42ms) linear forwards;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+@keyframes term-reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes term-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(var(--n, 4) * 1ch);
+  }
+}
+
+@media (max-width: breakpoints.$s) {
+  .body {
+    font-size: 0.8125rem;
+    padding: var(--static-space-16);
+  }
+  .banner {
+    font-size: 2.25rem;
+  }
+  .avatar {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .type {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    width: auto;
+  }
+}

@@ -114,13 +114,13 @@ const about: About = {
       {
         name: "National Engineering School of Tunis (El Manar, Tunisia)",
         description: (
-          <>Engineering Degree in Computer Science &mdash; Sept 2023 &ndash; present.</>
+          <>Engineering Degree in Computer Science, Sept 2023 &ndash; present.</>
         ),
       },
       {
         name: "Preparatory Institute for Engineering Studies El Manar (El Manar, Tunisia)",
         description: (
-          <>Preparatory Studies for Engineering in Physics and Technology &mdash; Sept 2020 &ndash; Jul 2023. Ranked top 8% in the National Entrance Exam to Engineering Schools.</>
+          <>Preparatory Studies for Engineering in Physics and Technology, Sept 2020 &ndash; Jul 2023. Ranked top 8% in the National Entrance Exam to Engineering Schools.</>
         ),
       },
     ],
@@ -144,7 +144,7 @@ const about: About = {
       {
         title: "Red Teaming",
         description: (
-          <>Building out red team infrastructure on AWS &mdash; C2 frameworks, redirectors, and OPSEC-safe tooling &mdash; to simulate lateral movement and privilege escalation across hybrid Active Directory / EntraID environments.</>
+          <>Building out red team infrastructure on AWS: C2 frameworks, redirectors, and OPSEC-safe tooling. I use it to simulate lateral movement and privilege escalation across hybrid Active Directory / EntraID environments.</>
         ),
         tags: [
           { name: "AWS", icon: "aws" },
@@ -154,9 +154,21 @@ const about: About = {
         images: [],
       },
       {
+        title: "Azure Red Teaming & Offensive Tooling",
+        description: (
+          <>During a red-team internship I've been mapping cloud attack paths, abusing Azure RBAC, managed identities, and service principals to turn a single foothold into tenant-wide access across hybrid AD / EntraID. I like turning what I find into tooling. The most recent is <SmartLink href="/work/fenrir-azure-managed-identity">Fenrir</SmartLink>, a Python CLI that automates the managed-identity attack chain from recon through to post-exploitation.</>
+        ),
+        tags: [
+          { name: "Azure" },
+          { name: "Managed Identities" },
+          { name: "Python", icon: "python" },
+        ],
+        images: [],
+      },
+      {
         title: "AI for Security",
         description: (
-          <>Experience building NLP models and data pipelines, which I'm now applying toward AI-assisted security tooling &mdash; from automating recon and log triage to experimenting with LLMs for vulnerability analysis.</>
+          <>Experience building NLP models and data pipelines, which I'm now applying toward AI-assisted security tooling, from automating recon and log triage to experimenting with LLMs for vulnerability analysis.</>
         ),
         tags: [
           { name: "Python", icon: "python" },
