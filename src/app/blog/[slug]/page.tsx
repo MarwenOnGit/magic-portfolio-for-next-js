@@ -160,6 +160,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
         top="80"
         gap="16"
         m={{ hide: true }}
+        style={{ maxHeight: "calc(100vh - 100px)", overflowY: "auto" }}
       >
         <HeadingNav fitHeight />
       </Column>
