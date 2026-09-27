@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./SectionHead.module.scss";
 
 interface SectionHeadProps {
-  index: string;
+  index?: string;
   kicker: string;
   title: string;
   count?: number;
@@ -27,7 +27,7 @@ export function SectionHead({
     <div className={styles.head}>
       <div className={styles.top}>
         <span className="dossier-label">
-          <span className="dossier-signal">§ {index}</span> — {kicker}
+          <span className="dossier-signal">§{index ? ` ${index}` : ""}</span> — {kicker}
         </span>
         <span className="dossier-label">
           {count !== undefined && (
@@ -45,7 +45,9 @@ export function SectionHead({
           )}
         </span>
       </div>
-      <Tag className={`dossier-title ${styles.title}`}>{title}</Tag>
+      <Tag className={`dossier-title ${styles.title}`} data-exclude-nav>
+        {title}
+      </Tag>
       <hr className="dossier-rule" />
     </div>
   );

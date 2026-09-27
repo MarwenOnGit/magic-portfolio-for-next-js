@@ -115,8 +115,7 @@ export default async function Project({
           </Column>
           <Column fillWidth marginTop="40">
             <SectionHead
-              index="→"
-              kicker="Also in evidence"
+                  kicker="Also in evidence"
               title="Other exhibits"
               href={work.path}
             />

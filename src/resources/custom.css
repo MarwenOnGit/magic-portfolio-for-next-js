@@ -414,3 +414,19 @@ a.dossier-signal:not(.button):hover {
 .dossier-toc [class*="brand-strong"] {
   background: var(--signal) !important;
 }
+
+/* ---- toasts ("Link copied") as typed ink labels --------------------------- */
+
+[role="alert"][aria-live="assertive"] {
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--ink) !important;
+  box-shadow: 4px 4px 0 var(--signal) !important;
+}
+
+[role="alert"][aria-live="assertive"] * {
+  color: var(--paper) !important;
+  font-family: var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

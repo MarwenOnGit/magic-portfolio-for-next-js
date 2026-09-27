@@ -93,9 +93,10 @@
     padding: var(--static-space-24);
   }
 
+  // no room beside the label on phones: stamp it after the buttons instead
   .stamp {
-    top: var(--static-space-16);
-    right: var(--static-space-16);
-    font-size: 0.8rem;
+    position: static;
+    align-self: flex-end;
+    font-size: 0.85rem;
   }
 }

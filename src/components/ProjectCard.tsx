@@ -56,7 +56,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {publishedAt && <> · {fileDate(publishedAt)}</>}
           {tag && <> · {tag}</>}
         </span>
-        <h3 className={styles.title}>
+        <h3 className={styles.title} data-exclude-nav>
           <Link href={href}>{title}</Link>
         </h3>
         {description?.trim() && <p className={styles.description}>{description}</p>}

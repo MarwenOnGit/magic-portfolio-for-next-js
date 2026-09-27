@@ -53,7 +53,15 @@ export default async function Blog(props: {
         index="01"
         kicker="Index of cases"
         title={blog.title}
-        count={allPosts.length}
+        count={
+          filterTag
+            ? allPosts.filter((p) =>
+                Array.isArray(p.metadata.tag)
+                  ? p.metadata.tag.includes(filterTag)
+                  : p.metadata.tag === filterTag,
+              ).length
+            : allPosts.length
+        }
       />
       <Column fillWidth flex={1} gap="32">
         <TagFilter tags={allTags} activeTag={filterTag} />

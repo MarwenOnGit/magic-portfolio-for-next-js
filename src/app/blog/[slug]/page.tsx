@@ -116,7 +116,6 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
 
           <Column fillWidth marginTop="40">
             <SectionHead
-              index="→"
               kicker="Continue reading"
               title="Related cases"
               href={blog.path}

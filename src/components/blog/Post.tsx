@@ -36,7 +36,7 @@ export default function Post({ post, caseNo, thumbnail }: PostProps) {
             </>
           )}
         </span>
-        <h3 className={styles.title}>{shortTitle(post.metadata.title)}</h3>
+        <h3 className={styles.title} data-exclude-nav>{shortTitle(post.metadata.title)}</h3>
         {(post.metadata.subtitle || post.metadata.summary) && (
           <p className={styles.summary}>{post.metadata.subtitle || post.metadata.summary}</p>
         )}
