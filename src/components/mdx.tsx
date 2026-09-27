@@ -150,7 +150,6 @@ function createCodeBlock(props: any) {
           <span className="terminal-chrome-label">
             <strong>▍</strong> Evidence printout
           </span>
-          <span className="terminal-chrome-label">{label}</span>
         </Row>
         <CodeBlock
           codes={[

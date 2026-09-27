@@ -55,6 +55,13 @@ body {
   background-color: var(--paper);
 }
 
+/* stamps wait off-screen at 1.9x scale before they land; never let that (or a
+   rotated photo) push the page sideways. clip, unlike hidden, keeps sticky. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body::after {
   content: "";
   position: fixed;
@@ -297,11 +304,6 @@ body::before {
   text-underline-offset: 3px;
 }
 
-.dossier-article h2 {
-  padding-top: var(--static-space-16);
-  border-top: 1px solid var(--rule);
-}
-
 .dossier-article h2::before {
   content: "§ ";
   color: var(--signal);
@@ -332,4 +334,15 @@ body::before {
   .redact {
     transition: none;
   }
+}
+
+/* Once UI colours every a:not(.button); typed-label links keep their own ink */
+a.dossier-label:not(.button),
+a.dossier-label:not(.button):hover {
+  color: var(--ink-muted);
+}
+
+a.dossier-signal:not(.button),
+a.dossier-signal:not(.button):hover {
+  color: var(--signal);
 }

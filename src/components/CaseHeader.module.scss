@@ -14,7 +14,8 @@
   flex-wrap: wrap;
 }
 
-.back {
+.back.back {
+  color: var(--ink-muted);
   text-decoration: none;
 
   &:hover {

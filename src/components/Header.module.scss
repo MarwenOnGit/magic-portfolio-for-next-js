@@ -45,7 +45,7 @@
 }
 
 // Each tab is a manila-folder tab: angled corners, sits on the strip's rule.
-.tab {
+.tab.tab {
   position: relative;
   display: inline-block;
   padding: var(--static-space-8) var(--static-space-16) var(--static-space-8);
@@ -117,7 +117,7 @@
     align-items: center;
   }
 
-  .tab {
+  .tab.tab {
     padding: var(--static-space-8) var(--static-space-8);
     font-size: 0.6875rem;
     letter-spacing: 0.08em;

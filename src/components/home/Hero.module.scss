@@ -182,7 +182,7 @@
   }
 }
 
-.cta {
+.cta.cta {
   align-self: flex-start;
   margin-top: var(--static-space-8);
   padding: var(--static-space-12) var(--static-space-20);
@@ -219,9 +219,9 @@
   }
 
   .stamp {
-    top: auto;
-    bottom: 0.25rem;
-    right: 0;
+    position: static;
+    justify-self: start;
+    margin: var(--static-space-12) 0 var(--static-space-4);
   }
 
   .body {

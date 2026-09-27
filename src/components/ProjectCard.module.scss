@@ -18,6 +18,12 @@
     order: 2;
     transform: rotate(1.5deg);
   }
+
+  .stamp {
+    --stamp-rotate: -8deg;
+    right: auto;
+    left: 38%;
+  }
 }
 
 .photo {
@@ -101,14 +107,15 @@
   line-height: 1.08;
   letter-spacing: -0.01em;
 
-  a {
+  a:not(.button) {
     color: var(--ink);
     text-decoration: none;
     background: linear-gradient(var(--signal), var(--signal)) no-repeat left bottom / 0% 3px;
     transition: background-size 0.35s ease;
   }
 
-  a:hover {
+  a:not(.button):hover {
+    color: var(--ink);
     background-size: 100% 3px;
   }
 }
@@ -126,7 +133,7 @@
   flex-wrap: wrap;
 }
 
-.link {
+.link.link {
   font-family: var(--font-label);
   font-weight: 700;
   font-size: 0.8125rem;
@@ -161,8 +168,11 @@
     }
   }
 
-  .stamp {
+  .stamp,
+  .exhibit:nth-child(even) .stamp {
     top: auto;
     bottom: var(--static-space-24);
+    left: auto;
+    right: 0;
   }
 }
