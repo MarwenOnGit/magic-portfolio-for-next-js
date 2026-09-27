@@ -1,0 +1,106 @@
+.card.card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 26px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+}
+
+// folder tab sticking up from the sheet
+.tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 27px;
+  padding: 5px 22px 0 14px;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-bottom: none;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.card:hover .tab {
+  color: var(--paper);
+  background: var(--signal);
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-12);
+  flex: 1;
+  padding: var(--static-space-12) var(--static-space-12) var(--static-space-20);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  container-type: inline-size;
+}
+
+.photo {
+  border: 1px solid var(--rule);
+}
+
+.card:hover {
+  --photo-filter: var(--photo-developed);
+}
+
+.stamp {
+  --stamp-rotate: -12deg;
+  position: absolute;
+  top: 22%;
+  right: 6%;
+  font-size: 1.35rem;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  padding: 0 var(--static-space-4);
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  // sized to the card, so long single-word names ("CODEPARTTWO") still fit
+  font-size: clamp(1.25rem, 9cqi, 2.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sheet > :global(.dossier-label) {
+  padding: 0 var(--static-space-4);
+}
+
+.summary {
+  margin: 0;
+  padding: 0 var(--static-space-4);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.open {
+  margin-top: auto;
+  color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+
+.card:hover .open {
+  color: var(--signal);
+}

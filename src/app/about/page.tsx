@@ -1,8 +1,6 @@
 import { Column, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person } from "@/resources";
-import TableOfContents from "@/components/about/TableOfContents";
-import { AboutTerminal } from "@/components/about/AboutTerminal";
-import React from "react";
+import { PersonnelFile } from "@/components/about/PersonnelFile";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -15,25 +13,8 @@ export async function generateMetadata() {
 }
 
 export default function About() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-  ];
   return (
-    <Column maxWidth="m">
+    <Column fillWidth horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -47,19 +28,7 @@ export default function About() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <AboutTerminal />
+      <PersonnelFile />
     </Column>
   );
 }

@@ -1,4 +1,5 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Meta, Schema } from "@once-ui-system/core";
+import { SectionHead } from "@/components/SectionHead";
 import { Posts } from "@/components/blog/Posts";
 import { TagFilter } from "@/components/blog/TagFilter";
 import { baseURL, blog, person } from "@/resources";
@@ -33,7 +34,7 @@ export default async function Blog(props: {
   ] as string[];
 
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <Column maxWidth="l" paddingTop="32">
       <Schema
         as="blogPosting"
         baseURL={baseURL}
@@ -47,12 +48,24 @@ export default async function Blog(props: {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" marginLeft="24">
-        {blog.title}
-      </Heading>
+      <SectionHead
+        as="h1"
+        index="01"
+        kicker="Index of cases"
+        title={blog.title}
+        count={
+          filterTag
+            ? allPosts.filter((p) =>
+                Array.isArray(p.metadata.tag)
+                  ? p.metadata.tag.includes(filterTag)
+                  : p.metadata.tag === filterTag,
+              ).length
+            : allPosts.length
+        }
+      />
       <Column fillWidth flex={1} gap="32">
         <TagFilter tags={allTags} activeTag={filterTag} />
-        <Posts columns="2" thumbnail direction="column" filterTag={filterTag ?? undefined} />
+        <Posts columns="3" thumbnail filterTag={filterTag ?? undefined} />
       </Column>
     </Column>
   );

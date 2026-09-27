@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { Row, Text, Flex, Button } from "@once-ui-system/core";
+import styles from "./TagFilter.module.scss";
 
 interface TagFilterProps {
   tags: string[];
@@ -23,29 +23,27 @@ export function TagFilter({ tags, activeTag }: TagFilterProps) {
   };
 
   return (
-    <Row fillWidth paddingBottom="m" wrap gap="8" vertical="center">
-      <Text variant="label-default-s" onBackground="neutral-weak">
-        Filter:
-      </Text>
-      <Flex gap="8" wrap>
-        <Button
-          size="s"
-          variant={activeTag === null ? "primary" : "secondary"}
-          onClick={() => setTag(null)}
+    <div className={styles.filter}>
+      <span className="dossier-label">Filter by source:</span>
+      <button
+        type="button"
+        className={styles.chip}
+        aria-pressed={activeTag === null}
+        onClick={() => setTag(null)}
+      >
+        All
+      </button>
+      {tags.map((tag) => (
+        <button
+          type="button"
+          key={tag}
+          className={styles.chip}
+          aria-pressed={activeTag === tag}
+          onClick={() => setTag(activeTag === tag ? null : tag)}
         >
-          All
-        </Button>
-        {tags.map((tag) => (
-          <Button
-            key={tag}
-            size="s"
-            variant={activeTag === tag ? "primary" : "secondary"}
-            onClick={() => setTag(activeTag === tag ? null : tag)}
-          >
-            {tag}
-          </Button>
-        ))}
-      </Flex>
-    </Row>
+          {tag}
+        </button>
+      ))}
+    </div>
   );
 }

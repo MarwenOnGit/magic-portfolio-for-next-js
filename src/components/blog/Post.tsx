@@ -1,68 +1,47 @@
-"use client";
-
-import { Card, Column, Media, Row, Avatar, Text } from "@once-ui-system/core";
-import { formatDate } from "@/utils/formatDate";
-import { person } from "@/resources";
+import Link from "next/link";
+import { caseNumber, fileDate, firstTag, shortTitle } from "@/utils/dossier";
+import { Mount } from "@/components/Mount";
+import styles from "./Post.module.scss";
 
 interface PostProps {
   post: any;
+  caseNo: number;
   thumbnail: boolean;
-  direction?: "row" | "column";
 }
 
-export default function Post({ post, thumbnail, direction }: PostProps) {
+// A writeup as a case-file folder: numbered tab, evidence photo, ROOTED stamp.
+export default function Post({ post, caseNo, thumbnail }: PostProps) {
+  const tag = firstTag(post.metadata.tag);
+
   return (
-    <Card
-      className="hud-card"
-      fillWidth
-      key={post.slug}
-      href={`/blog/${post.slug}`}
-      transition="micro-medium"
-      direction={direction}
-      border="neutral-alpha-weak"
-      background="transparent"
-      padding="4"
-      radius="l-4"
-      gap={direction === "column" ? undefined : "24"}
-      s={{ direction: "column" }}
-    >
-      {post.metadata.image && thumbnail && (
-        <Media
-          priority
-          sizes="(max-width: 768px) 100vw, 640px"
-          border="neutral-alpha-weak"
-          cursor="interactive"
-          radius="l"
-          src={post.metadata.image}
-          alt={"Thumbnail of " + post.metadata.title}
-          aspectRatio="16 / 9"
-        />
-      )}
-      <Row fillWidth>
-        <Column maxWidth={28} paddingY="24" paddingX="l" gap="20" vertical="center">
-          <Row gap="24" vertical="center">
-            <Row vertical="center" gap="16">
-              <Avatar src={person.avatar} size="s" />
-              <Text variant="label-default-s">{person.name}</Text>
-            </Row>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
-              {formatDate(post.metadata.publishedAt, false)}
-            </Text>
-          </Row>
-          <Text variant="heading-strong-l" wrap="balance">
-            {post.metadata.title}
-          </Text>
-          {post.metadata.tag && (
-            <Text
-              className="hud-tag"
-              variant="label-strong-s"
-              onBackground="accent-medium"
-            >
-              [{post.metadata.tag}]
-            </Text>
+    <Link href={`/blog/${post.slug}`} className={styles.card}>
+      <span className={styles.tab}>Case {caseNumber(caseNo)}</span>
+      <div className={styles.sheet}>
+        {post.metadata.image && thumbnail && (
+          <Mount
+            className={styles.photo}
+            src={post.metadata.image}
+            alt={`Thumbnail of ${post.metadata.title}`}
+            sizes="(max-width: 768px) 100vw, 480px"
+            ratio={16 / 10}
+          />
+        )}
+        <span className={`stamp ${styles.stamp}`}>Rooted</span>
+        <span className="dossier-label">
+          {fileDate(post.metadata.publishedAt)}
+          {tag && (
+            <>
+              {" · "}
+              <span className="dossier-signal">{tag}</span>
+            </>
           )}
-        </Column>
-      </Row>
-    </Card>
+        </span>
+        <h3 className={styles.title} data-exclude-nav>{shortTitle(post.metadata.title)}</h3>
+        {(post.metadata.subtitle || post.metadata.summary) && (
+          <p className={styles.summary}>{post.metadata.subtitle || post.metadata.summary}</p>
+        )}
+        <span className={`dossier-label ${styles.open}`}>Open case →</span>
+      </div>
+    </Link>
   );
 }

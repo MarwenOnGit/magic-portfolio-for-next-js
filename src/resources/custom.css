@@ -1,20 +1,81 @@
 /* ==========================================================================
-   Cyberpunk / red-team HUD theme
-   Layered on top of Once UI's token system (--brand-*, --accent-*, --neutral-*).
-   Brand = cyan, Accent = red (see once-ui.config.ts). To restyle the base
-   palette, generate a scheme at https://once-ui.com/customize and paste the
-   --scheme-* variables below, then set brand/accent/neutral to "custom".
+   "Redacted dossier" theme
+   Layered on top of Once UI's token system. Neutral = sand, brand/accent = red
+   (see once-ui.config.ts); the --paper/--ink/--signal tokens below pin the
+   exact colours so the site reads as one ink-on-paper document.
+   Carbon (dark) is the default; paper (light) is one toggle away.
    ========================================================================== */
 
-:root {
-  --glow-brand-sm: 0 0 6px var(--brand-solid-strong);
-  --glow-brand-md: 0 0 14px var(--brand-alpha-strong), 0 0 2px var(--brand-solid-strong);
-  --glow-brand-lg: 0 0 28px var(--brand-alpha-medium), 0 0 6px var(--brand-solid-strong);
-  --glow-accent-sm: 0 0 6px var(--accent-solid-strong);
-  --glow-accent-md: 0 0 14px var(--accent-alpha-strong), 0 0 2px var(--accent-solid-strong);
+:root,
+:root[data-theme="dark"] {
+  --paper: #12110f;
+  --paper-raised: #1a1916;
+  --ink: #ebe5d6;
+  --ink-muted: #aaa497;
+  --ink-faint: #6f6a5f;
+  --rule: rgba(235, 229, 214, 0.14);
+  --rule-strong: rgba(235, 229, 214, 0.4);
+  --signal: #ff4a33;
+  --signal-soft: rgba(255, 74, 51, 0.14);
+  --redact-bar: #ebe5d6;
+  --grain-opacity: 0.07;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --page-background: var(--paper);
+  --neutral-on-background-strong: var(--ink);
+  --neutral-on-background-medium: var(--ink-muted);
+  --neutral-on-background-weak: var(--ink-faint);
 }
 
-/* ---- global texture: faint CRT scanlines + slow flicker -------------------- */
+:root[data-theme="light"] {
+  --paper: #ece6d8;
+  --paper-raised: #f4efe4;
+  --ink: #171613;
+  --ink-muted: #524d44;
+  --ink-faint: #857f73;
+  --rule: rgba(23, 22, 19, 0.15);
+  --rule-strong: rgba(23, 22, 19, 0.5);
+  --signal: #c9260f;
+  --signal-soft: rgba(201, 38, 15, 0.1);
+  --redact-bar: #171613;
+  --grain-opacity: 0.16;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root {
+  --font-weight-display-strong: 800;
+  --font-weight-heading-strong: 700;
+  /* photos on file are "photocopies" until hovered (developed); parents
+     switch --photo-filter, see components/Mount */
+  --photo-filter: grayscale(1) sepia(0.18) contrast(1.12);
+  --photo-developed: grayscale(0) sepia(0) contrast(1);
+  /* speckle mask that makes stamps look like real, unevenly inked rubber */
+  --ink-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+
+/* ---- page texture: paper grain + ruled margin ------------------------------ */
+
+body {
+  background-color: var(--paper);
+}
+
+/* stamps wait off-screen at 1.9x scale before they land; never let that (or a
+   rotated photo) push the page sideways. clip, unlike hidden, keeps sticky. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* in-page anchors land below the sticky header, and glide there */
+html {
+  scroll-padding-top: 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 body::after {
   content: "";
@@ -22,34 +83,41 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  mix-blend-mode: overlay;
-  opacity: 0.5;
-  animation: scanline-flicker 6s linear infinite;
+  background-image: var(--grain);
+  opacity: var(--grain-opacity);
 }
 
-@keyframes scanline-flicker {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.5; }
-  92% { opacity: 0.2; }
+/* the double red margin line of a ruled file page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 2.25rem;
+  width: 4px;
+  border-left: 1px solid var(--signal);
+  border-right: 1px solid var(--signal);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 1200px) {
+  body::before {
+    display: none;
+  }
 }
 
 /* ---- selection / scrollbar / focus ----------------------------------------- */
 
 ::selection {
-  background: var(--brand-alpha-strong);
-  color: var(--brand-on-solid-strong);
+  background: var(--signal);
+  color: var(--paper);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--brand-solid-medium) transparent;
+  scrollbar-color: var(--ink-faint) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -62,166 +130,303 @@ body::after {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--brand-solid-medium);
+  background: var(--ink-faint);
   border-radius: 0;
-  box-shadow: var(--glow-brand-sm);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-solid-strong) !important;
-  outline-offset: 2px;
-  box-shadow: var(--glow-brand-md);
+  outline: 2px solid var(--signal) !important;
+  outline-offset: 3px;
 }
 
-/* ---- glitch text ------------------------------------------------------------
-   Usage: <span className="glitch" data-text="SAME TEXT AS CHILDREN">TEXT</span>
-   The data-text attribute drives the ::before/::after duplicates. */
+/* ---- type: wide heavy display, slightly wide headings ---------------------- */
 
-.glitch {
-  position: relative;
+.font-display {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.font-heading {
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.005em;
+}
+
+/* typewritten metadata: dates, case numbers, tags, small captions */
+.dossier-label {
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.dossier-label strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dossier-signal {
+  color: var(--signal);
+}
+
+/* big wide all-caps title used for page mastheads */
+.dossier-title {
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--ink);
+  margin: 0;
+}
+
+.dossier-rule {
+  width: 100%;
+  border: 0;
+  border-top: 3px double var(--rule-strong);
+  margin: 0;
+}
+
+/* ---- redaction bar ----------------------------------------------------------
+   <Redact>words</Redact>: an ink bar that wipes away on hover, focus, or tap.
+   The words stay in the DOM, so screen readers and search engines read them. */
+
+.redact {
+  color: transparent;
+  background-image: linear-gradient(var(--redact-bar), var(--redact-bar));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 100% 88%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.08em;
+  cursor: help;
+  outline: none;
+  transition:
+    background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.2s ease 0.25s;
+}
+
+.redact:hover,
+.redact:focus-visible,
+.redact[data-open="true"] {
+  background-size: 0% 88%;
+  color: var(--signal);
+}
+
+/* ---- rubber stamp ---------------------------------------------------------- */
+
+.stamp {
+  --stamp-rotate: -9deg;
   display: inline-block;
+  padding: 0.3em 0.7em 0.25em;
+  border: 3px solid var(--signal);
+  outline: 1px solid var(--signal);
+  outline-offset: 3px;
+  color: var(--signal);
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(var(--stamp-rotate));
+  opacity: 0.88;
+  mix-blend-mode: normal;
+  -webkit-mask-image: var(--ink-mask);
+  mask-image: var(--ink-mask);
+  -webkit-mask-size: 160px;
+  mask-size: 160px;
+  pointer-events: none;
+  user-select: none;
+  animation: stamp-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  clip-path: inset(0 0 0 0);
+@keyframes stamp-in {
+  0% {
+    transform: rotate(calc(var(--stamp-rotate) + 8deg)) scale(1.9);
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(var(--stamp-rotate)) scale(1);
+    opacity: 0.88;
+  }
 }
 
-.glitch::before {
-  color: var(--brand-solid-strong);
-  animation: glitch-shift-1 5s infinite linear;
-  z-index: -1;
+/* where supported, stamps land as they scroll into view instead of on load */
+@supports (animation-timeline: view()) {
+  .stamp {
+    animation-timeline: view();
+    animation-range: entry 10% entry 60%;
+  }
 }
 
-.glitch::after {
-  color: var(--accent-solid-strong);
-  animation: glitch-shift-2 5s infinite linear;
-  z-index: -1;
-}
-
-@keyframes glitch-shift-1 {
-  0%, 93%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); opacity: 0; }
-  94% { transform: translate(-2px, 1px); clip-path: inset(10% 0 60% 0); opacity: 0.9; }
-  95% { transform: translate(2px, -1px); clip-path: inset(60% 0 10% 0); opacity: 0.9; }
-  96% { transform: translate(-1px, 0); clip-path: inset(30% 0 40% 0); opacity: 0.9; }
-  97% { transform: translate(0, 0); opacity: 0; }
-}
-
-@keyframes glitch-shift-2 {
-  0%, 91%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); opacity: 0; }
-  92% { transform: translate(2px, -1px); clip-path: inset(20% 0 50% 0); opacity: 0.9; }
-  93% { transform: translate(-2px, 1px); clip-path: inset(50% 0 20% 0); opacity: 0.9; }
-  94.5% { transform: translate(1px, 0); clip-path: inset(5% 0 70% 0); opacity: 0.9; }
-  96% { transform: translate(0, 0); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glitch::before, .glitch::after { animation: none; display: none; }
-  body::after { animation: none; opacity: 0.3; }
-}
-
-/* ---- blinking terminal cursor ---------------------------------------------- */
-
-.cursor-blink::after {
-  content: "\2588";
-  display: inline-block;
-  margin-left: 4px;
-  color: var(--brand-solid-strong);
-  animation: cursor-blink 1s steps(1) infinite;
-  text-shadow: var(--glow-brand-sm);
-}
-
-@keyframes cursor-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-/* ---- HUD status dot (Header "online" indicator) ---------------------------- */
+/* ---- status indicator: blinking red "recording" square --------------------- */
 
 .status-dot {
-  position: relative;
   display: inline-block;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: var(--brand-solid-strong);
-  box-shadow: var(--glow-brand-sm);
+  background: var(--signal);
   flex-shrink: 0;
+  animation: rec-blink 1.6s steps(1) infinite;
 }
 
-.status-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px solid var(--brand-solid-strong);
-  animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+@keyframes rec-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.15; }
 }
 
-@keyframes status-ping {
-  0% { transform: scale(0.6); opacity: 0.8; }
-  100% { transform: scale(1.8); opacity: 0; }
+/* ---- long-form article typography (writeups + notes) ----------------------- */
+
+.dossier-article {
+  counter-reset: evidence;
 }
 
-/* ---- HUD hover glow for cards/links ----------------------------------------- */
-
-.hud-card {
-  position: relative;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+.dossier-article a:not([class*="button"]):not(.heading-link) {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-.hud-card:hover {
-  box-shadow: var(--glow-brand-lg);
-  transform: translateY(-2px);
+.dossier-article h2::before {
+  content: "§ ";
+  color: var(--signal);
+  font-family: var(--font-label);
+  font-weight: 700;
 }
 
-.hud-tag {
-  font-family: var(--font-code);
-  letter-spacing: 0.04em;
+/* blockquotes read as handwritten-ish margin notes */
+.dossier-article blockquote {
+  margin: var(--static-space-16) 0;
+  padding: var(--static-space-8) var(--static-space-16);
+  border-left: 3px solid var(--signal);
+  background: var(--signal-soft);
+  font-family: var(--font-label);
+  color: var(--ink);
+}
+
+.dossier-article blockquote p {
+  font-family: var(--font-label) !important;
+  color: var(--ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp,
+  .status-dot {
+    animation: none;
+  }
+  .redact {
+    transition: none;
+  }
+}
+
+/* Once UI colours every a:not(.button); typed-label links keep their own ink */
+a.dossier-label:not(.button),
+a.dossier-label:not(.button):hover {
+  color: var(--ink-muted);
+}
+
+a.dossier-signal:not(.button),
+a.dossier-signal:not(.button):hover {
+  color: var(--signal);
+}
+
+/* ---- evidence printout (MDX code blocks) -----------------------------------
+   One square frame; Once UI's CodeBlock header becomes the printout's label
+   row (keeps its language label + copy button). */
+
+.printout {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+}
+
+.printout > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.printout > div > div {
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
+/* label row: "▍ EVIDENCE PRINTOUT — BASH" + copy */
+.printout > div > div:first-child {
+  border-bottom: 1px dashed var(--rule-strong) !important;
+  font-family: var(--font-label);
   text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
 }
 
-/* ---- terminal window chrome (used to wrap MDX code blocks) ----------------- */
-
-.terminal-chrome-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--static-space-8);
-  padding: var(--static-space-8) var(--static-space-12);
-  background: var(--neutral-background-strong);
-  border: 1px solid var(--neutral-alpha-medium);
-  border-bottom: none;
+.printout > div > div:first-child > :first-child::before {
+  content: "▍ Evidence printout —\00a0";
+  color: var(--signal);
+  font-weight: 700;
 }
 
-.terminal-chrome-dots {
-  display: inline-flex;
-  gap: 6px;
+/* long dumps (full nmap output etc.) scroll inside the printout instead of
+   stretching the page by thousands of pixels */
+.printout pre {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  max-height: 34rem;
+  overflow-y: auto;
 }
 
-.terminal-chrome-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
+/* ---- inline code: typed onto the page ------------------------------------- */
+
+.dossier-code {
+  border-radius: 0 !important;
+  border-color: var(--rule-strong) !important;
+  background: var(--signal-soft) !important;
+  color: var(--ink) !important;
+  font-size: 0.85em;
 }
 
-.terminal-chrome-dots span:nth-child(1) { background: var(--accent-solid-strong); box-shadow: var(--glow-accent-sm); }
-.terminal-chrome-dots span:nth-child(2) { background: #ffbd2e; }
-.terminal-chrome-dots span:nth-child(3) { background: var(--brand-solid-strong); box-shadow: var(--glow-brand-sm); }
+/* ---- contents nav (Once UI HeadingNav) ------------------------------------ */
 
-.terminal-chrome-label {
-  font-family: var(--font-code);
-  font-size: var(--font-size-body-s, 0.8125rem);
-  color: var(--neutral-on-background-weak);
-  letter-spacing: 0.03em;
+.dossier-toc a {
+  font-family: var(--font-label);
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
 }
 
-/* ---- headings: tighter, wider tracking for the pixel/terminal display font -- */
+.dossier-toc a:hover {
+  color: var(--ink);
+}
 
-h1, h2, h3, .heading-tracking {
-  letter-spacing: 0.01em;
+.dossier-toc .radius-full,
+.dossier-toc .radius-s {
+  border-radius: 0 !important;
+}
+
+.dossier-toc [class*="brand-strong"] {
+  background: var(--signal) !important;
+}
+
+/* ---- toasts ("Link copied") as typed ink labels --------------------------- */
+
+[role="alert"][aria-live="assertive"] {
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: var(--ink) !important;
+  box-shadow: 4px 4px 0 var(--signal) !important;
+}
+
+[role="alert"][aria-live="assertive"] * {
+  color: var(--paper) !important;
+  font-family: var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

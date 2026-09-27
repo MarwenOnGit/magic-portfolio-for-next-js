@@ -35,21 +35,33 @@ const display: DisplayConfig = {
 const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Import and set font for each variant
-// add import
-import { VT323, Inter, JetBrains_Mono } from "next/font/google";
+// "Redacted dossier" type system: a heavy, width-variable grotesque for
+// headings, a readable sans for long writeups, a typewriter face for labels
+// and metadata, and a proper mono for code.
+import { Archivo, IBM_Plex_Sans, Courier_Prime, JetBrains_Mono } from "next/font/google";
 
-// use VT323 for headings
-const heading = VT323({
+// variable weight + width axis, so headings can be set extra-wide in CSS
+const heading = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["wdth"],
   display: "swap",
 });
 
-// body/label with Inter, code with JetBrains_Mono
-const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const label = Inter({ variable: "--font-label", subsets: ["latin"], display: "swap" });
-const code  = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
+const body = IBM_Plex_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const label = Courier_Prime({
+  variable: "--font-label",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
 
 const fonts: FontsConfig = {
   heading: heading,
@@ -61,8 +73,8 @@ const fonts: FontsConfig = {
 // default customization applied to the HTML in the main layout.tsx
 const style: StyleConfig = {
   theme: "dark", // dark | light | system
-  neutral: "slate", // sand | gray | slate | custom
-  brand: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
+  neutral: "sand", // sand | gray | slate | custom
+  brand: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   accent: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   solid: "color", // color | contrast
   solidStyle: "flat", // flat | plastic
@@ -94,7 +106,7 @@ const effects: EffectsConfig = {
     radius: 100,
   },
   gradient: {
-    display: true,
+    display: false,
     opacity: 60,
     x: 50,
     y: 0,
@@ -105,13 +117,13 @@ const effects: EffectsConfig = {
     colorEnd: "page-background",
   },
   dots: {
-    display: true,
+    display: false,
     opacity: 50,
     size: "2",
     color: "brand-background-strong",
   },
   grid: {
-    display: true,
+    display: false,
     opacity: 12,
     color: "accent-alpha-weak",
     width: "2rem",

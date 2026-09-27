@@ -3,65 +3,63 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { routes, protectedRoutes } from "@/resources";
-import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
+import { PasswordInput } from "@once-ui-system/core";
 import NotFound from "@/app/not-found";
+import styles from "./RouteGuard.module.scss";
 
 interface RouteGuardProps {
   children: React.ReactNode;
 }
 
+// Whether a route is enabled and whether it needs a password are both known
+// from the pathname alone, so public pages render straight away (and are in
+// the server HTML). Only protected pages wait on the auth check.
+function isRouteEnabled(pathname: string | null): boolean {
+  if (!pathname) return false;
+
+  if (pathname in routes) {
+    return routes[pathname as keyof typeof routes];
+  }
+
+  const dynamicRoutes = ["/blog", "/work"] as const;
+  for (const route of dynamicRoutes) {
+    if (pathname.startsWith(route) && routes[route]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-  const [isPasswordRequired, setIsPasswordRequired] = useState(false);
+  const isPasswordRequired = Boolean(protectedRoutes[pathname as keyof typeof protectedRoutes]);
+
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(isPasswordRequired);
   const [error, setError] = useState<string | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const performChecks = async () => {
-      setLoading(true);
-      setIsRouteEnabled(false);
-      setIsPasswordRequired(false);
-      setIsAuthenticated(false);
+    if (!isPasswordRequired) return;
 
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
+    let cancelled = false;
+    setCheckingAuth(true);
+    setIsAuthenticated(false);
 
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
+    fetch("/api/check-auth").then((response) => {
+      if (cancelled) return;
+      setIsAuthenticated(response.ok);
+      setCheckingAuth(false);
+    });
 
-        const dynamicRoutes = ["/blog", "/work"] as const;
-        for (const route of dynamicRoutes) {
-          if (pathname?.startsWith(route) && routes[route]) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
-      setIsRouteEnabled(routeEnabled);
-
-      if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
-        setIsPasswordRequired(true);
-
-        const response = await fetch("/api/check-auth");
-        if (response.ok) {
-          setIsAuthenticated(true);
-        }
-      }
-
-      setLoading(false);
+    return () => {
+      cancelled = true;
     };
+  }, [pathname, isPasswordRequired]);
 
-    performChecks();
-  }, [pathname]);
-
-  const handlePasswordSubmit = async () => {
+  const handlePasswordSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     const response = await fetch("/api/authenticate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -76,25 +74,30 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <Flex fillWidth paddingY="128" horizontal="center">
-        <Spinner />
-      </Flex>
-    );
+  if (!isRouteEnabled(pathname)) {
+    return <NotFound />;
   }
 
-  if (!isRouteEnabled) {
-    return <NotFound />;
+  if (isPasswordRequired && checkingAuth) {
+    return (
+      <div className={styles.gate}>
+        <span className="dossier-label">
+          <span className="status-dot" /> Verifying clearance…
+        </span>
+      </div>
+    );
   }
 
   if (isPasswordRequired && !isAuthenticated) {
     return (
-      <Column paddingY="128" maxWidth={24} gap="24" center>
-        <Heading align="center" wrap="balance">
-          This page is password protected
-        </Heading>
-        <Column fillWidth gap="8" horizontal="center">
+      <form className={styles.gate} onSubmit={handlePasswordSubmit}>
+        <span className="dossier-label">
+          Access level: <strong className="dossier-signal">Restricted</strong>
+        </span>
+        <h1 className={`dossier-title ${styles.title}`}>Classified</h1>
+        <span className={`stamp ${styles.stamp}`}>Clearance required</span>
+        <p className="dossier-label">This file is password protected.</p>
+        <div className={styles.field}>
           <PasswordInput
             id="password"
             label="Password"
@@ -102,9 +105,11 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
             onChange={(e) => setPassword(e.target.value)}
             errorMessage={error}
           />
-          <Button onClick={handlePasswordSubmit}>Submit</Button>
-        </Column>
-      </Column>
+        </div>
+        <button type="submit" className={styles.submit}>
+          Unseal file →
+        </button>
+      </form>
     );
   }
 

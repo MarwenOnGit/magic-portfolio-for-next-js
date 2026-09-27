@@ -1,6 +1,7 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
 import { slugify as transliterate } from "transliteration";
+import { Evidence } from "@/components/Evidence";
 
 import {
   Heading,
@@ -56,25 +57,13 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
   );
 }
 
-function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
+function createImage({ alt, src }: { alt?: string; src: string }) {
   if (!src) {
     console.error("Media requires a valid 'src' property.");
     return null;
   }
 
-  return (
-    <Media
-      marginTop="8"
-      marginBottom="16"
-      enlarge
-      radius="m"
-      border="neutral-alpha-medium"
-      sizes="(max-width: 960px) 100vw, 960px"
-      alt={alt}
-      src={src}
-      {...props}
-    />
-  );
+  return <Evidence src={src} alt={alt} />;
 }
 
 function slugify(str: string): string {
@@ -122,7 +111,7 @@ function createParagraph({ children }: TextProps) {
 }
 
 function createInlineCode({ children }: { children: ReactNode }) {
-  return <InlineCode>{children}</InlineCode>;
+  return <InlineCode className="dossier-code">{children}</InlineCode>;
 }
 
 function createCodeBlock(props: any) {
@@ -135,25 +124,7 @@ function createCodeBlock(props: any) {
     const label = language.charAt(0).toUpperCase() + language.slice(1);
 
     return (
-      <Column
-        marginTop="8"
-        marginBottom="16"
-        radius="m"
-        overflow="hidden"
-        border="neutral-alpha-medium"
-      >
-        <Row
-          vertical="center"
-          horizontal="between"
-          className="terminal-chrome-bar"
-        >
-          <span className="terminal-chrome-dots">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <span className="terminal-chrome-label">{label}</span>
-        </Row>
+      <Column marginTop="8" marginBottom="16" overflow="hidden" className="printout">
         <CodeBlock
           codes={[
             {

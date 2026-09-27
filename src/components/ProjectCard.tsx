@@ -1,14 +1,7 @@
-"use client";
-
-import {
-  AvatarGroup,
-  Carousel,
-  Column,
-  Flex,
-  Heading,
-  SmartLink,
-  Text,
-} from "@once-ui-system/core";
+import Link from "next/link";
+import { exhibitLetter, fileDate } from "@/utils/dossier";
+import { Mount } from "@/components/Mount";
+import styles from "./ProjectCard.module.scss";
 
 interface ProjectCardProps {
   href: string;
@@ -17,85 +10,70 @@ interface ProjectCardProps {
   title: string;
   content: string;
   description: string;
-  avatars: { src: string }[];
+  exhibitNo: number;
+  publishedAt?: string;
+  tag?: string;
   link: string;
 }
 
+// A note filed as a lettered exhibit: taped-on photo, typed label, FILED stamp.
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   href,
+  priority,
   images = [],
   title,
   content,
   description,
-  avatars,
+  exhibitNo,
+  publishedAt,
+  tag,
   link,
 }) => {
+  const letter = exhibitLetter(exhibitNo);
+
   return (
-    <Column
-      className="hud-card"
-      fillWidth
-      gap="m"
-      border="neutral-alpha-weak"
-      radius="l-4"
-      padding="4"
-    >
-      <Carousel
-        sizes="(max-width: 960px) 100vw, 960px"
-        items={images.map((image) => ({
-          slide: image,
-          alt: title,
-        }))}
-      />
-      <Flex
-        s={{ direction: "column" }}
-        fillWidth
-        paddingX="s"
-        paddingTop="12"
-        paddingBottom="24"
-        gap="l"
-      >
-        {title && (
-          <Flex flex={5}>
-            <Heading as="h2" wrap="balance" variant="heading-strong-xl">
-              {title}
-            </Heading>
-          </Flex>
+    <article className={styles.exhibit}>
+      <Link href={href} className={styles.photo} tabIndex={-1} aria-hidden>
+        <span className={styles.tape} />
+        {images[0] ? (
+          <Mount
+            src={images[0]}
+            alt=""
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, 520px"
+          />
+        ) : (
+          <span className={styles.noPhoto}>
+            <span className={styles.bigLetter}>{letter}</span>
+            <span className="dossier-label">No photographic evidence</span>
+          </span>
         )}
-        {(avatars?.length > 0 || description?.trim() || content?.trim()) && (
-          <Column flex={7} gap="16">
-            {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
-            {description?.trim() && (
-              <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
-                {description}
-              </Text>
-            )}
-            <Flex gap="24" wrap>
-              {content?.trim() && (
-                <SmartLink
-                  suffixIcon="arrowRight"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={href}
-                >
-                  <Text className="hud-tag" variant="body-default-s" onBackground="accent-medium">
-                    [&gt;] Read case study
-                  </Text>
-                </SmartLink>
-              )}
-              {link && (
-                <SmartLink
-                  suffixIcon="arrowUpRightFromSquare"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={link}
-                >
-                  <Text className="hud-tag" variant="body-default-s" onBackground="accent-medium">
-                    [↗] View project
-                  </Text>
-                </SmartLink>
-              )}
-            </Flex>
-          </Column>
-        )}
-      </Flex>
-    </Column>
+      </Link>
+
+      <div className={styles.text}>
+        <span className="dossier-label">
+          Exhibit <strong className="dossier-signal">{letter}</strong>
+          {publishedAt && <> · {fileDate(publishedAt)}</>}
+          {tag && <> · {tag}</>}
+        </span>
+        <h3 className={styles.title} data-exclude-nav>
+          <Link href={href}>{title}</Link>
+        </h3>
+        {description?.trim() && <p className={styles.description}>{description}</p>}
+        <div className={styles.links}>
+          {content?.trim() && (
+            <Link href={href} className={styles.link}>
+              Read the note →
+            </Link>
+          )}
+          {link && (
+            <a href={link} target="_blank" rel="noopener noreferrer" className={styles.link}>
+              View project ↗
+            </a>
+          )}
+        </div>
+      </div>
+      <span className={`stamp ${styles.stamp}`}>Filed</span>
+    </article>
   );
 };

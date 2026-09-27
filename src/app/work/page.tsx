@@ -1,4 +1,5 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Meta, Schema } from "@once-ui-system/core";
+import { SectionHead } from "@/components/SectionHead";
 import { baseURL, about, person, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
 import { getPosts } from "@/utils/utils";
@@ -17,7 +18,7 @@ export default async function Work() {
   const allProjects = getPosts(["src", "app", "work", "projects"]);
 
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <Column maxWidth="l" paddingTop="32">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -31,9 +32,14 @@ export default async function Work() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {work.title}
-      </Heading>
+      <SectionHead
+        as="h1"
+        index="02"
+        kicker="Evidence locker"
+        title={work.label}
+        count={allProjects.length}
+        unit="exhibits"
+      />
       <Projects />
     </Column>
   );

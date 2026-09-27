@@ -1,12 +1,14 @@
 import { getPosts } from "@/utils/utils";
 import { Grid } from "@once-ui-system/core";
 import Post from "./Post";
+import { CaseRow } from "./CaseRow";
+import { numberByPublishOrder } from "@/utils/dossier";
 
 interface PostsProps {
   range?: [number] | [number, number];
   columns?: "1" | "2" | "3";
   thumbnail?: boolean;
-  direction?: "row" | "column";
+  layout?: "grid" | "index";
   exclude?: string[];
   filterTag?: string;
 }
@@ -16,10 +18,12 @@ export function Posts({
   columns = "1",
   thumbnail = false,
   exclude = [],
-  direction,
+  layout = "grid",
   filterTag,
 }: PostsProps) {
   let allBlogs = getPosts(["src", "app", "blog", "posts"]);
+
+  const caseNumbers = numberByPublishOrder(allBlogs);
 
   // Exclude by slug (exact match)
   if (exclude.length) {
@@ -42,15 +46,28 @@ export function Posts({
     ? filtered.slice(range[0] - 1, range.length === 2 ? range[1] : filtered.length)
     : filtered;
 
+  if (displayedBlogs.length === 0) return null;
+
+  if (layout === "index") {
+    return (
+      <div style={{ width: "100%", borderTop: "1px solid var(--rule)" }}>
+        {displayedBlogs.map((post) => (
+          <CaseRow key={post.slug} post={post} caseNo={caseNumbers.get(post.slug) ?? 0} />
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <>
-      {displayedBlogs.length > 0 && (
-        <Grid columns={columns} s={{ columns: 1 }} fillWidth marginBottom="40" gap="16">
-          {displayedBlogs.map((post) => (
-            <Post key={post.slug} post={post} thumbnail={thumbnail} direction={direction} />
-          ))}
-        </Grid>
-      )}
-    </>
+    <Grid columns={columns} s={{ columns: 1 }} fillWidth marginBottom="40" gap="32">
+      {displayedBlogs.map((post) => (
+        <Post
+          key={post.slug}
+          post={post}
+          caseNo={caseNumbers.get(post.slug) ?? 0}
+          thumbnail={thumbnail}
+        />
+      ))}
+    </Grid>
   );
 }

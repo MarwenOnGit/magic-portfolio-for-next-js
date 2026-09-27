@@ -1,7 +1,69 @@
 @use "./breakpoints.scss" as breakpoints;
 
+.footer {
+  width: 100%;
+  margin-top: var(--static-space-64);
+  border-top: 3px double var(--rule-strong);
+}
+
+.inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--static-space-32) var(--static-space-24) var(--static-space-24);
+}
+
+// giant sign-off line that bleeds toward the page edges
+.eof {
+  margin: 0 0 var(--static-space-24);
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2rem, 5.4vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.slash {
+  color: var(--signal);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--static-space-16);
+  flex-wrap: wrap;
+}
+
+.social {
+  display: flex;
+  gap: var(--static-space-8);
+}
+
+.mobileSpacer {
+  display: none;
+}
+
 @media (max-width: breakpoints.$s) {
-    .mobile {
-        text-align: center;
-    }
+  .row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .eof {
+    white-space: normal;
+    text-align: center;
+  }
+
+  // room for the fixed bottom tab bar
+  .mobileSpacer {
+    display: block;
+    height: 72px;
+  }
 }

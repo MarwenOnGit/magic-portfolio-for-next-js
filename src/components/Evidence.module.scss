@@ -1,0 +1,168 @@
+// ---- inline figure --------------------------------------------------------
+
+.figure {
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--static-space-12) auto var(--static-space-24);
+}
+
+// real size, but never wider than the column or taller than 72% of the
+// viewport; 18px = mount padding + border
+.sized {
+  width: min(calc(var(--w) + 18px), 100%, calc(72vh * var(--r) + 18px));
+
+  .trigger,
+  .image {
+    width: 100%;
+  }
+
+  .image {
+    height: auto;
+    aspect-ratio: var(--r);
+    max-height: none;
+  }
+}
+
+.numbered {
+  counter-increment: evidence;
+}
+
+// the picture is mounted on a slightly raised card with two photo corners
+.mount {
+  position: relative;
+  display: block;
+  padding: 8px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 16px 36px -26px rgba(0, 0, 0, 0.7);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -1px;
+    left: -1px;
+    background: linear-gradient(135deg, var(--rule-strong) 50%, transparent 50%);
+  }
+
+  &::after {
+    bottom: -1px;
+    right: -1px;
+    background: linear-gradient(-45deg, var(--rule-strong) 50%, transparent 50%);
+  }
+}
+
+.trigger {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+// real size, never stretched; tall screenshots are capped to the viewport
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72vh;
+}
+
+// caption never widens the figure beyond the picture
+.caption {
+  width: 0;
+  min-width: 100%;
+  margin-top: var(--static-space-8);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.numbered .caption::before {
+  content: "Fig. " counter(evidence, decimal-leading-zero) " — ";
+  color: var(--signal);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+// numbered figures still get "Fig. 04" even without a usable caption
+.numbered .caption:empty {
+  display: block;
+}
+
+.numbered .caption:empty::before {
+  content: "Fig. " counter(evidence, decimal-leading-zero);
+}
+
+// ---- enlarged view --------------------------------------------------------
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--static-space-12);
+  padding: var(--static-space-24);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  animation: overlay-in 0.2s ease both;
+}
+
+.full {
+  max-width: 94vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border: 8px solid var(--paper-raised);
+  outline: 1px solid var(--rule-strong);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.overlayBar {
+  display: flex;
+  align-items: center;
+  gap: var(--static-space-24);
+  max-width: 94vw;
+}
+
+.close {
+  padding: 6px 12px;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  cursor: pointer;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: none;
+  }
+}

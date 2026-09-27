@@ -1,5 +1,6 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, SmartLink, Text } from "@once-ui-system/core";
+import { Redact } from "@/components/Redact";
 
 const person: Person = {
   firstName: "m0rgxn",
@@ -43,19 +44,18 @@ const social: Social = [
   },
 ];
 
-const homeHeadlineText =
-  "Junior penetration tester breaking Active Directory, web apps, and Azure for a living";
-
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  // generated dossier-style share card (see app/api/og/generate)
+  image: `/api/og/generate?title=${encodeURIComponent(person.name)}`,
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
   headline: (
-    <span className="glitch" data-text={homeHeadlineText}>
-      {homeHeadlineText}
-    </span>
+    <>
+      Junior penetration tester <Redact>breaking</Redact> Active Directory, web apps, and Azure{" "}
+      <Redact>for a living</Redact>
+    </>
   ),
   featured: {
     display: false,
