@@ -66,6 +66,17 @@ body {
   overflow-x: clip;
 }
 
+/* in-page anchors land below the sticky header, and glide there */
+html {
+  scroll-padding-top: 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body::after {
   content: "";
   position: fixed;
