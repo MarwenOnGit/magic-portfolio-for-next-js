@@ -2,21 +2,18 @@
 
 .terminal {
   width: 100%;
-  border: 1px solid var(--neutral-alpha-medium);
-  border-radius: 4px;
+  margin-top: var(--static-space-24);
+  border: 1px solid var(--rule-strong);
   overflow: hidden;
-  background: var(--neutral-background-strong);
-  box-shadow:
-    inset 0 0 0 1px var(--brand-alpha-weak),
-    0 24px 70px -28px rgba(0, 0, 0, 0.65),
-    var(--glow-brand-sm);
+  background: var(--paper-raised);
+  box-shadow: 10px 10px 0 var(--rule);
 }
 
 .body {
   font-family: var(--font-code);
   font-size: 0.875rem;
   line-height: 1.75;
-  color: var(--neutral-on-background-medium);
+  color: var(--ink-muted);
   padding: var(--static-space-24);
 }
 
@@ -24,12 +21,14 @@
 
 .banner {
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
   line-height: 0.9;
-  letter-spacing: 0.06em;
-  color: var(--brand-on-background-strong);
-  text-shadow: var(--glow-brand-md);
-  margin-bottom: var(--static-space-4);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--static-space-12);
 }
 
 .bannerSub {
@@ -43,11 +42,11 @@
 }
 
 .ok {
-  color: var(--brand-on-background-strong);
+  color: var(--ink);
 }
 
 .accent {
-  color: var(--accent-on-background-strong);
+  color: var(--signal);
 }
 
 .dim {
@@ -74,8 +73,7 @@
 }
 
 .prompt {
-  color: var(--brand-on-background-strong);
-  text-shadow: var(--glow-brand-sm);
+  color: var(--signal);
   white-space: nowrap;
 }
 
@@ -97,7 +95,7 @@
   color: var(--neutral-on-background-medium);
 
   a {
-    color: var(--brand-on-background-strong);
+    color: var(--signal);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -115,9 +113,9 @@
   width: 92px;
   height: 92px;
   object-fit: cover;
-  border: 1px solid var(--brand-solid-strong);
-  box-shadow: var(--glow-brand-sm);
-  border-radius: 3px;
+  border: 4px solid var(--paper);
+  outline: 1px solid var(--rule-strong);
+  filter: grayscale(1) contrast(1.2);
   flex-shrink: 0;
 }
 
@@ -126,7 +124,7 @@
 }
 
 .key {
-  color: var(--brand-on-background-medium);
+  color: var(--ink-faint);
   display: inline-block;
   width: 8ch;
 }
@@ -147,7 +145,7 @@
 }
 
 .perm {
-  color: var(--accent-on-background-medium);
+  color: var(--signal);
   margin-right: 1ch;
 }
 
@@ -165,7 +163,7 @@
 }
 
 .marker {
-  color: var(--accent-on-background-strong);
+  color: var(--signal);
   margin-right: 1ch;
 }
 
@@ -230,9 +228,6 @@
   .body {
     font-size: 0.8125rem;
     padding: var(--static-space-16);
-  }
-  .banner {
-    font-size: 2.25rem;
   }
   .avatar {
     width: 68px;

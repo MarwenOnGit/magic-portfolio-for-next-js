@@ -1,5 +1,5 @@
 import { getPosts } from "@/utils/utils";
-import { Column } from "@once-ui-system/core";
+import { numberByPublishOrder, firstTag } from "@/utils/dossier";
 import { ProjectCard } from "@/components";
 
 interface ProjectsProps {
@@ -10,6 +10,8 @@ interface ProjectsProps {
 
 export function Projects({ range, exclude, filterTag }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
+
+  const exhibitNumbers = numberByPublishOrder(allProjects);
 
   // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
@@ -33,7 +35,7 @@ export function Projects({ range, exclude, filterTag }: ProjectsProps) {
     : filtered;
 
   return (
-    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <div style={{ width: "100%", marginBottom: "var(--static-space-40)" }}>
       {displayedProjects.map((post, index) => (
         <ProjectCard
           priority={index < 2}
@@ -43,10 +45,12 @@ export function Projects({ range, exclude, filterTag }: ProjectsProps) {
           title={post.metadata.title}
           description={post.metadata.summary}
           content={post.content}
-          avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
+          exhibitNo={exhibitNumbers.get(post.slug) ?? 0}
+          publishedAt={post.metadata.publishedAt}
+          tag={firstTag(post.metadata.tag)}
           link={post.metadata.link || ""}
         />
       ))}
-    </Column>
+    </div>
   );
 }

@@ -1,0 +1,168 @@
+@use "./breakpoints.scss" as breakpoints;
+
+.exhibit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--static-space-32);
+  align-items: center;
+  padding: var(--static-space-32) 0;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+// alternate sides, magazine-style
+.exhibit:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+
+  .photo {
+    order: 2;
+    transform: rotate(1.5deg);
+  }
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--paper-raised);
+  border: 8px solid var(--paper-raised);
+  outline: 1px solid var(--rule);
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.7);
+  transform: rotate(-1.5deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  img {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15);
+    transition: filter 0.4s ease;
+  }
+}
+
+.exhibit:hover .photo {
+  transform: rotate(0deg) scale(1.02);
+
+  img {
+    filter: none;
+  }
+}
+
+// strip of translucent tape holding the photo to the page
+.tape {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  z-index: 1;
+  transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  backdrop-filter: blur(1px);
+  border-left: 1px dashed var(--rule-strong);
+  border-right: 1px dashed var(--rule-strong);
+}
+
+.noPhoto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--static-space-8);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    var(--rule) 10px 11px
+  );
+}
+
+.bigLetter {
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--signal);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-12);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    background: linear-gradient(var(--signal), var(--signal)) no-repeat left bottom / 0% 3px;
+    transition: background-size 0.35s ease;
+  }
+
+  a:hover {
+    background-size: 100% 3px;
+  }
+}
+
+.description {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.links {
+  display: flex;
+  gap: var(--static-space-24);
+  flex-wrap: wrap;
+}
+
+.link {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.stamp {
+  --stamp-rotate: 8deg;
+  position: absolute;
+  top: var(--static-space-24);
+  right: 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+@media (max-width: breakpoints.$s) {
+  .exhibit,
+  .exhibit:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: var(--static-space-24);
+
+    .photo {
+      order: 0;
+    }
+  }
+
+  .stamp {
+    top: auto;
+    bottom: var(--static-space-24);
+  }
+}

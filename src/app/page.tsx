@@ -1,18 +1,9 @@
-import {
-  Heading,
-  Text,
-  Button,
-  Avatar,
-  RevealFx,
-  Column,
-  Badge,
-  Row,
-  Schema,
-  Meta,
-  Line,
-} from "@once-ui-system/core";
-import { home, about, person, baseURL, routes, sameAs } from "@/resources";
+import { Column, Schema, Meta } from "@once-ui-system/core";
+import { home, about, blog, work, person, baseURL, routes, sameAs } from "@/resources";
 import { Mailchimp } from "@/components";
+import { Hero } from "@/components/home/Hero";
+import { SectionHead } from "@/components/SectionHead";
+import { getPosts } from "@/utils/utils";
 import { Projects } from "@/components/work/Projects";
 import { Posts } from "@/components/blog/Posts";
 
@@ -27,8 +18,11 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  const writeupCount = getPosts(["src", "app", "blog", "posts"]).length;
+  const noteCount = getPosts(["src", "app", "work", "projects"]).length;
+
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <Column maxWidth="l" gap="104" paddingY="12" horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -43,98 +37,31 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="m">
-        <Column maxWidth="s" horizontal="center" align="center">
-          {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
-              <Badge
-                className="hud-card hud-tag"
-                background="brand-alpha-weak"
-                border="brand-alpha-medium"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
-          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="16">
-            <Heading wrap="balance" variant="display-strong-l">
-              {home.headline}
-            </Heading>
-          </RevealFx>
-          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
-            <Text
-              wrap="balance"
-              onBackground="neutral-weak"
-              variant="heading-default-xl"
-              className="cursor-blink"
-            >
-              {home.subline}
-            </Text>
-          </RevealFx>
-          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
-          </RevealFx>
-        </Column>
-      </Column>
-      <RevealFx translateY="16" delay={0.6}>
-        <Projects range={[1, 1]} />
-      </RevealFx>
+      <Hero />
       {routes["/blog"] && (
-        <Column fillWidth gap="24" marginBottom="l">
-          <Row fillWidth paddingRight="64">
-            <Line maxWidth={48} />
-          </Row>
-          <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
-            <Row flex={1} paddingLeft="l" paddingTop="24">
-              <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                <Text onBackground="brand-medium" style={{ fontFamily: "var(--font-code)" }}>
-                  {"> "}
-                </Text>
-                Latest writeups
-              </Heading>
-            </Row>
-            <Row flex={3} paddingX="20">
-              <Posts range={[1, 2]} columns="2" />
-            </Row>
-          </Row>
-          <Row fillWidth paddingLeft="64" horizontal="end">
-            <Line maxWidth={48} />
-          </Row>
+        <Column fillWidth>
+          <SectionHead
+            index="01"
+            kicker="Case files"
+            title="Recent cases"
+            count={writeupCount}
+            href={blog.path}
+          />
+          <Posts range={[1, 5]} layout="index" />
         </Column>
       )}
-      <Projects range={[2]} />
+      {routes["/work"] && (
+        <Column fillWidth>
+          <SectionHead
+            index="02"
+            kicker="Field notes"
+            title="Exhibits"
+            count={noteCount}
+            href={work.path}
+          />
+          <Projects range={[1, 3]} />
+        </Column>
+      )}
       <Mailchimp />
     </Column>
   );

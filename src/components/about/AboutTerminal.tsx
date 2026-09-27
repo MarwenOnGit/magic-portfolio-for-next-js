@@ -35,11 +35,9 @@ export function AboutTerminal() {
   return (
     <div className={styles.terminal}>
       <div className="terminal-chrome-bar">
-        <div className="terminal-chrome-dots">
-          <span />
-          <span />
-          <span />
-        </div>
+        <span className="terminal-chrome-label">
+          <strong>▍</strong> Personnel record — session transcript
+        </span>
         <span className="terminal-chrome-label">guest@m0rgxn: ~ — zsh</span>
       </div>
 
@@ -102,7 +100,7 @@ export function AboutTerminal() {
                   <span className={styles.key}>status</span>
                   <span className={styles.statusRow}>
                     <span className="status-dot" />
-                    <span className="hud-tag" style={{ color: "var(--brand-on-background-strong)" }}>
+                    <span className="hud-tag" style={{ color: "var(--signal)" }}>
                       ACTIVE
                     </span>
                   </span>

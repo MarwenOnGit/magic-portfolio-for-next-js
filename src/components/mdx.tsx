@@ -67,7 +67,7 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
       marginTop="8"
       marginBottom="16"
       enlarge
-      radius="m"
+      radius="xs"
       border="neutral-alpha-medium"
       sizes="(max-width: 960px) 100vw, 960px"
       alt={alt}
@@ -138,7 +138,7 @@ function createCodeBlock(props: any) {
       <Column
         marginTop="8"
         marginBottom="16"
-        radius="m"
+        radius="xs"
         overflow="hidden"
         border="neutral-alpha-medium"
       >
@@ -147,10 +147,8 @@ function createCodeBlock(props: any) {
           horizontal="between"
           className="terminal-chrome-bar"
         >
-          <span className="terminal-chrome-dots">
-            <span></span>
-            <span></span>
-            <span></span>
+          <span className="terminal-chrome-label">
+            <strong>▍</strong> Evidence printout
           </span>
           <span className="terminal-chrome-label">{label}</span>
         </Row>

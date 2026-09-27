@@ -1,0 +1,146 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto 2rem;
+  align-items: center;
+  gap: var(--static-space-20);
+  padding: var(--static-space-20) var(--static-space-12);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  // ink wipes in from the left on hover
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%;
+  transition:
+    background-size 0.35s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+    color: var(--paper);
+  }
+}
+
+.no {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--signal);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: 850;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.summary {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.row:hover .summary {
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.75rem;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.row:hover .meta {
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.arrow {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  transition: transform 0.25s ease;
+}
+
+.row:hover .arrow {
+  transform: translateX(6px);
+  color: var(--signal);
+}
+
+// evidence photo that slides out over the row on hover
+.preview {
+  position: absolute;
+  right: 22%;
+  top: 50%;
+  width: 240px;
+  aspect-ratio: 16 / 10;
+  z-index: 2;
+  pointer-events: none;
+  border: 6px solid var(--paper-raised);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(-50%) rotate(6deg) scale(0.85);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.row:hover .preview {
+  opacity: 1;
+  transform: translateY(-50%) rotate(3deg) scale(1);
+}
+
+@media (max-width: breakpoints.$s) {
+  .row {
+    grid-template-columns: 2.75rem 1fr;
+    gap: var(--static-space-12);
+  }
+
+  .no {
+    font-size: 1.125rem;
+  }
+
+  .meta {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--static-space-12);
+  }
+
+  .arrow,
+  .preview {
+    display: none;
+  }
+
+  .summary {
+    white-space: normal;
+  }
+}
+
+@media (hover: none) {
+  .preview {
+    display: none;
+  }
+}

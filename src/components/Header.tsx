@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Fade, Flex, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
+import Link from "next/link";
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { routes, display, person, home, about, blog, work, gallery } from "@/resources";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
@@ -42,165 +42,62 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
 
 export default TimeDisplay;
 
+// Folder-tab nav entries, in display order; each is gated by its route flag.
+const navItems = [
+  { href: "/", label: home.label, match: (p: string) => p === "/" },
+  { href: "/about", label: about.label, match: (p: string) => p === "/about" },
+  { href: "/work", label: work.label, match: (p: string) => p.startsWith("/work") },
+  { href: "/blog", label: blog.label, match: (p: string) => p.startsWith("/blog") },
+  { href: "/gallery", label: gallery.label, match: (p: string) => p.startsWith("/gallery") },
+] as const;
+
 export const Header = () => {
   const pathname = usePathname() ?? "";
 
   return (
-    <>
-      <Fade s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
-      <Fade
-        hide
-        s={{ hide: false }}
-        fillWidth
-        position="fixed"
-        bottom="0"
-        to="top"
-        height="80"
-        zIndex={9}
-      />
-      <Row
-        fitHeight
-        className={styles.position}
-        position="sticky"
-        as="header"
-        zIndex={9}
-        fillWidth
-        padding="8"
-        horizontal="center"
-        data-border="rounded"
-        s={{
-          position: "fixed",
-        }}
-      >
-        <Row paddingLeft="12" fillWidth vertical="center" gap="8" textVariant="body-default-s">
+    <header className={styles.strip}>
+      <div className={styles.inner}>
+        <div className={styles.meta}>
           {display.location && (
-            <Row s={{ hide: true }} vertical="center" gap="8">
+            <>
               <span className="status-dot" />
-              <Text
-                variant="label-default-s"
-                onBackground="neutral-weak"
-                style={{ fontFamily: "var(--font-code)" }}
-              >
-                root@{person.firstName.toLowerCase()}:~$ {person.location}
-              </Text>
-            </Row>
+              <span className="dossier-label">
+                File Nº 0x6D <span className={styles.sep}>/</span> Subject:{" "}
+                <strong>{person.name}</strong>
+              </span>
+            </>
           )}
-        </Row>
-        <Row fillWidth horizontal="center">
-          <Row
-            className="hud-card"
-            background="page"
-            border="brand-alpha-medium"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            horizontal="center"
-            zIndex={1}
-          >
-            <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-              {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
-              )}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
-              {routes["/about"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href="/about"
-                      label={about.label}
-                      selected={pathname === "/about"}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href="/about"
-                      selected={pathname === "/about"}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/work"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="grid"
-                      href="/work"
-                      label={work.label}
-                      selected={pathname.startsWith("/work")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="grid"
-                      href="/work"
-                      selected={pathname.startsWith("/work")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/blog"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href="/blog"
-                      label={blog.label}
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href="/blog"
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/gallery"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="gallery"
-                      href="/gallery"
-                      label={gallery.label}
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="gallery"
-                      href="/gallery"
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
-                </>
-              )}
-              {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
-                </>
-              )}
-            </Row>
-          </Row>
-        </Row>
-        <Flex fillWidth horizontal="end" vertical="center">
-          <Flex
-            paddingRight="12"
-            horizontal="end"
-            vertical="center"
-            textVariant="body-default-s"
-            gap="20"
-          >
-            <Flex s={{ hide: true }} style={{ fontFamily: "var(--font-code)" }}>
-              {display.time && <TimeDisplay timeZone={person.location} />}
-            </Flex>
-          </Flex>
-        </Flex>
-      </Row>
-    </>
+        </div>
+
+        <nav className={styles.tabs} aria-label="Main">
+          {navItems.map(
+            (item) =>
+              routes[item.href as keyof typeof routes] && (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={styles.tab}
+                  aria-current={item.match(pathname) ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ),
+          )}
+          {display.themeSwitcher && (
+            <span className={styles.toggle}>
+              <ThemeToggle />
+            </span>
+          )}
+        </nav>
+
+        <div className={`${styles.meta} ${styles.metaEnd}`}>
+          {display.time && (
+            <span className="dossier-label">
+              Local <strong><TimeDisplay timeZone={person.location} /></strong>
+            </span>
+          )}
+        </div>
+      </div>
+    </header>
   );
 };
