@@ -1,6 +1,7 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
 import { slugify as transliterate } from "transliteration";
+import { Evidence } from "@/components/Evidence";
 
 import {
   Heading,
@@ -56,25 +57,13 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
   );
 }
 
-function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
+function createImage({ alt, src }: { alt?: string; src: string }) {
   if (!src) {
     console.error("Media requires a valid 'src' property.");
     return null;
   }
 
-  return (
-    <Media
-      marginTop="8"
-      marginBottom="16"
-      enlarge
-      radius="xs"
-      border="neutral-alpha-medium"
-      sizes="(max-width: 960px) 100vw, 960px"
-      alt={alt}
-      src={src}
-      {...props}
-    />
-  );
+  return <Evidence src={src} alt={alt} />;
 }
 
 function slugify(str: string): string {

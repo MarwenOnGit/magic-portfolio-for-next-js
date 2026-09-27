@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { exhibitLetter, fileDate } from "@/utils/dossier";
+import { Mount } from "@/components/Mount";
 import styles from "./ProjectCard.module.scss";
 
 interface ProjectCardProps {
@@ -36,12 +36,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <Link href={href} className={styles.photo} tabIndex={-1} aria-hidden>
         <span className={styles.tape} />
         {images[0] ? (
-          <Image
+          <Mount
             src={images[0]}
             alt=""
-            fill
             priority={priority}
-            sizes="(max-width: 768px) 100vw, 420px"
+            sizes="(max-width: 768px) 100vw, 520px"
           />
         ) : (
           <span className={styles.noPhoto}>

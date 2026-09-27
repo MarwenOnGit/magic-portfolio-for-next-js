@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { caseNumber, fileDate, firstTag, shortTitle } from "@/utils/dossier";
+import { Mount } from "@/components/Mount";
 import styles from "./CaseRow.module.scss";
 
 interface CaseRowProps {
@@ -29,7 +29,7 @@ export function CaseRow({ post, caseNo }: CaseRowProps) {
       </span>
       {post.metadata.image && (
         <span className={styles.preview} aria-hidden>
-          <Image src={post.metadata.image} alt="" fill sizes="260px" />
+          <Mount src={post.metadata.image} alt="" sizes="260px" />
         </span>
       )}
     </Link>

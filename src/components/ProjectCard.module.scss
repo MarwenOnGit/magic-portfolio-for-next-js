@@ -29,27 +29,21 @@
 .photo {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  align-self: center;
   background: var(--paper-raised);
   border: 8px solid var(--paper-raised);
   outline: 1px solid var(--rule);
   box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.7);
   transform: rotate(-1.5deg);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-  img {
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.15);
-    transition: filter 0.4s ease;
-  }
+.exhibit:hover {
+  --photo-filter: var(--photo-developed);
 }
 
 .exhibit:hover .photo {
   transform: rotate(0deg) scale(1.02);
-
-  img {
-    filter: none;
-  }
 }
 
 // strip of translucent tape holding the photo to the page
@@ -68,8 +62,8 @@
 }
 
 .noPhoto {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  aspect-ratio: 16 / 10;
   display: flex;
   flex-direction: column;
   align-items: center;

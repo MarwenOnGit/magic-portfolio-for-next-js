@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { caseNumber, fileDate, firstTag, shortTitle } from "@/utils/dossier";
+import { Mount } from "@/components/Mount";
 import styles from "./Post.module.scss";
 
 interface PostProps {
@@ -18,14 +18,13 @@ export default function Post({ post, caseNo, thumbnail }: PostProps) {
       <span className={styles.tab}>Case {caseNumber(caseNo)}</span>
       <div className={styles.sheet}>
         {post.metadata.image && thumbnail && (
-          <div className={styles.photo}>
-            <Image
-              src={post.metadata.image}
-              alt={`Thumbnail of ${post.metadata.title}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 480px"
-            />
-          </div>
+          <Mount
+            className={styles.photo}
+            src={post.metadata.image}
+            alt={`Thumbnail of ${post.metadata.title}`}
+            sizes="(max-width: 768px) 100vw, 480px"
+            ratio={16 / 10}
+          />
         )}
         <span className={`stamp ${styles.stamp}`}>Rooted</span>
         <span className="dossier-label">

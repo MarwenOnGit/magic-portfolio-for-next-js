@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { CustomMDX, ScrollToHash } from "@/components";
-import { Meta, Schema, Column, HeadingNav, Row, Media } from "@once-ui-system/core";
+import { Meta, Schema, Column, HeadingNav, Row } from "@once-ui-system/core";
+import { Evidence } from "@/components/Evidence";
 import { baseURL, about, blog, person } from "@/resources";
 import { caseNumber, fileDate, firstTag, numberByPublishOrder, shortTitle } from "@/utils/dossier";
 import { getPosts } from "@/utils/utils";
@@ -90,20 +91,13 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             stamp="Rooted"
           />
           {post.metadata.image && (
-            <figure style={{ margin: 0, width: "100%" }}>
-              <Media
-                src={post.metadata.image}
-                alt={post.metadata.title}
-                aspectRatio="16/9"
-                priority
-                sizes="(min-width: 768px) 100vw, 768px"
-                border="neutral-alpha-medium"
-                radius="xs"
-              />
-              <figcaption className="dossier-label" style={{ marginTop: 8, fontSize: "0.6875rem" }}>
-                Evidence photo — case {caseNumber(caseNo)}
-              </figcaption>
-            </figure>
+            <Evidence
+              src={post.metadata.image}
+              alt={post.metadata.title}
+              caption={`Evidence photo — case ${caseNumber(caseNo)}`}
+              numbered={false}
+              priority
+            />
           )}
           <Column as="article" maxWidth="s" className="dossier-article">
             <CustomMDX source={post.content} />

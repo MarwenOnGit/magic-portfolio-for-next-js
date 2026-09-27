@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getPosts } from "@/utils/utils";
-import { Meta, Schema, Column, Media } from "@once-ui-system/core";
+import { Meta, Schema, Column } from "@once-ui-system/core";
+import { Evidence } from "@/components/Evidence";
 import { baseURL, about, person, work } from "@/resources";
 import { exhibitLetter, fileDate, firstTag, numberByPublishOrder } from "@/utils/dossier";
 import { CaseHeader } from "@/components/CaseHeader";
@@ -90,13 +91,12 @@ export default async function Project({
         size="m"
       />
       {post.metadata.images.length > 0 && (
-        <Media
-          priority
-          aspectRatio="16 / 9"
-          radius="xs"
-          border="neutral-alpha-medium"
-          alt={post.metadata.title}
+        <Evidence
           src={post.metadata.images[0]}
+          alt={post.metadata.title}
+          caption={`Exhibit ${exhibitLetter(exhibitNo)} — cover`}
+          numbered={false}
+          priority
         />
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs" className="dossier-article">

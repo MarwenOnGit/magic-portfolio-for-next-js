@@ -45,6 +45,10 @@
 :root {
   --font-weight-display-strong: 800;
   --font-weight-heading-strong: 700;
+  /* photos on file are "photocopies" until hovered (developed); parents
+     switch --photo-filter, see components/Mount */
+  --photo-filter: grayscale(1) sepia(0.18) contrast(1.12);
+  --photo-developed: grayscale(0) sepia(0) contrast(1);
   /* speckle mask that makes stamps look like real, unevenly inked rubber */
   --ink-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }
@@ -296,6 +300,10 @@ body::before {
 }
 
 /* ---- long-form article typography (writeups + notes) ----------------------- */
+
+.dossier-article {
+  counter-reset: evidence;
+}
 
 .dossier-article a:not([class*="button"]):not(.heading-link) {
   color: var(--signal);
