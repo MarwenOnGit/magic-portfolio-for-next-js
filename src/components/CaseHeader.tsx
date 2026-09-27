@@ -7,6 +7,7 @@ interface CaseHeaderProps {
   fileLabel: string;
   date?: string;
   tag?: string;
+  minutes?: number;
   title: string;
   subtitle?: string;
   stamp: string;
@@ -20,6 +21,7 @@ export function CaseHeader({
   fileLabel,
   date,
   tag,
+  minutes,
   title,
   subtitle,
   stamp,
@@ -35,6 +37,7 @@ export function CaseHeader({
           <strong className="dossier-signal">{fileLabel}</strong>
           {date && <> · Filed {date}</>}
           {tag && <> · {tag}</>}
+          {minutes && <> · {minutes} min read</>}
         </span>
       </div>
       <hr className="dossier-rule" />

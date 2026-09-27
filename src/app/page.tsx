@@ -2,6 +2,7 @@ import { Column, Schema, Meta } from "@once-ui-system/core";
 import { home, about, blog, work, person, baseURL, routes, sameAs } from "@/resources";
 import { Mailchimp } from "@/components";
 import { Hero } from "@/components/home/Hero";
+import { Closer } from "@/components/home/Closer";
 import { SectionHead } from "@/components/SectionHead";
 import { getPosts } from "@/utils/utils";
 import { Projects } from "@/components/work/Projects";
@@ -62,6 +63,7 @@ export default function Home() {
           <Projects range={[1, 3]} />
         </Column>
       )}
+      {routes["/about"] && <Closer />}
       <Mailchimp />
     </Column>
   );

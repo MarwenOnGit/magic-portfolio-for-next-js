@@ -15,7 +15,7 @@ type TimeDisplayProps = {
 };
 
 const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
-  const [currentTime, setCurrentTime] = useState("");
+  const [currentTime, setCurrentTime] = useState("--:--:--");
 
   useEffect(() => {
     const updateTime = () => {
@@ -53,9 +53,12 @@ const navItems = [
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  // single writeup / note: show a reading-progress line under the strip
+  const isReading = /^\/(blog|work)\/[^/]+/.test(pathname);
 
   return (
     <header className={styles.strip}>
+      {isReading && <span className={styles.progress} aria-hidden />}
       <div className={styles.inner}>
         <div className={styles.meta}>
           {display.location && (

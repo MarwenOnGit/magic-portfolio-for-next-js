@@ -11,6 +11,35 @@
   border-bottom: 3px double var(--rule-strong);
 }
 
+// reading progress, driven by page scroll (no JS); hidden where unsupported
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    background: var(--signal);
+    transform-origin: left;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -111,6 +140,11 @@
 
   .meta {
     display: none;
+  }
+
+  .progress {
+    bottom: auto;
+    top: -3px;
   }
 
   .tabs {

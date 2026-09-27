@@ -50,3 +50,10 @@ export function numberByPublishOrder(
       .map((post, i) => [post.slug, i + 1]),
   );
 }
+
+/** Minutes to read prose, ignoring fenced code (tool output isn't "read"). */
+export function readingMinutes(mdx: string): number {
+  const prose = mdx.replace(/```[\s\S]*?```/g, " ").replace(/<[^>]+>/g, " ");
+  const words = prose.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}

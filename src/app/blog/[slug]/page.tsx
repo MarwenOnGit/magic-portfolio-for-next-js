@@ -3,7 +3,14 @@ import { CustomMDX, ScrollToHash } from "@/components";
 import { Meta, Schema, Column, HeadingNav, Row } from "@once-ui-system/core";
 import { Evidence } from "@/components/Evidence";
 import { baseURL, about, blog, person } from "@/resources";
-import { caseNumber, fileDate, firstTag, numberByPublishOrder, shortTitle } from "@/utils/dossier";
+import {
+  caseNumber,
+  fileDate,
+  firstTag,
+  numberByPublishOrder,
+  readingMinutes,
+  shortTitle,
+} from "@/utils/dossier";
 import { getPosts } from "@/utils/utils";
 import { Metadata } from "next";
 import React from "react";
@@ -55,7 +62,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     notFound();
   }
 
-  const caseNo = numberByPublishOrder(getPosts(["src", "app", "blog", "posts"])).get(post.slug) ?? 0;
+  const caseNo =
+    numberByPublishOrder(getPosts(["src", "app", "blog", "posts"])).get(post.slug) ?? 0;
 
   return (
     <Row fillWidth>
@@ -86,6 +94,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             fileLabel={`Case ${caseNumber(caseNo)}`}
             date={fileDate(post.metadata.publishedAt)}
             tag={firstTag(post.metadata.tag)}
+            minutes={readingMinutes(post.content)}
             title={shortTitle(post.metadata.title)}
             subtitle={post.metadata.subtitle}
             stamp="Rooted"
@@ -102,11 +111,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column as="article" maxWidth="s" className="dossier-article">
             <CustomMDX source={post.content} />
           </Column>
-          
-          <ShareSection 
-            title={post.metadata.title} 
-            url={`${baseURL}${blog.path}/${post.slug}`} 
-          />
+
+          <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
 
           <Column fillWidth marginTop="40">
             <SectionHead

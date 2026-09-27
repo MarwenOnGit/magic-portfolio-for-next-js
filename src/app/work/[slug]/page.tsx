@@ -3,7 +3,13 @@ import { getPosts } from "@/utils/utils";
 import { Meta, Schema, Column, HeadingNav, Row } from "@once-ui-system/core";
 import { Evidence } from "@/components/Evidence";
 import { baseURL, about, person, work } from "@/resources";
-import { exhibitLetter, fileDate, firstTag, numberByPublishOrder } from "@/utils/dossier";
+import {
+  exhibitLetter,
+  fileDate,
+  firstTag,
+  numberByPublishOrder,
+  readingMinutes,
+} from "@/utils/dossier";
 import { CaseHeader } from "@/components/CaseHeader";
 import { SectionHead } from "@/components/SectionHead";
 import { ScrollToHash, CustomMDX } from "@/components";
@@ -89,6 +95,7 @@ export default async function Project({
             fileLabel={`Exhibit ${exhibitLetter(exhibitNo)}`}
             date={fileDate(post.metadata.publishedAt)}
             tag={firstTag(post.metadata.tag)}
+            minutes={readingMinutes(post.content)}
             title={post.metadata.title}
             subtitle={post.metadata.subtitle}
             stamp="Filed"

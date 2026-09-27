@@ -153,8 +153,7 @@ body::before {
 }
 
 /* typewritten metadata: dates, case numbers, tags, small captions */
-.dossier-label,
-.hud-tag {
+.dossier-label {
   font-family: var(--font-label);
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
@@ -283,31 +282,6 @@ body::before {
 @keyframes rec-blink {
   0%, 60% { opacity: 1; }
   61%, 100% { opacity: 0.15; }
-}
-
-/* ---- evidence printout chrome (wraps MDX code blocks) ---------------------- */
-
-.terminal-chrome-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--static-space-8);
-  padding: var(--static-space-8) var(--static-space-12);
-  background: var(--paper-raised);
-  border-bottom: 1px dashed var(--rule-strong);
-}
-
-.terminal-chrome-label {
-  font-family: var(--font-label);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.terminal-chrome-label strong {
-  color: var(--signal);
-  font-weight: 700;
 }
 
 /* ---- long-form article typography (writeups + notes) ----------------------- */
@@ -439,19 +413,4 @@ a.dossier-signal:not(.button):hover {
 
 .dossier-toc [class*="brand-strong"] {
   background: var(--signal) !important;
-}
-
-/* ---- skill tags ----------------------------------------------------------- */
-
-.dossier-tag {
-  border-radius: 0 !important;
-  background: transparent !important;
-  border-color: var(--rule-strong) !important;
-  color: var(--ink) !important;
-}
-
-.dossier-tag * {
-  font-family: var(--font-label);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
