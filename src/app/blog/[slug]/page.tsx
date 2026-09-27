@@ -130,7 +130,10 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
         m={{ hide: true }}
         style={{ maxHeight: "calc(100vh - 100px)", overflowY: "auto" }}
       >
-        <HeadingNav fitHeight />
+        <span className="dossier-label">
+          <span className="dossier-signal">§</span> Contents
+        </span>
+        <HeadingNav fitHeight header={false} className="dossier-toc" />
       </Column>
     </Row>
   );

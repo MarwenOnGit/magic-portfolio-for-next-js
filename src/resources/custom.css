@@ -354,3 +354,93 @@ a.dossier-signal:not(.button),
 a.dossier-signal:not(.button):hover {
   color: var(--signal);
 }
+
+/* ---- evidence printout (MDX code blocks) -----------------------------------
+   One square frame; Once UI's CodeBlock header becomes the printout's label
+   row (keeps its language label + copy button). */
+
+.printout {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+}
+
+.printout > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.printout > div > div {
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
+/* label row: "▍ EVIDENCE PRINTOUT — BASH" + copy */
+.printout > div > div:first-child {
+  border-bottom: 1px dashed var(--rule-strong) !important;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.printout > div > div:first-child > :first-child::before {
+  content: "▍ Evidence printout —\00a0";
+  color: var(--signal);
+  font-weight: 700;
+}
+
+/* long dumps (full nmap output etc.) scroll inside the printout instead of
+   stretching the page by thousands of pixels */
+.printout pre {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  max-height: 34rem;
+  overflow-y: auto;
+}
+
+/* ---- inline code: typed onto the page ------------------------------------- */
+
+.dossier-code {
+  border-radius: 0 !important;
+  border-color: var(--rule-strong) !important;
+  background: var(--signal-soft) !important;
+  color: var(--ink) !important;
+  font-size: 0.85em;
+}
+
+/* ---- contents nav (Once UI HeadingNav) ------------------------------------ */
+
+.dossier-toc a {
+  font-family: var(--font-label);
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.dossier-toc a:hover {
+  color: var(--ink);
+}
+
+.dossier-toc .radius-full,
+.dossier-toc .radius-s {
+  border-radius: 0 !important;
+}
+
+.dossier-toc [class*="brand-strong"] {
+  background: var(--signal) !important;
+}
+
+/* ---- skill tags ----------------------------------------------------------- */
+
+.dossier-tag {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-color: var(--rule-strong) !important;
+  color: var(--ink) !important;
+}
+
+.dossier-tag * {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

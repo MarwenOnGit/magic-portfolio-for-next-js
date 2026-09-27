@@ -111,7 +111,7 @@ function createParagraph({ children }: TextProps) {
 }
 
 function createInlineCode({ children }: { children: ReactNode }) {
-  return <InlineCode>{children}</InlineCode>;
+  return <InlineCode className="dossier-code">{children}</InlineCode>;
 }
 
 function createCodeBlock(props: any) {
@@ -124,22 +124,7 @@ function createCodeBlock(props: any) {
     const label = language.charAt(0).toUpperCase() + language.slice(1);
 
     return (
-      <Column
-        marginTop="8"
-        marginBottom="16"
-        radius="xs"
-        overflow="hidden"
-        border="neutral-alpha-medium"
-      >
-        <Row
-          vertical="center"
-          horizontal="between"
-          className="terminal-chrome-bar"
-        >
-          <span className="terminal-chrome-label">
-            <strong>▍</strong> Evidence printout
-          </span>
-        </Row>
+      <Column marginTop="8" marginBottom="16" overflow="hidden" className="printout">
         <CodeBlock
           codes={[
             {

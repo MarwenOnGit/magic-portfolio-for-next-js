@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getPosts } from "@/utils/utils";
-import { Meta, Schema, Column } from "@once-ui-system/core";
+import { Meta, Schema, Column, HeadingNav, Row } from "@once-ui-system/core";
 import { Evidence } from "@/components/Evidence";
 import { baseURL, about, person, work } from "@/resources";
 import { exhibitLetter, fileDate, firstTag, numberByPublishOrder } from "@/utils/dossier";
@@ -61,57 +61,78 @@ export default async function Project({
     numberByPublishOrder(getPosts(["src", "app", "work", "projects"])).get(post.slug) ?? 0;
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={
-          post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
-        }
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
-      <CaseHeader
-        backHref={work.path}
-        backLabel={`All ${work.label.toLowerCase()}`}
-        fileLabel={`Exhibit ${exhibitLetter(exhibitNo)}`}
-        date={fileDate(post.metadata.publishedAt)}
-        tag={firstTag(post.metadata.tag)}
-        title={post.metadata.title}
-        subtitle={post.metadata.subtitle}
-        stamp="Filed"
-        size="m"
-      />
-      {post.metadata.images.length > 0 && (
-        <Evidence
-          src={post.metadata.images[0]}
-          alt={post.metadata.title}
-          caption={`Exhibit ${exhibitLetter(exhibitNo)} — cover`}
-          numbered={false}
-          priority
-        />
-      )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs" className="dossier-article">
-        <CustomMDX source={post.content} />
+    <Row fillWidth>
+      <Row maxWidth={12} m={{ hide: true }} />
+      <Row fillWidth horizontal="center">
+        <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
+          <Schema
+            as="blogPosting"
+            baseURL={baseURL}
+            path={`${work.path}/${post.slug}`}
+            title={post.metadata.title}
+            description={post.metadata.summary}
+            datePublished={post.metadata.publishedAt}
+            dateModified={post.metadata.publishedAt}
+            image={
+              post.metadata.image ||
+              `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
+            }
+            author={{
+              name: person.name,
+              url: `${baseURL}${about.path}`,
+              image: `${baseURL}${person.avatar}`,
+            }}
+          />
+          <CaseHeader
+            backHref={work.path}
+            backLabel={`All ${work.label.toLowerCase()}`}
+            fileLabel={`Exhibit ${exhibitLetter(exhibitNo)}`}
+            date={fileDate(post.metadata.publishedAt)}
+            tag={firstTag(post.metadata.tag)}
+            title={post.metadata.title}
+            subtitle={post.metadata.subtitle}
+            stamp="Filed"
+            size="m"
+          />
+          {post.metadata.images.length > 0 && (
+            <Evidence
+              src={post.metadata.images[0]}
+              alt={post.metadata.title}
+              caption={`Exhibit ${exhibitLetter(exhibitNo)} — cover`}
+              numbered={false}
+              priority
+            />
+          )}
+          <Column style={{ margin: "auto" }} as="article" maxWidth="s" className="dossier-article">
+            <CustomMDX source={post.content} />
+          </Column>
+          <Column fillWidth marginTop="40">
+            <SectionHead
+              index="→"
+              kicker="Also in evidence"
+              title="Other exhibits"
+              href={work.path}
+            />
+            <Projects exclude={[post.slug]} range={[1, 3]} />
+          </Column>
+          <ScrollToHash />
+        </Column>
+      </Row>
+      <Column
+        maxWidth={12}
+        paddingLeft="40"
+        fitHeight
+        position="sticky"
+        top="80"
+        gap="16"
+        m={{ hide: true }}
+        style={{ maxHeight: "calc(100vh - 100px)", overflowY: "auto" }}
+      >
+        <span className="dossier-label">
+          <span className="dossier-signal">§</span> Contents
+        </span>
+        <HeadingNav fitHeight header={false} className="dossier-toc" />
       </Column>
-      <Column fillWidth marginTop="40">
-        <SectionHead
-          index="→"
-          kicker="Also in evidence"
-          title="Other exhibits"
-          href={work.path}
-        />
-        <Projects exclude={[post.slug]} range={[1, 3]} />
-      </Column>
-      <ScrollToHash />
-    </Column>
+    </Row>
   );
 }

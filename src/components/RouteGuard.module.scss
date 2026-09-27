@@ -1,0 +1,43 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--static-space-20);
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: var(--static-space-80) 0 var(--static-space-128);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(3rem, 12vw, 6rem);
+}
+
+.stamp {
+  --stamp-rotate: -7deg;
+  font-size: 1.1rem;
+}
+
+.field {
+  width: 100%;
+}
+
+.submit {
+  padding: var(--static-space-12) var(--static-space-20);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { Row, Text, Button, useToast } from "@once-ui-system/core";
+import { Icon, useToast } from "@once-ui-system/core";
 import { socialSharing } from "@/resources";
+import styles from "./ShareSection.module.scss";
 
 interface ShareSectionProps {
   title: string;
@@ -104,24 +105,32 @@ export function ShareSection({ title, url }: ShareSectionProps) {
     .filter(platform => platform.name); // Filter out platforms that don't exist in our definitions
 
   return (
-    <Row fillWidth center gap="16" marginTop="32" marginBottom="16">
-      <Text variant="label-default-m" onBackground="neutral-weak">
-        Share this post:
-      </Text>
-      <Row data-border="rounded" gap="16" horizontal="center" wrap>
-        {enabledPlatforms.map((platform, index) => (
-          <Button key={index} variant="secondary" size="s" href={platform.generateUrl(title, url)} prefixIcon={platform.icon} />
+    <div className={styles.share}>
+      <span className="dossier-label">
+        <span className="dossier-signal">§</span> Distribute this file
+      </span>
+      <div className={styles.actions}>
+        {enabledPlatforms.map((platform) => (
+          <a
+            key={platform.key}
+            className={styles.action}
+            href={platform.generateUrl(title, url)}
+            {...(platform.key === "email"
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
+          >
+            <Icon name={platform.icon} size="xs" />
+            {platform.label}
+          </a>
         ))}
-        
+
         {socialSharing.platforms.copyLink && (
-          <Button
-            variant="secondary"
-            size="s"
-            onClick={handleCopy}
-            prefixIcon="openLink"
-          />
+          <button type="button" className={styles.action} onClick={handleCopy}>
+            <Icon name="openLink" size="xs" />
+            Copy link
+          </button>
         )}
-      </Row>
-    </Row>
+      </div>
+    </div>
   );
 }

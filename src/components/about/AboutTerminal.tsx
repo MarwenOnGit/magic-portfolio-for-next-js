@@ -168,7 +168,12 @@ export function AboutTerminal() {
                   {skill.tags && skill.tags.length > 0 && (
                     <Row wrap gap="8" className={styles.tags}>
                       {skill.tags.map((tag, tagIdx) => (
-                        <Tag key={`${skill.title}-${tagIdx}`} size="m" prefixIcon={tag.icon}>
+                        <Tag
+                          key={`${skill.title}-${tagIdx}`}
+                          size="m"
+                          prefixIcon={tag.icon}
+                          className="dossier-tag"
+                        >
                           {tag.name}
                         </Tag>
                       ))}
