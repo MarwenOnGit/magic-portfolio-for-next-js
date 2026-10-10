@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="'Courier New', ui-monospace, monospace">
+  <rect x="0" y="0" width="860" height="470" fill="#1a1916"/>
+  <rect x="24" y="24" width="210" height="26" fill="#ff4a33"/>
+  <text x="34" y="42" fill="#12110f" font-size="14" font-weight="bold" letter-spacing="1">AZURE RBAC</text>
+  <text x="248" y="43" fill="#aaa497" font-size="12.5">controls access to Azure resources, down the scope hierarchy</text>
+
+  <!-- hierarchy stack -->
+  <g>
+    <rect x="48" y="78" width="430" height="58" fill="#12110f" stroke="#ebe5d6" stroke-width="1.6"/>
+    <text x="64" y="104" fill="#ebe5d6" font-size="13.5" font-weight="bold">Management group</text>
+    <text x="64" y="124" fill="#6f6a5f" font-size="11.5">widest scope · groups subscriptions</text>
+    <line x1="263" y1="136" x2="263" y2="158" stroke="#ebe5d6" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <rect x="78" y="160" width="400" height="58" fill="#12110f" stroke="#ebe5d6" stroke-width="1.6"/>
+    <text x="94" y="186" fill="#ebe5d6" font-size="13.5" font-weight="bold">Subscription</text>
+    <text x="94" y="206" fill="#6f6a5f" font-size="11.5">billing and policy boundary</text>
+    <line x1="278" y1="218" x2="278" y2="240" stroke="#ebe5d6" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <rect x="108" y="242" width="370" height="58" fill="#12110f" stroke="#ebe5d6" stroke-width="1.6"/>
+    <text x="124" y="268" fill="#ebe5d6" font-size="13.5" font-weight="bold">Resource group</text>
+    <text x="124" y="288" fill="#6f6a5f" font-size="11.5">holds related resources</text>
+    <line x1="293" y1="300" x2="293" y2="322" stroke="#ebe5d6" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <rect x="138" y="324" width="340" height="66" fill="#12110f" stroke="#ebe5d6" stroke-width="1.6"/>
+    <text x="154" y="350" fill="#ebe5d6" font-size="13.5" font-weight="bold">Resource</text>
+    <text x="154" y="372" fill="#6f6a5f" font-size="11.5">VM · Storage · App Service · Key Vault</text>
+  </g>
+
+  <!-- scope bracket -->
+  <path d="M498,84 L512,84 L512,384 L498,384" fill="none" stroke="#ff4a33" stroke-width="1.4"/>
+  <text transform="translate(534,318) rotate(-90)" fill="#ff4a33" font-size="11.5">inherited downward</text>
+
+  <!-- inheritance note, bottom band -->
+  <text x="48" y="426" fill="#aaa497" font-size="12">A role assigned at a higher scope is inherited by everything below it.</text>
+
+  <!-- roles -->
+  <rect x="560" y="78" width="252" height="150" fill="none" stroke="#ebe5d6" stroke-width="1.4"/>
+  <text x="576" y="102" fill="#ebe5d6" font-size="13" font-weight="bold">RBAC roles</text>
+  <text x="576" y="126" fill="#aaa497" font-size="12">Owner</text>
+  <text x="576" y="146" fill="#aaa497" font-size="12">Contributor</text>
+  <text x="664" y="146" fill="#6f6a5f" font-size="10.5">manages, can't grant access</text>
+  <text x="576" y="166" fill="#aaa497" font-size="12">User Access Administrator</text>
+  <text x="576" y="186" fill="#aaa497" font-size="12">Reader</text>
+  <text x="576" y="212" fill="#6f6a5f" font-size="11">scoped: VM Contributor, etc.</text>
+
+  <!-- contrast box -->
+  <rect x="560" y="244" width="252" height="146" fill="none" stroke="#ff4a33" stroke-width="1.4"/>
+  <text x="576" y="268" fill="#ff4a33" font-size="13" font-weight="bold">Entra ID roles</text>
+  <text x="576" y="292" fill="#aaa497" font-size="12">govern the directory, not</text>
+  <text x="576" y="310" fill="#aaa497" font-size="12">this resource hierarchy:</text>
+  <text x="576" y="334" fill="#6f6a5f" font-size="11.5">Global Administrator</text>
+  <text x="576" y="352" fill="#6f6a5f" font-size="11.5">Privileged Role Administrator</text>
+  <text x="576" y="370" fill="#6f6a5f" font-size="11.5">Application Administrator</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ebe5d6"/>
+    </marker>
+  </defs>
+</svg>
