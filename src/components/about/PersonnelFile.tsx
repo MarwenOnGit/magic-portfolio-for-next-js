@@ -7,7 +7,7 @@ import { FileIndex } from "./FileIndex";
 import styles from "./PersonnelFile.module.scss";
 
 const cvHref = "/files/marouan-ben-hmed-cv.pdf";
-const rankLine = "Top 5 · HackTheBox Tunisia · 70+ machines solved";
+const rankLine = "Top 5 · HackTheBox Tunisia · 80+ machines solved";
 
 // "https://github.com/MarwenOnGit" -> "github.com/MarwenOnGit", "mailto:x@y" -> "x@y"
 function handle(link: string) {
@@ -135,7 +135,7 @@ export function PersonnelFile() {
                 </div>
                 <div>
                   <dt className="dossier-label">Machines solved</dt>
-                  <dd>70+</dd>
+                  <dd>80+</dd>
                 </div>
                 <div>
                   <dt className="dossier-label">

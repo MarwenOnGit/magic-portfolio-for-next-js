@@ -7,7 +7,7 @@ const person: Person = {
   lastName: "",
   name: `m0rgxn`,
   role: "Junior Penetration Tester",
-  avatar: "/images/dexterlove.jpg",
+  avatar: "/images/dexter_cyberpunk.jpeg",
   email: "marwenbenahmed89@gmail.com",
   location: "Africa/Tunis", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   languages: ["English", "French", "Arabic"],
@@ -132,7 +132,7 @@ const about: About = {
       {
         title: "Web & Active Directory Penetration Testing",
         description: (
-          <>Currently focusing on AD and web application penetration testing through HackTheBox active machines, ranked Top 5 nationally with 70+ machines solved. I publish writeups for the labs I find most enjoyable and challenging while preparing for the CPTS certification.</>
+          <>Currently focusing on AD and web application penetration testing through HackTheBox active machines, ranked Top 5 nationally with 80+ machines solved. I publish writeups for the labs I find most enjoyable and challenging while preparing for the CPTS certification.</>
         ),
         tags: [
           { name: "HackTheBox", icon: "hackthebox" },
