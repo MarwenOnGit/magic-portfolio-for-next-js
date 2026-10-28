@@ -27,6 +27,18 @@ const nextConfig = {
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],
   },
+  // Serve PDFs (e.g. the CV) so browsers open them in a tab instead of downloading.
+  async headers() {
+    return [
+      {
+        source: "/files/:path*.pdf",
+        headers: [
+          { key: "Content-Type", value: "application/pdf" },
+          { key: "Content-Disposition", value: "inline" },
+        ],
+      },
+    ];
+  },
 };
 
 export default withMDX(nextConfig);
