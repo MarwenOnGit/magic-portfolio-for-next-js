@@ -1,0 +1,149 @@
+---
+title: "Huginn: Proving Sentinel Catches an Azure Managed-Identity Attack, Every Night"
+summary: "Huginn is the defensive half of Fenrir: Microsoft Sentinel rules for every step Fenrir takes that Azure actually logs, deployed from git with Terraform, and a lab that replays the attack every night to prove each rule still fires. This note covers the detections, the CI and replay pipelines, the duplicate-alert bug the lab caught, and a purple-team environment built to measure what stays invisible."
+publishedAt: "2026-11-12"
+tag: "Azure Security"
+image: "/images/projects/huginn/azure.png"
+images:
+  - "/images/projects/huginn/azure.png"
+subtitle: "Detections as code, tested against a real replay every night"
+---
+
+I wrote [Fenrir](/work/fenrir-azure-managed-identity), a tool that assesses Azure managed identities during authorized tests. Huginn is the other side of it: a set of Microsoft Sentinel rules, one for each step Fenrir takes that Azure records in a log, and a lab that proves every night that those rules still fire.
+
+The cover diagram shows the whole proof, which is one loop. A GitHub Actions job signs in with OIDC as a dedicated lab attacker. There is no stored secret, only a federated credential scoped to a single GitHub environment. The job performs a harmless version of a Fenrir action on freshly created lab resources, the Activity log carries that action to Log Analytics, and Sentinel has to raise the matching alert. Fenrir produces the same ARM operations, so a rule proven against the replay is proven against the tool.
+
+Terraform state lives in its own resource group, `huginn-tfstate-rg`. The one-time bootstrap (state storage, resource groups and the two OIDC identities) is applied by a person and never by CI.
+
+## What there is to detect
+
+Fenrir makes no writes. Its entire footprint in `AzureActivity` is six POST actions: VM Run Command (X-08), App Service publishing credentials (X-10), Logic App callback URL (X-13), container exec (X-14), storage `listKeys` (P-12) and registry `listCredentials` (P-13).
+
+What is missing from the logs matters just as much. ARM reads are not logged, so Fenrir's whole enumeration phase leaves no trace. Graph reconnaissance can only be seen with Entra ID P1 or P2, which my tenant does not have. And after a Run Command, Azure records that a command ran, but not which command (lab evidence for X-08). The project README lists these blind spots first, because a detection project that hides its gaps gives defenders false confidence.
+
+## Detections as code
+
+Every rule is a folder holding three files: `rule.kql`, a `rule.yaml` with the frequency, lookback, entity mappings, MITRE technique and status, and a README. Terraform discovers the folders on its own, so adding a rule never requires touching Terraform.
+
+![Four Huginn rules enabled in Defender, all deployed from git](/images/projects/huginn/06-defender-analytics-rules.jpg)
+
+Each rule's description in Sentinel links back to its source folder, and the deployed query starts with the same "Validated" header as the file in git, so an analyst can trace any alert back to its source in git.
+
+![Rule details: the description with the source link, and the query header](/images/projects/huginn/07-defender-rule-details.jpg)
+
+## Four Terraform stacks
+
+![The four Terraform stacks: bootstrap, sentinel, lab and purple](/images/projects/huginn/stacks.png)
+
+The infrastructure is split into four stacks, and each one is applied differently for a reason.
+
+`infra/bootstrap` is applied once, by hand. It creates the Terraform state storage, the resource groups and two GitHub OIDC app registrations, which let the workflows sign in without a stored secret. One trusts the `main` branch and the other is scoped to the `lab-replay` environment. The stack writes `infra/shared/bootstrap.json`, which every other stack reads for the tenant and subscription IDs.
+
+![infra/bootstrap: the two app registrations with OIDC trust, the deploy identity, and the attacker identity whose only role is Contributor on the lab resource group](/images/projects/huginn/bootstrap.png)
+
+`infra/sentinel` is the detection side. It holds the Log Analytics workspace, the Activity log connector, the `HuginnActivity` function that normalises rows and checks them against a trusted-automation watchlist, and the rules themselves. I apply it by hand, and a nightly drift job runs `terraform plan` against it, so the rules running in Azure cannot drift away from git without the build going red.
+
+![infra/sentinel: the workspace, the Activity log diagnostic setting, the HuginnActivity function, the watchlist and the scheduled rules](/images/projects/huginn/sentinel.png)
+
+`infra/lab` holds the targets the nightly job attacks as `huginn-lab-attacker`: a Logic App whose callback URL gets listed (X-13), a storage account whose keys get listed (P-12), a VM for Run Command (X-08), and a managed identity attached to a host. Their ARM events go to the same workspace.
+
+![infra/lab: the replay workflow acts as huginn-lab-attacker against a Logic App, a storage account and a VM](/images/projects/huginn/lab.png)
+
+The fourth stack, `infra/purple`, is a disposable target that I cover at the end.
+
+## Every push: CI without Azure
+
+![ci.yml: five parallel jobs that must all pass before a merge](/images/projects/huginn/ci.png)
+
+`ci.yml` runs with no Azure login and no secrets, as five parallel jobs.
+
+Static tests check every rule folder for the mistakes a human reviewer tends to miss: the `Frequency` in `rule.yaml` must match the `ago()` window in the KQL, every entity the query projects must be mapped, and the MITRE tactic must be set. A syntax check parses every query with Microsoft's own `Kusto.Language` parser, the same grammar Sentinel uses, so a typo fails on my laptop instead of during a deploy. The KQL job also feeds the parser a set of deliberately broken queries and expects it to reject them, which proves on every run that the check can still fail. After that come `terraform fmt` and `validate` across all four stacks, then tflint, then checkov in two passes.
+
+![ci.yml green on its first run](/images/projects/huginn/04-ci-run-green.jpg)
+
+## Every night: replay the attack, then wait for the alert
+
+![replay.yml: drift check, replay, cleanup, then alert validation](/images/projects/huginn/replay.png)
+
+`replay.yml` runs four jobs under two separate identities.
+
+The drift job signs in as the deploy identity and runs `terraform plan` against the Sentinel stack. If the plan is not empty, the rules in Azure no longer match git, and the run stops before any replay. That guarantees each night's result is a statement about the committed rules. The replay job then switches to the lab attacker and performs harmless versions of Fenrir's actions on freshly created lab resources. A cleanup job deletes those resources, and a validation job polls `SecurityAlert` until every expected alert shows up, recording the time to alert for each rule.
+
+![replay.yml jobs: drift check, replays, cleanup, alert validation](/images/projects/huginn/02-replay-run-jobs.jpg)
+
+![Alert validation: every rule fired once, about 12 minutes 45 seconds after the replay](/images/projects/huginn/03-replay-alert-validation.jpg)
+
+The resources have to be fresh because two of the rules alert on a new (caller, resource) pair. If the job replayed the same caller against the same Logic App every night, the rule would correctly stay silent from the second night on, and the build would go red for the wrong reason. Each replay creates a uniquely named resource, so the pair is always new. I tested that fix by running two replays back to back and requiring both to pass.
+
+![Replay runs: the first failed on the drift check, the next three passed](/images/projects/huginn/01-replay-run-list.jpg)
+
+## Evidence: the log rows the rules are written from
+
+![evidence.yml: perform each chosen operation once, then capture and redact the resulting rows](/images/projects/huginn/evidence.png)
+
+A detection can only be as accurate as the log row it is written against. I start `evidence.yml` by hand with a list of Fenrir operations, and it performs each one once as the lab attacker. Then `scripts/evidence/capture.py` reads the resulting rows from Log Analytics and writes one redacted JSON file per operation into `lab-evidence/`, while the raw rows stay out of git.
+
+Those committed rows are the ground truth every rule is built on: the exact `OperationNameValue`, which fields are populated, and which operations leave no row at all. They are how the blind spots above became measurements instead of assumptions, and they are where the first bug turned up.
+
+## The bug the lab found: two alerts for one event
+
+My first rules followed Microsoft's sample and selected new rows with `ingestion_time() > ago(lookback)`. The first successful replay raised two alerts for every event, and three for the chain rule.
+
+![Sentinel alerts: the same rule alerting for consecutive windows](/images/projects/huginn/10-logs-duplicate-alert-bug.jpg)
+
+In a scheduled rule, `now()` is the end of the query window, but Sentinel runs the query about five minutes later. Any row ingested during that gap counted as new in two consecutive runs. The fix is an upper bound, `ingestion_time() <= now()`, and a static test now checks that each rule's KQL window matches the `Frequency` in its `rule.yaml`.
+
+There was a second trap. A single request can write several rows that are ingested minutes apart. One Run Command call produced three rows (Start, Accept and Success) sharing one `CorrelationId`.
+
+![X-08 lab evidence: three rows, one CorrelationId, ingested minutes apart](/images/projects/huginn/11-logs-x08-three-rows.jpg)
+
+The rules that aggregate now count a request once, when its first row lands. With both fixes in place, two back-to-back replays fired every rule with exactly one alert per event.
+
+## What the analyst sees
+
+![Sentinel overview in the lab workspace](/images/projects/huginn/05-sentinel-overview.jpg)
+
+![Cases in Defender, one per alert](/images/projects/huginn/08-defender-cases-list.jpg)
+
+The entities are mapped, so the case graph links the caller to the resource it touched.
+
+![Defender case for a VM Run Command: the lab attacker linked to the replay VM](/images/projects/huginn/09-defender-case-attack-graph.jpg)
+
+## Purple team: one real Fenrir run with every log source on
+
+The replays are narrow on purpose. Each performs one action as a service principal and never requests a managed-identity token, so they cannot answer the harder questions. Is Fenrir's whole `enumerate` phase really invisible? Does a stolen secret ever show up in a log? Is `Claims_d.xms_mirid` present on a managed identity's `AzureActivity` rows? The purple-team environment exists to answer those by measurement, from one real Fenrir run, in a place built to be thrown away.
+
+![Purple team: a disposable resource group with every Fenrir target and every log source sent to Log Analytics](/images/projects/huginn/purple.png)
+
+`infra/purple` is a separate Terraform stack that a person applies and destroys for a single run. CI lints it but never applies it, and the nightly drift check ignores it. One apply creates `huginn-purple-rg`, holding one instance of every resource type Fenrir touches, each mapped to the Fenrir operations it answers:
+
+- A Linux VM with a user-assigned identity: X-08 (Run Command) and the host side of token theft.
+- A Linux web app with SCM basic auth on: X-10 and X-11 (publishing credentials, Kudu).
+- A Logic App with an HTTP trigger: X-12 and X-13 (callback URL).
+- A container group running an idle busybox: X-14 (container exec).
+- An Automation Account with a runbook, a variable and a credential: X-15 to X-18 (runbook source, variables, credential names).
+- A storage account and blob: P-12 and D-01 (`listKeys`, blob data).
+- A container registry with the admin user on: P-13 and D-03 (`listCredentials`, image pull).
+- A Key Vault: E-27 (secret read).
+
+![infra/purple: a user-assigned identity on every host, canary secrets, and every resource sending allLogs to law-huginn](/images/projects/huginn/purple-stack.png)
+
+Every resource that has resource logs sends the `allLogs` category group to `law-huginn`. The VM streams every Syslog facility through the Azure Monitor Agent, and the subscription Activity log is already connected. Two sources are opt-in: Entra ID sign-in and Graph logs (through a P1/P2 trial), and Defender for Resource Manager, the only Microsoft source that analyses ARM traffic beyond the Activity log. The goal is that Fenrir has nowhere to act without being watched.
+
+Canaries make leaked secrets visible. A random value with the fixed prefix `HUGINN-CANARY-` sits wherever a real secret would: the runbook source, an Automation variable and credential, a Key Vault secret, a blob, an app setting and a container environment variable. After the run, the capture script flags every table that contains the prefix. A canary in a log means a stolen secret reached that log, so the environment measures which exfiltrated secrets end up in telemetry a defender can hunt on, as well as which actions are detectable.
+
+The capture works by indicator. `scripts/purple/capture.py` runs `union *` for every row that mentions the run's identities or the attacker's IP, so telemetry turns up even in tables nobody thought to check. It then redacts the results: the attacker IP becomes `INDICATOR_IP_n`, and canaries, keys and tokens are stripped before anything is written to `lab-evidence/purple/<run>/`.
+
+A preflight check prevents a wasted run. The identities are shaped like a real target: every host carries a user-assigned identity (exactly what Fenrir steals tokens for) holding only Reader, `Storage Account Key Operator` and `Storage Blob Data Reader`, and a dedicated low-privilege attacker user is Contributor on this one resource group and nothing else. Before any Fenrir command runs, `make purple-preflight` confirms that every diagnostic setting reaches `law-huginn` and that data-plane rows are actually arriving, and it refuses to report `READY` until they are. The stack is written and reviewed, and the first run is the next step on the roadmap.
+
+## Numbers
+
+- Validated rules: 4 (`logicapp-callback-listed`, `storage-keys-listed`, `fenrir-chain` and `vm-runcommand-by-user`), each confirmed in two back-to-back replays on 2026-11-03.
+- Time to alert: 5 to 17 minutes. `AzureActivity` takes 3 to 10 minutes to ingest, and the 5-minute schedule plus Sentinel's 5-minute run delay account for the rest.
+- Cost: about 0 USD per month for the always-on part, since Activity log ingestion is free, and well under one US cent per nightly replay with the VM.
+
+## What's next
+
+The remaining core rules (X-10, X-14 and P-13) need an opt-in batch of lab resources. The identity tier needs an Entra ID P2 trial and a real Fenrir run. I also have a plan for keeping a 14-day baseline at 5-minute speed: Sentinel limits 5-minute rules to a lookback under two days, so a daily job would write known (caller, resource) pairs to a watchlist that the fast rules check against.
+
+The code and documentation are on GitHub at [github.com/MarwenOnGit/Huginn](https://github.com/MarwenOnGit/Huginn).
