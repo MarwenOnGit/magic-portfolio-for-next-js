@@ -57,7 +57,6 @@
   position: absolute;
   inset: 0;
   display: block;
-  color: var(--slide-ink);
   text-decoration: none;
 }
 
@@ -104,6 +103,7 @@
   width: 90px;
   height: 72px;
   background: var(--paper);
+  color: var(--slide-ink);
   font-size: 20px;
   line-height: 21px;
   text-align: center;
