@@ -36,7 +36,7 @@ export async function GET() {
       <guid>${baseURL}/blog/${post.slug}</guid>
       <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
       <description><![CDATA[${post.metadata.summary}]]></description>
-      ${post.metadata.image ? `<enclosure url="${baseURL}${post.metadata.image}" type="image/jpeg" />` : ""}
+      <enclosure url="${baseURL}${post.metadata.image || `/og/blog/${post.slug}.png`}" type="image/${/\.jpe?g$/.test(post.metadata.image ?? "") ? "jpeg" : "png"}" />
       ${post.metadata.tag ? `<category>${post.metadata.tag}</category>` : ""}
       <author>${person.email || "noreply@example.com"} (${person.name})</author>
     </item>`,

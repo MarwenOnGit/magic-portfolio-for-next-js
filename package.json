@@ -7,7 +7,10 @@
     "build": "next build",
     "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "new:writeup": "node scripts/new-post.mjs writeup",
+    "new:note": "node scripts/new-post.mjs note",
+    "check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check.mts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
@@ -19,11 +22,13 @@
     "lint-staged": "^16.1.5",
     "markdown": "^0.5.0",
     "next": "^16.0.10",
-      "next-mdx-remote": "^6.0.0",
+    "next-mdx-remote": "^6.0.0",
+    "prismjs": "^1.30.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-icons": "^5.5.0",
     "sass": "^1.86.3",
+    "sharp": "^0.33.5",
     "transliteration": "^2.3.5"
   },
   "devDependencies": {

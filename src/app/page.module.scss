@@ -1,0 +1,183 @@
+// The name hangs over the box and drips onto its lid, so the hero is measured
+// from its bottom edge: a longer intro makes room above, not a gap below.
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 246px;
+  // the drips overlap the first slides; clicks go through to them
+  pointer-events: none;
+}
+
+.name {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 1320px;
+  height: 252px;
+  margin-left: -660px;
+  background-image: url("/images/slides/name.png");
+  background-size: 1320px 252px;
+}
+
+.fallingDrop {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 27px;
+  height: 39px;
+  margin-left: 38px;
+  background-image: url("/images/slides/drop.png");
+  background-size: 27px 39px;
+  animation: fall 5s steps(8) infinite;
+}
+
+@keyframes fall {
+  0%,
+  72% {
+    transform: none;
+    opacity: 1;
+  }
+
+  84% {
+    transform: translateY(200px);
+    opacity: 1;
+  }
+
+  84.1%,
+  96% {
+    transform: none;
+    opacity: 0;
+  }
+
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fallingDrop {
+    animation: none;
+  }
+}
+
+.intro {
+  position: relative;
+  width: 362px;
+  padding-bottom: 24px;
+  pointer-events: auto;
+
+  p {
+    margin-bottom: 14px;
+    font-size: 21px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.legend {
+  margin-top: 18px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 52px 72px;
+  margin-top: 76px;
+
+  h2 {
+    margin-bottom: 14px;
+    font-size: 52px;
+  }
+}
+
+.rules,
+.tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    border-top: 3px solid var(--line);
+  }
+}
+
+.rules {
+  counter-reset: rule;
+  font-size: 30px;
+  line-height: 1.1;
+
+  li {
+    display: flex;
+    gap: 14px;
+    padding: 13px 0;
+    counter-increment: rule;
+
+    &::before {
+      content: counter(rule);
+      flex: 0 0 20px;
+      color: var(--red);
+    }
+  }
+}
+
+.tools a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  padding: 11px 0 13px;
+  text-decoration: none;
+
+  :global(.pixel) {
+    flex: 0 0 116px;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--red);
+  }
+}
+
+// too narrow for the big name over the box: a smaller one, with the intro below
+@media (max-width: 1271px) {
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+
+  .fallingDrop {
+    display: none;
+  }
+
+  .name {
+    position: static;
+    width: 684px;
+    height: 258px;
+    margin: 0;
+    background-image: url("/images/slides/name-small.png");
+    background-size: 684px 258px;
+  }
+
+  .intro {
+    width: auto;
+    max-width: 600px;
+    padding: 20px 0 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .name {
+    width: 342px;
+    height: 129px;
+    background-size: 342px 129px;
+  }
+}

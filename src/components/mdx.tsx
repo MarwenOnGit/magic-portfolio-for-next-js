@@ -1,206 +1,90 @@
-import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
-import React, { ReactNode } from "react";
-import { slugify as transliterate } from "transliteration";
+import Link from "next/link";
+import { compileMDX } from "next-mdx-remote/rsc";
+import type React from "react";
+import { CodeBlock } from "@/components/CodeBlock";
 import { Evidence } from "@/components/Evidence";
+import { type Heading as ContentsEntry, rehypeArticle, remarkTables } from "@/utils/mdxPlugins";
 
 import {
-  Heading,
-  HeadingLink,
-  Text,
-  InlineCode,
-  CodeBlock,
-  TextProps,
-  MediaProps,
   Accordion,
   AccordionGroup,
-  Table,
-  Feedback,
   Button,
   Card,
-  Grid,
-  Row,
   Column,
+  Feedback,
+  Grid,
+  Heading,
   Icon,
   Media,
+  Row,
   SmartLink,
-  List,
-  ListItem,
-  Line,
+  Table,
+  Text,
 } from "@once-ui-system/core";
 
-type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  href: string;
-  children: ReactNode;
-};
+function CustomLink({ href = "", ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  if (href.startsWith("/")) return <Link href={href} {...props} />;
+  if (href.startsWith("#")) return <a href={href} {...props} />;
+  return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
+}
 
-function CustomLink({ href, children, ...props }: CustomLinkProps) {
-  if (href.startsWith("/")) {
-    return (
-      <SmartLink href={href} {...props}>
-        {children}
-      </SmartLink>
-    );
-  }
-
-  if (href.startsWith("#")) {
-    return (
-      <a href={href} {...props}>
-        {children}
-      </a>
-    );
-  }
-
+// Fenced code arrives as <pre><code className="language-bash">…</code></pre>
+function Pre({
+  children,
+}: {
+  children?: React.ReactElement<{ className?: string; children?: string }>;
+}) {
+  const { className = "", children: code = "" } = children?.props ?? {};
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-      {children}
-    </a>
+    <CodeBlock
+      code={String(code).replace(/\n$/, "")}
+      language={className.replace("language-", "").toLowerCase()}
+    />
   );
 }
 
-function createImage({ alt, src }: { alt?: string; src: string }) {
-  if (!src) {
-    console.error("Media requires a valid 'src' property.");
-    return null;
-  }
-
-  return <Evidence src={src} alt={alt} />;
-}
-
-function slugify(str: string): string {
-  if (typeof str !== "string") {
-    return "";
-  }
-
-  const strWithAnd = str.replace(/&/g, " and "); // Replace & with 'and'
-  return transliterate(strWithAnd, {
-    lowercase: true,
-    separator: "-", // Replace spaces with -
-  }).replace(/\-\-+/g, "-"); // Replace multiple - with single -
-}
-
-function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
-  const CustomHeading = ({
-    children,
-    ...props
-  }: Omit<React.ComponentProps<typeof HeadingLink>, "as" | "id">) => {
-    const slug = slugify(children as string);
-    return (
-      <HeadingLink marginTop="24" marginBottom="12" as={as} id={slug} {...props}>
-        {children}
-      </HeadingLink>
-    );
-  };
-
-  CustomHeading.displayName = `${as}`;
-
-  return CustomHeading;
-}
-
-function createParagraph({ children }: TextProps) {
+function OrderedList({ start = 1, children }: React.OlHTMLAttributes<HTMLOListElement>) {
   return (
-    <Text
-      style={{ lineHeight: "175%" }}
-      variant="body-default-m"
-      onBackground="neutral-medium"
-      marginTop="8"
-      marginBottom="12"
-    >
+    <ol start={start} style={{ counterReset: `step ${start - 1}` }}>
       {children}
-    </Text>
-  );
-}
-
-function createInlineCode({ children }: { children: ReactNode }) {
-  return <InlineCode className="dossier-code">{children}</InlineCode>;
-}
-
-function createCodeBlock(props: any) {
-  // For pre tags that contain code blocks
-  if (props.children && props.children.props && props.children.props.className) {
-    const { className, children } = props.children.props;
-
-    // Extract language from className (format: language-xxx)
-    const language = className.replace("language-", "");
-    const label = language.charAt(0).toUpperCase() + language.slice(1);
-
-    return (
-      <Column marginTop="8" marginBottom="16" overflow="hidden" className="printout">
-        <CodeBlock
-          codes={[
-            {
-              code: children,
-              language,
-              label,
-            },
-          ]}
-          copyButton={true}
-        />
-      </Column>
-    );
-  }
-
-  // Fallback for other pre tags or empty code blocks
-  return <pre {...props} />;
-}
-
-function createList(as: "ul" | "ol") {
-  return ({ children }: { children: ReactNode }) => <List as={as}>{children}</List>;
-}
-
-function createListItem({ children }: { children: ReactNode }) {
-  return (
-    <ListItem marginTop="4" marginBottom="8" style={{ lineHeight: "175%" }}>
-      {children}
-    </ListItem>
-  );
-}
-
-function createHR() {
-  return (
-    <Row fillWidth horizontal="center">
-      <Line maxWidth="40" />
-    </Row>
+    </ol>
   );
 }
 
 const components = {
-  p: createParagraph as any,
-  h1: createHeading("h1") as any,
-  h2: createHeading("h2") as any,
-  h3: createHeading("h3") as any,
-  h4: createHeading("h4") as any,
-  h5: createHeading("h5") as any,
-  h6: createHeading("h6") as any,
-  img: createImage as any,
-  a: CustomLink as any,
-  code: createInlineCode as any,
-  pre: createCodeBlock as any,
-  ol: createList("ol") as any,
-  ul: createList("ul") as any,
-  li: createListItem as any,
-  hr: createHR as any,
-  Heading,
-  Text,
-  CodeBlock,
-  InlineCode,
+  a: CustomLink,
+  img: Evidence,
+  pre: Pre,
+  ol: OrderedList,
+  // Once UI components that can be used directly in an .mdx file
   Accordion,
   AccordionGroup,
-  Table,
-  Feedback,
   Button,
   Card,
-  Grid,
-  Row,
   Column,
+  Feedback,
+  Grid,
+  Heading,
   Icon,
   Media,
+  Row,
   SmartLink,
+  Table,
+  Text,
 };
 
-type CustomMDXProps = MDXRemoteProps & {
-  components?: typeof components;
-};
-
-export function CustomMDX(props: CustomMDXProps) {
-  return <MDXRemote {...props} components={{ ...components, ...(props.components || {}) }} />;
+/** Turns a post into its article and the entries for its contents list. */
+export async function renderPost(source: string) {
+  const contents: ContentsEntry[] = [];
+  const { content } = await compileMDX({
+    source,
+    components: components as never,
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkTables],
+        rehypePlugins: [[rehypeArticle, contents]],
+      },
+    },
+  });
+  return { content, contents };
 }

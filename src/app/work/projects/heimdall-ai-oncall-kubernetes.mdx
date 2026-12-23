@@ -7,6 +7,8 @@ image: "/images/projects/heimdall/overview.png"
 images:
   - "/images/projects/heimdall/overview.png"
 subtitle: "One broken shopping cart, one correct fix, and the rule that blocked it"
+tool: "Heimdall"
+toolLine: "An AI on-call engineer I never fully trust."
 ---
 
 At 12:22 on December 5, a commit called "Right-size cartservice memory" landed in my demo shop's git repo. It set the cart's memory limit to 23 MiB. The cart needs about 35 MiB just to sit there doing nothing, so Kubernetes started killing it, over and over.

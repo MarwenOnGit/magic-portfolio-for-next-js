@@ -1,0 +1,243 @@
+// How posts and the about page read. Posts are plain Markdown, so this styles
+// plain tags; nothing in an .mdx file needs a class.
+
+// ---- layout: contents on the left, text on the right --------------------------
+
+.read {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 740px);
+  gap: 32px 72px;
+}
+
+.article {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  // ---- headings ----
+
+  :is(h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+    scroll-margin-top: 24px;
+  }
+
+  h2 {
+    margin: 60px 0 16px;
+    font-size: 48px;
+  }
+
+  h3 {
+    margin: 42px 0 10px;
+    font-size: 34px;
+    line-height: 1.05;
+  }
+
+  h4 {
+    margin: 32px 0 8px;
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  :is(h5, h6) {
+    margin: 28px 0 6px;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--muted);
+  }
+
+  // the # that links to a section, there when you point at the heading
+  a:global(.anchor):not(:global(.btn)) {
+    color: var(--red);
+    text-decoration-line: none;
+    opacity: 0;
+  }
+
+  :is(h2, h3, h4, h5, h6):hover a:global(.anchor),
+  a:global(.anchor):focus-visible {
+    opacity: 1;
+  }
+
+  // ---- text ----
+
+  p,
+  :global(.pictures) {
+    margin: 16px 0;
+  }
+
+  a:not(:global(.button), :global(.btn)) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    text-decoration-line: underline;
+    text-decoration-color: var(--red) !important;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  :not(pre) > code {
+    font-family: var(--font-code), ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    overflow-wrap: anywhere;
+  }
+
+  // in a heading, code keeps the pixel font
+  :is(h2, h3, h4, h5, h6, th) code {
+    font: inherit;
+  }
+
+  blockquote,
+  aside {
+    margin: 24px 0;
+    padding: 4px 0 4px 24px;
+    border-left: 6px solid var(--red);
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    margin: 48px 0;
+    border: 0;
+    border-top: 3px solid var(--line);
+  }
+
+  // ---- lists ----
+
+  ul,
+  ol {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ul > li {
+    margin: 8px 0;
+    padding-left: 26px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.62em;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      background: var(--red);
+    }
+  }
+
+  // numbered lists are steps: a red pixel numeral and a line between them
+  ol > li {
+    counter-increment: step;
+    padding: 11px 0 11px 42px;
+    border-top: 3px solid var(--line);
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 10px;
+      left: 0;
+      font-family: var(--font-heading), monospace;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--red);
+    }
+  }
+
+  li ol > li {
+    padding: 4px 0 4px 30px;
+    border-top: 0;
+
+    &::before {
+      top: 5px;
+      font-size: 24px;
+    }
+  }
+
+  // ---- tables ----
+
+  :global(.table) {
+    margin: 24px 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  :is(th, td) {
+    padding: 10px 20px 11px 0;
+    border-top: 3px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+
+  th {
+    border-top: 0;
+    font-family: var(--font-heading), monospace;
+    font-weight: 400;
+    font-synthesis: none;
+    font-size: 24px;
+    line-height: 1.1;
+
+    strong {
+      font-weight: 400;
+    }
+  }
+
+  td code {
+    overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 1080px) {
+  .read {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 48px;
+  }
+}
+
+@media (max-width: 900px) {
+  .read {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .article {
+    h2 {
+      margin-top: 52px;
+      font-size: 42px;
+    }
+
+    h3 {
+      font-size: 32px;
+    }
+  }
+}

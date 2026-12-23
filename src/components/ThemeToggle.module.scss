@@ -1,10 +1,25 @@
-.button {
+.toggle {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  
-  svg {
-    width: 1em;
-    height: 1em;
+  gap: 20px;
+
+  button {
+    padding: 11px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--red);
+    }
   }
+}
+
+:global([data-theme="light"]) .toggle button[data-mode="light"],
+:global([data-theme="dark"]) .toggle button[data-mode="dark"] {
+  text-decoration-line: underline;
 }

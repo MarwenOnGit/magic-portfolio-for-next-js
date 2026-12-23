@@ -27,6 +27,8 @@ export type Person = {
   location: IANATimeZone;
   /** Languages spoken */
   languages?: string[];
+  /** Path to the CV */
+  cv: string;
 };
 
 /**
@@ -86,21 +88,16 @@ export interface BasePageConfig {
  * Home page configuration.
  */
 export interface Home extends BasePageConfig {
-  /** The image to be displayed in metadata
-   *
-   * The image needs to be put inside `/public/images/` directory
-   */
-  image: `/images/${string}` | string;
-  /** The headline of the home page */
-  headline: React.ReactNode;
-  /** Featured badge, which appears above the headline */
-  featured: {
-    display: boolean;
-    title: React.ReactNode;
-    href: string;
-  };
-  /** The sub text which appears below the headline */
-  subline: React.ReactNode;
+  /** Who you are, next to the name */
+  intro: React.ReactNode;
+  /** Explains the slide box, right under it */
+  legend: React.ReactNode;
+  /** Numbered house rules */
+  code: { title: string; rules: string[] };
+  /** `label` is the menu entry; the list comes from notes with `tool:` in their frontmatter */
+  tools: { label: string; title: string };
+  /** Big line in the footer, next to the social links */
+  signoff: string;
 }
 
 /**
@@ -108,6 +105,8 @@ export interface Home extends BasePageConfig {
  * @description Configuration for the About page, including sections for table of contents, avatar, calendar, introduction, work experience, studies, and technical skills.
  */
 export interface About extends BasePageConfig {
+  /** Short facts on the slide at the top of the page */
+  facts: Array<{ label: string; value: string }>;
   /** Table of contents configuration */
   tableOfContent: {
     /** Whether to display the table of contents */
@@ -215,13 +214,19 @@ export interface About extends BasePageConfig {
  * Blog page configuration.
  * @description Configuration for the Blog page, including metadata and navigation label.
  */
-export interface Blog extends BasePageConfig {}
+export interface Blog extends BasePageConfig {
+  /** One line under the page title */
+  intro: string;
+}
 
 /**
  * Work/projects page configuration.
  * @description Configuration for the Work/Projects page, including metadata and navigation label.
  */
-export interface Work extends BasePageConfig {}
+export interface Work extends BasePageConfig {
+  /** One line under the page title */
+  intro: string;
+}
 
 /**
  * Gallery page configuration.

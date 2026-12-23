@@ -1,36 +1,39 @@
-import { Column, Schema, Meta } from "@once-ui-system/core";
-import { home, about, blog, work, person, baseURL, routes, sameAs } from "@/resources";
+import { Meta, Schema } from "@once-ui-system/core";
+import Link from "next/link";
 import { Mailchimp } from "@/components";
-import { Hero } from "@/components/home/Hero";
-import { Closer } from "@/components/home/Closer";
-import { SectionHead } from "@/components/SectionHead";
-import { getPosts } from "@/utils/utils";
-import { Projects } from "@/components/work/Projects";
-import { Posts } from "@/components/blog/Posts";
+import { SlideBox } from "@/components/slides/SlideBox";
+import { about, baseURL, home, person, routes, sameAs } from "@/resources";
+import { getNotes, getWriteups } from "@/utils/posts";
+import styles from "./page.module.scss";
 
-export async function generateMetadata() {
+export function generateMetadata() {
   return Meta.generate({
     title: home.title,
     description: home.description,
-    baseURL: baseURL,
+    baseURL,
     path: home.path,
-    image: home.image,
+    image: "/og/home.png",
   });
 }
 
 export default function Home() {
-  const writeupCount = getPosts(["src", "app", "blog", "posts"]).length;
-  const noteCount = getPosts(["src", "app", "work", "projects"]).length;
+  const writeups = routes["/blog"] ? getWriteups() : [];
+  // oldest first, in the order they were built
+  const tools = routes["/work"]
+    ? getNotes()
+        .filter((note) => note.metadata.tool)
+        .reverse()
+    : [];
 
   return (
-    <Column maxWidth="l" gap="104" paddingY="12" horizontal="center">
+    <>
       <Schema
         as="webPage"
         baseURL={baseURL}
         path={home.path}
         title={home.title}
         description={home.description}
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
+        image="/og/home.png"
         sameAs={Object.values(sameAs)}
         author={{
           name: person.name,
@@ -38,33 +41,61 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Hero />
-      {routes["/blog"] && (
-        <Column fillWidth>
-          <SectionHead
-            index="01"
-            kicker="Case files"
-            title="Recent cases"
-            count={writeupCount}
-            href={blog.path}
-          />
-          <Posts range={[1, 5]} layout="index" />
-        </Column>
+
+      <section className={styles.hero}>
+        <h1 className={`art ${styles.name}`}>
+          <span className="sr-only">{person.name}</span>
+        </h1>
+        <span className={`art ${styles.fallingDrop}`} aria-hidden />
+        <div className={styles.intro}>
+          <p>{home.intro}</p>
+          <div className={styles.buttons}>
+            <a className="btn btn-blood" href={person.cv}>
+              Read my CV
+            </a>
+            {writeups[0] && (
+              <Link className="btn" href={`/blog/${writeups[0].slug}`}>
+                Latest writeup
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {writeups.length > 0 && (
+        <>
+          <SlideBox posts={writeups} />
+          <p className={styles.legend}>{home.legend}</p>
+        </>
       )}
-      {routes["/work"] && (
-        <Column fillWidth>
-          <SectionHead
-            index="02"
-            kicker="Field notes"
-            title="Exhibits"
-            count={noteCount}
-            href={work.path}
-          />
-          <Projects range={[1, 3]} />
-        </Column>
-      )}
-      {routes["/about"] && <Closer />}
+
+      <div className={styles.columns}>
+        <section>
+          <h2>{home.code.title}</h2>
+          <ol className={`pixel ${styles.rules}`}>
+            {home.code.rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+        </section>
+        {tools.length > 0 && (
+          <section id="tools">
+            <h2>{home.tools.title}</h2>
+            <ul className={styles.tools}>
+              {tools.map(({ slug, metadata }) => (
+                <li key={slug}>
+                  <Link href={`/work/${slug}`}>
+                    <span className="pixel">{metadata.tool}</span>
+                    <span>{metadata.toolLine || metadata.subtitle}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
       <Mailchimp />
-    </Column>
+    </>
   );
 }

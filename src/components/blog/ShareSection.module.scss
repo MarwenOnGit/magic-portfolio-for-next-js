@@ -1,45 +1,33 @@
 .share {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--static-space-16);
-  width: 100%;
-  margin: var(--static-space-32) 0 var(--static-space-16);
-  padding: var(--static-space-16) 0;
-  border-top: 3px double var(--rule-strong);
-  border-bottom: 1px solid var(--rule);
+  gap: 0 24px;
+  margin-top: 60px;
+  padding: 10px 0;
+  border-block: 3px solid var(--line);
+  font-size: 26px;
+  line-height: 1;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--static-space-8);
+  gap: 0 26px;
 }
 
 .action.action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--static-space-8);
-  padding: 6px 12px;
-  font-family: var(--font-label);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
   text-decoration: none;
-  color: var(--ink-muted);
-  background: transparent;
-  border: 1px solid var(--rule-strong);
   cursor: pointer;
-  transition:
-    color 0.15s ease,
-    background 0.15s ease,
-    border-color 0.15s ease;
 
   &:hover {
-    color: var(--paper);
-    background: var(--ink);
-    border-color: var(--ink);
+    color: var(--red);
   }
 }

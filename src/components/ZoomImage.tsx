@@ -10,13 +10,12 @@ interface ZoomImageProps {
   src: string;
   alt: string;
   size: ImageSize | null;
-  caption?: string;
   priority?: boolean;
 }
 
 // Inline image that opens full-size in an overlay (click, Enter/Space; Esc or
 // click to close).
-export function ZoomImage({ src, alt, size, caption, priority }: ZoomImageProps) {
+export function ZoomImage({ src, alt, size, priority }: ZoomImageProps) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -72,10 +71,10 @@ export function ZoomImage({ src, alt, size, caption, priority }: ZoomImageProps)
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={alt} className={styles.full} />
-            <div className={styles.overlayBar}>
-              <span className="dossier-label">{caption || "Evidence"}</span>
-              <button ref={close} type="button" className={styles.close}>
-                Close ✕
+            <div className={styles.bar}>
+              {alt && <span>{alt}</span>}
+              <button ref={close} type="button" className="btn">
+                Close
               </button>
             </div>
           </div>,

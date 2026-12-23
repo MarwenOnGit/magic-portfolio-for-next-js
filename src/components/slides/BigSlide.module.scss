@@ -1,0 +1,186 @@
+.slide {
+  --px: 3px; // one art pixel
+  position: relative;
+  left: 50%;
+  display: flex;
+  width: 1320px;
+  min-height: 300px;
+  margin: 0 0 102px -660px; // the drips need the room below
+  color: var(--slide-ink);
+  background: var(--glass) url("/images/slides/glass.png") 312px 0 / 450px 720px repeat-x;
+  image-rendering: pixelated;
+  // cut edges of the glass, lit from the top left
+  box-shadow:
+    inset 0 6px #fff,
+    inset 6px 0 #fff,
+    inset -3px 0 #4f7873,
+    inset 0 -3px #4f7873,
+    inset -6px 0 #8fb3ad,
+    inset 0 -9px #8fb3ad;
+}
+
+.clean {
+  margin-bottom: 60px;
+}
+
+// the frosted end you write on
+.frost {
+  --badge: 252px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 306px;
+  margin: 6px 0 9px 6px;
+  background: var(--frost);
+  border-right: 3px solid #cfc9ba;
+}
+
+.glass {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  min-width: 0;
+  margin: 30px 364px 33px 44px;
+  container-type: inline-size;
+}
+
+.clean .glass {
+  margin-right: 44px;
+}
+
+// a short name fills its line, a long title takes two or three
+.title {
+  font-size: clamp(38px, 99cqw / var(--width), 150px);
+  line-height: 0.88;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin: 0;
+  line-height: 1.05;
+
+  dt {
+    font-size: 22px;
+    color: var(--slide-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 34px;
+  }
+}
+
+// blood.png holds the five sizes side by side, 140x134 art pixels each.
+// It hangs from the bottom edge, so a taller slide still drips over its rim.
+.blood {
+  position: absolute;
+  right: 6px;
+  bottom: calc(var(--px) * -34);
+  width: calc(var(--px) * 140);
+  height: calc(var(--px) * 134);
+  background-image: url("/images/slides/blood.png");
+  background-size: calc(var(--px) * 700) 100%;
+  background-position-x: calc(var(--px) * -140 * var(--drop));
+  pointer-events: none;
+}
+
+// no room beside it: from edge to edge
+@media (max-width: 1319px) {
+  .slide {
+    left: 0;
+    width: auto;
+    margin: 0 -24px 96px;
+  }
+
+  .clean {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 1271px) {
+  .slide {
+    min-height: 0;
+    background-position-x: 0;
+  }
+
+  .frost {
+    --badge: 168px;
+    width: 206px;
+  }
+
+  .glass {
+    margin-left: 28px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .slide {
+    --px: 2px;
+  }
+
+  .glass {
+    margin-right: 226px;
+  }
+
+  .blood {
+    right: -28px;
+  }
+}
+
+// upright: the frosted end on top, the glass and its blood below
+@media (max-width: 760px) {
+  .slide {
+    flex-direction: column;
+    margin-bottom: 76px;
+  }
+
+  .clean {
+    margin-bottom: 40px;
+  }
+
+  .frost {
+    --badge: 126px;
+    place-items: center start;
+    width: auto;
+    margin: 6px 6px 0;
+    padding: 14px 18px 12px;
+    border-right: 0;
+    border-bottom: 3px solid #cfc9ba;
+  }
+
+  .glass,
+  .clean .glass {
+    margin: 24px 24px 33px;
+  }
+
+  // room for the blood beside the facts and below the title, more for a bigger pool
+  .slide:not(.clean) .facts {
+    align-content: flex-start;
+    min-height: calc(104px + 13px * var(--drop));
+    padding-right: calc(92px + 17px * var(--drop));
+  }
+
+  .facts {
+    gap: 8px 22px;
+
+    dt {
+      font-size: 20px;
+    }
+
+    dd {
+      font-size: 30px;
+    }
+  }
+
+  .blood {
+    right: -56px;
+  }
+}

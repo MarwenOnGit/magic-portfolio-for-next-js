@@ -1,6 +1,5 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, SmartLink, Text } from "@once-ui-system/core";
-import { Redact } from "@/components/Redact";
+import { SmartLink, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "m0rgxn",
@@ -11,7 +10,8 @@ const person: Person = {
   email: "marwenbenahmed89@gmail.com",
   location: "Africa/Tunis", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   languages: ["English", "French", "Arabic"],
-   // optional: Leave the array empty if you don't want to display languages
+  // optional: Leave the array empty if you don't want to display languages
+  cv: "/files/marouan-ben-hmed-cv.pdf",
 };
 
 const newsletter: Newsletter = {
@@ -46,35 +46,27 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  // generated dossier-style share card (see app/api/og/generate)
-  image: `/api/og/generate?title=${encodeURIComponent(person.name)}`,
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: (
-    <>
-      Junior penetration tester <Redact>breaking</Redact> Active Directory, web apps, and Azure{" "}
-      <Redact>for a living</Redact>
-    </>
-  ),
-  featured: {
-    display: false,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Azure Managed Identities</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured work
-        </Text>
-      </Row>
-    ),
-    href: "/work/azure-managed-identities-implementation",
+  intro:
+    "I'm Marouan Ben Hmed, a junior penetration tester in Tunis. I break into machines, with permission, and keep a slide from each one.",
+  // Under the slide box. The slides themselves come from the writeups.
+  legend:
+    "Every writeup adds a slide. The bigger the drop, the harder the machine. #161 means I was the 161st person to solve it.",
+  code: {
+    title: "Harry's code",
+    rules: [
+      "Get permission, in writing.",
+      "Stay in scope.",
+      "Leave things the way I found them.",
+      "Write everything down.",
+    ],
   },
-  subline: (
-    <>
-      I'm Marouan, an engineering student @ <Text as="span" size="xl" weight="strong">ENIT</Text> specializing in offensive security. Currently ranked Top 5 nationally on HackTheBox, I enjoy tearing apart complex systems and turning what I find into practical offensive tooling.
-    </>
-  ),
+  // The list fills itself from notes that have `tool:` in their frontmatter.
+  tools: { label: "Tools", title: "Tools I built" },
+  // In the blood at the bottom of every page, next to the social links.
+  signoff: "Need something broken into?",
 };
 
 const about: About = {
@@ -82,6 +74,13 @@ const about: About = {
   label: "About",
   title: `About – ${person.name}`,
   description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  facts: [
+    { label: "Role", value: person.role },
+    { label: "Based in", value: "Tunis" },
+    { label: "HackTheBox", value: "Top 5 in Tunisia" },
+    { label: "Solved", value: "80+ machines" },
+    { label: "Speaks", value: person.languages?.join(", ") ?? "" },
+  ],
   tableOfContent: {
     display: true,
     subItems: false,
@@ -98,7 +97,15 @@ const about: About = {
     title: "Introduction",
     description: (
       <Text as="span">
-        I am a passionate cybersecurity enthusiast and a dedicated software engineering student. My journey in the tech world has been driven by a deep curiosity for understanding how systems work and a strong desire to create secure and efficient solutions. I thrive on challenges that allow me to apply my knowledge and skills to protect digital assets and contribute to the advancement of technology. I am currently ranked <Text as="span" weight="strong">Top 5 in Tunisia on HackTheBox</Text>. You can find my full CV <SmartLink href="/files/marouan-ben-hmed-cv.pdf">here</SmartLink>.
+        I am a passionate cybersecurity enthusiast and a dedicated software engineering student. My
+        journey in the tech world has been driven by a deep curiosity for understanding how systems
+        work and a strong desire to create secure and efficient solutions. I thrive on challenges
+        that allow me to apply my knowledge and skills to protect digital assets and contribute to
+        the advancement of technology. I am currently ranked{" "}
+        <Text as="span" weight="strong">
+          Top 5 in Tunisia on HackTheBox
+        </Text>
+        . You can find my full CV <SmartLink href="/files/marouan-ben-hmed-cv.pdf">here</SmartLink>.
       </Text>
     ),
   },
@@ -113,14 +120,15 @@ const about: About = {
     institutions: [
       {
         name: "National Engineering School of Tunis (El Manar, Tunisia)",
-        description: (
-          <>Engineering Degree in Computer Science, Sept 2023 &ndash; present.</>
-        ),
+        description: <>Engineering Degree in Computer Science, Sept 2023 &ndash; present.</>,
       },
       {
         name: "Preparatory Institute for Engineering Studies El Manar (El Manar, Tunisia)",
         description: (
-          <>Preparatory Studies for Engineering in Physics and Technology, Sept 2020 &ndash; Jul 2023. Ranked top 8% in the National Entrance Exam to Engineering Schools.</>
+          <>
+            Preparatory Studies for Engineering in Physics and Technology, Sept 2020 &ndash; Jul
+            2023. Ranked top 8% in the National Entrance Exam to Engineering Schools.
+          </>
         ),
       },
     ],
@@ -132,7 +140,12 @@ const about: About = {
       {
         title: "Web & Active Directory Penetration Testing",
         description: (
-          <>Currently focusing on AD and web application penetration testing through HackTheBox active machines, ranked Top 5 nationally with 80+ machines solved. I publish writeups for the labs I find most enjoyable and challenging while preparing for the CPTS certification.</>
+          <>
+            Currently focusing on AD and web application penetration testing through HackTheBox
+            active machines, ranked Top 5 nationally with 80+ machines solved. I publish writeups
+            for the labs I find most enjoyable and challenging while preparing for the CPTS
+            certification.
+          </>
         ),
         tags: [
           { name: "HackTheBox", icon: "hackthebox" },
@@ -144,7 +157,11 @@ const about: About = {
       {
         title: "Red Teaming",
         description: (
-          <>Building out red team infrastructure on AWS: C2 frameworks, redirectors, and OPSEC-safe tooling. I use it to simulate lateral movement and privilege escalation across hybrid Active Directory / EntraID environments.</>
+          <>
+            Building out red team infrastructure on AWS: C2 frameworks, redirectors, and OPSEC-safe
+            tooling. I use it to simulate lateral movement and privilege escalation across hybrid
+            Active Directory / EntraID environments.
+          </>
         ),
         tags: [
           { name: "AWS", icon: "aws" },
@@ -156,7 +173,14 @@ const about: About = {
       {
         title: "Azure Red Teaming & Offensive Tooling",
         description: (
-          <>During a red-team internship I've been mapping cloud attack paths, abusing Azure RBAC, managed identities, and service principals to turn a single foothold into tenant-wide access across hybrid AD / EntraID. I like turning what I find into tooling. The most recent is <SmartLink href="/work/fenrir-azure-managed-identity">Fenrir</SmartLink>, a Python CLI that automates the managed-identity attack chain from recon through to post-exploitation.</>
+          <>
+            During a red-team internship I've been mapping cloud attack paths, abusing Azure RBAC,
+            managed identities, and service principals to turn a single foothold into tenant-wide
+            access across hybrid AD / EntraID. I like turning what I find into tooling. The most
+            recent is <SmartLink href="/work/fenrir-azure-managed-identity">Fenrir</SmartLink>, a
+            Python CLI that automates the managed-identity attack chain from recon through to
+            post-exploitation.
+          </>
         ),
         tags: [
           { name: "Azure" },
@@ -168,12 +192,13 @@ const about: About = {
       {
         title: "AI for Security",
         description: (
-          <>Experience building NLP models and data pipelines, which I'm now applying toward AI-assisted security tooling, from automating recon and log triage to experimenting with LLMs for vulnerability analysis.</>
+          <>
+            Experience building NLP models and data pipelines, which I'm now applying toward
+            AI-assisted security tooling, from automating recon and log triage to experimenting with
+            LLMs for vulnerability analysis.
+          </>
         ),
-        tags: [
-          { name: "Python", icon: "python" },
-          { name: "NLP" },
-        ],
+        tags: [{ name: "Python", icon: "python" }, { name: "NLP" }],
         images: [],
       },
     ],
@@ -185,17 +210,17 @@ const blog: Blog = {
   label: "Writeups",
   title: "Writeups",
   description: `Capture box walkthroughs and security notes by ${person.name}`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  intro: "Every machine I've written up so far, newest first.",
+  // New writeup: npm run new:writeup "Machine name" (see templates/README.md)
 };
 
 const work: Work = {
   path: "/work",
   label: "Notes",
   title: `Notes – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  description: `Security notes and tool write-ups by ${person.name}`,
+  intro: "What I learned along the way, and how I built my own tools.",
+  // New note: npm run new:note "Title" (see templates/README.md)
 };
 
 const gallery: Gallery = {

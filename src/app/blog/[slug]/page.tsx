@@ -1,145 +1,55 @@
+import { Meta } from "@once-ui-system/core";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CustomMDX, ScrollToHash } from "@/components";
-import { Meta, Schema, Column, HeadingNav, Row } from "@once-ui-system/core";
-import { Evidence } from "@/components/Evidence";
-import { baseURL, about, blog, person } from "@/resources";
-import {
-  caseNumber,
-  fileDate,
-  firstTag,
-  numberByPublishOrder,
-  readingMinutes,
-  shortTitle,
-} from "@/utils/dossier";
-import { getPosts } from "@/utils/utils";
-import { Metadata } from "next";
-import React from "react";
-import { Posts } from "@/components/blog/Posts";
-import { ShareSection } from "@/components/blog/ShareSection";
-import { CaseHeader } from "@/components/CaseHeader";
-import { SectionHead } from "@/components/SectionHead";
+import { PostPage } from "@/components/PostPage";
+import { baseURL, blog } from "@/resources";
+import { getWriteups, shortDate, slideOf } from "@/utils/posts";
+import { shortTitle } from "@/utils/titles";
 
-export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "blog", "posts"]);
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getWriteups().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
-
-  const posts = getPosts(["src", "app", "blog", "posts"]);
-  let post = posts.find((post) => post.slug === slugPath);
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getWriteups().find((post) => post.slug === slug);
   if (!post) return {};
 
   return Meta.generate({
     title: post.metadata.title,
     description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
-    path: `${blog.path}/${post.slug}`,
+    baseURL,
+    image: `/og${blog.path}/${slug}.png`,
+    path: `${blog.path}/${slug}`,
   });
 }
 
-export default async function Blog({ params }: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+export default async function Writeup({ params }: Props) {
+  const { slug } = await params;
+  const posts = getWriteups();
+  const post = posts.find((post) => post.slug === slug);
+  if (!post) notFound();
 
-  let post = getPosts(["src", "app", "blog", "posts"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
-  }
-
-  const caseNo =
-    numberByPublishOrder(getPosts(["src", "app", "blog", "posts"])).get(post.slug) ?? 0;
+  const { label, color, drop } = slideOf(post);
+  const { os, rank, rooted, publishedAt, points, xp } = post.metadata;
 
   return (
-    <Row fillWidth>
-      <Row maxWidth={12} m={{ hide: true }} />
-      <Row fillWidth horizontal="center">
-        <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
-          <Schema
-            as="blogPosting"
-            baseURL={baseURL}
-            path={`${blog.path}/${post.slug}`}
-            title={post.metadata.title}
-            description={post.metadata.summary}
-            datePublished={post.metadata.publishedAt}
-            dateModified={post.metadata.publishedAt}
-            image={
-              post.metadata.image ||
-              `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
-            }
-            author={{
-              name: person.name,
-              url: `${baseURL}${about.path}`,
-              image: `${baseURL}${person.avatar}`,
-            }}
-          />
-          <CaseHeader
-            backHref={blog.path}
-            backLabel={`All ${blog.label.toLowerCase()}`}
-            fileLabel={`Case ${caseNumber(caseNo)}`}
-            date={fileDate(post.metadata.publishedAt)}
-            tag={firstTag(post.metadata.tag)}
-            minutes={readingMinutes(post.content)}
-            title={shortTitle(post.metadata.title)}
-            subtitle={post.metadata.subtitle}
-            stamp="Rooted"
-          />
-          {post.metadata.image && (
-            <Evidence
-              src={post.metadata.image}
-              alt={post.metadata.title}
-              caption={`Evidence photo — case ${caseNumber(caseNo)}`}
-              numbered={false}
-              priority
-            />
-          )}
-          <Column as="article" maxWidth="s" className="dossier-article">
-            <CustomMDX source={post.content} />
-          </Column>
-
-          <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
-
-          <Column fillWidth marginTop="40">
-            <SectionHead
-              kicker="Continue reading"
-              title="Related cases"
-              href={blog.path}
-            />
-            <Posts exclude={[post.slug]} range={[1, 3]} layout="index" />
-          </Column>
-          <ScrollToHash />
-        </Column>
-      </Row>
-      <Column
-        maxWidth={12}
-        paddingLeft="40"
-        fitHeight
-        position="sticky"
-        top="80"
-        gap="16"
-        m={{ hide: true }}
-        style={{ maxHeight: "calc(100vh - 100px)", overflowY: "auto" }}
-      >
-        <span className="dossier-label">
-          <span className="dossier-signal">§</span> Contents
-        </span>
-        <HeadingNav fitHeight header={false} className="dossier-toc" />
-      </Column>
-    </Row>
+    <PostPage
+      post={post}
+      section="/blog"
+      title={shortTitle(post.metadata.title)}
+      drop={drop}
+      facts={[
+        { label: post.metadata.difficulty ? "Difficulty" : "Platform", value: label, color },
+        { label: "OS", value: os },
+        { label: "Rank", value: rank ? `#${rank}` : "" },
+        { label: "XP", value: String(xp ?? "") },
+        { label: "Points", value: String(points ?? "") },
+        { label: rooted ? "Rooted" : "Published", value: shortDate(rooted || publishedAt) },
+      ]}
+      more={{ title: "More slides", posts }}
+    />
   );
 }

@@ -1,49 +1,38 @@
 "use client";
 
-import { useRouter, usePathname } from "next/navigation";
+import { useState } from "react";
+import { PostList } from "@/components/PostList";
 import styles from "./TagFilter.module.scss";
 
 interface TagFilterProps {
-  tags: string[];
-  activeTag: string | null;
+  /** rows are drawn on the server; this only decides which ones to show */
+  items: { slug: string; tags: string[]; row: React.ReactNode }[];
 }
 
-export function TagFilter({ tags, activeTag }: TagFilterProps) {
-  const pathname = usePathname();
-  const router = useRouter();
-
-  if (tags.length === 0) return null;
-
-  const setTag = (tag: string | null) => {
-    if (tag) {
-      router.push(`${pathname}?tag=${encodeURIComponent(tag)}`);
-    } else {
-      router.push(pathname);
-    }
-  };
+// The writeup list with one button per platform.
+export function TagFilter({ items }: TagFilterProps) {
+  const [active, setActive] = useState<string | null>(null);
+  const tags = [...new Set(items.flatMap((item) => item.tags))].sort();
 
   return (
-    <div className={styles.filter}>
-      <span className="dossier-label">Filter by source:</span>
-      <button
-        type="button"
-        className={styles.chip}
-        aria-pressed={activeTag === null}
-        onClick={() => setTag(null)}
-      >
-        All
-      </button>
-      {tags.map((tag) => (
-        <button
-          type="button"
-          key={tag}
-          className={styles.chip}
-          aria-pressed={activeTag === tag}
-          onClick={() => setTag(activeTag === tag ? null : tag)}
-        >
-          {tag}
-        </button>
-      ))}
-    </div>
+    <>
+      {tags.length > 1 && (
+        <div role="group" aria-label="Platform" className={`pixel ${styles.filter}`}>
+          {[null, ...tags].map((tag) => (
+            <button
+              key={tag ?? "all"}
+              type="button"
+              aria-pressed={active === tag}
+              onClick={() => setActive(tag)}
+            >
+              {tag ?? "All"}
+            </button>
+          ))}
+        </div>
+      )}
+      <PostList>
+        {items.filter((item) => !active || item.tags.includes(active)).map((item) => item.row)}
+      </PostList>
+    </>
   );
 }

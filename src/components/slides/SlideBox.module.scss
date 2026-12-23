@@ -1,0 +1,160 @@
+// The art is 440 pixels wide, shown at 3x. Slots are 102px apart, the first at 48px;
+// scripts/art/make_art.py draws the box with the same numbers.
+
+.shelf {
+  position: relative;
+}
+
+.box {
+  position: relative;
+  left: 50%;
+  width: 1320px;
+  height: 336px;
+  margin-left: -660px;
+  isolation: isolate;
+}
+
+.back,
+.front {
+  position: absolute;
+  left: 0;
+  width: 1320px;
+  pointer-events: none;
+}
+
+.back {
+  top: 0;
+  height: 318px;
+  background-image: url("/images/slides/box-back.png");
+  background-size: 1320px 318px;
+}
+
+.front {
+  top: 210px;
+  z-index: 2;
+  height: 126px;
+  background-image: url("/images/slides/box-front.png");
+  background-size: 1320px 126px;
+}
+
+.slots {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    width: 102px;
+    height: 318px;
+  }
+}
+
+.slot.slot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--slide-ink);
+  text-decoration: none;
+}
+
+// ---- the slide: drops into its slot on load, lifts out on hover ---------------
+
+.slide {
+  position: absolute;
+  top: 48px;
+  left: 6px;
+  z-index: 1;
+  transition: transform 0.15s steps(4);
+  animation: settle 0.3s var(--wait, 0ms) steps(4) backwards;
+}
+
+.slot:hover .slide,
+.slot:focus-visible .slide {
+  transform: translateY(-24px);
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    animation: none;
+    transition: none;
+  }
+}
+
+// ---- the paper label on the front of the box ----------------------------------
+
+.label {
+  position: absolute;
+  top: 231px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 72px;
+  background: var(--paper);
+  font-size: 20px;
+  line-height: 21px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.slot:hover .label {
+  background: #fff;
+}
+
+// long names shrink to fit, very long ones wrap onto a second line
+.name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 86px;
+  padding-bottom: 2px;
+  font-size: clamp(12px, 85px / var(--width), 18.5px);
+  line-height: 1.05;
+  white-space: normal;
+}
+
+.next.next {
+  background: none;
+  color: #e6be55;
+}
+
+// a plus sign where the next slide will go
+.open::before {
+  content: "";
+  position: absolute;
+  top: 96px;
+  left: 27px;
+  width: 48px;
+  height: 48px;
+  background:
+    linear-gradient(#8fb3ad, #8fb3ad) center / 12px 100% no-repeat,
+    linear-gradient(#8fb3ad, #8fb3ad) center / 100% 12px no-repeat;
+}
+
+// ---- narrower than the box: it scrolls sideways, edge to edge -----------------
+
+@media (max-width: 1271px) {
+  .shelf {
+    margin: 0 -24px;
+    overflow-x: auto;
+  }
+
+  .box {
+    left: 0;
+    margin-left: 0;
+  }
+}

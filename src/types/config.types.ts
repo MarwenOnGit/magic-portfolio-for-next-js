@@ -17,8 +17,6 @@ import { NextFontWithVariable } from "next/dist/compiled/@next/font";
  * Display configuration for UI elements.
  */
 export type DisplayConfig = {
-  location: boolean;
-  time: boolean;
   themeSwitcher: boolean;
 };
 
@@ -175,6 +173,5 @@ export type OnceUIConfig = {
   schema: SchemaConfig;
   sameAs: SameAsConfig;
   socialSharing: SocialSharingConfig;
-  effects: EffectsConfig;
   dataStyle: DataStyleConfig;
 };

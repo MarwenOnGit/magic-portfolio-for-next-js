@@ -1,7 +1,6 @@
 import {
   DataStyleConfig,
   DisplayConfig,
-  EffectsConfig,
   FontsConfig,
   MailchimpConfig,
   ProtectedRoutesConfig,
@@ -25,8 +24,6 @@ const routes: RoutesConfig = {
 };
 
 const display: DisplayConfig = {
-  location: true,
-  time: true,
   themeSwitcher: true,
 };
 
@@ -35,30 +32,25 @@ const display: DisplayConfig = {
 const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Import and set font for each variant
-// "Redacted dossier" type system: a heavy, width-variable grotesque for
-// headings, a readable sans for long writeups, a typewriter face for labels
-// and metadata, and a proper mono for code.
-import { Archivo, IBM_Plex_Sans, Courier_Prime, JetBrains_Mono } from "next/font/google";
+// A pixel font for names, headings and labels, a plain sans for reading, a mono for code.
+import { Hanken_Grotesk, JetBrains_Mono, Jersey_10 } from "next/font/google";
 
-// variable weight + width axis, so headings can be set extra-wide in CSS
-const heading = Archivo({
+const heading = Jersey_10({
   variable: "--font-heading",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "400",
   display: "swap",
 });
-
-const body = IBM_Plex_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const label = Courier_Prime({
+const label = Jersey_10({
   variable: "--font-label",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
+  display: "swap",
+});
+const body = Hanken_Grotesk({
+  variable: "--font-body",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], display: "swap" });
@@ -72,7 +64,7 @@ const fonts: FontsConfig = {
 
 // default customization applied to the HTML in the main layout.tsx
 const style: StyleConfig = {
-  theme: "dark", // dark | light | system
+  theme: "dark", // dark (night) | light (day) | system. What a first-time visitor sees
   neutral: "sand", // sand | gray | slate | custom
   brand: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   accent: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
@@ -95,47 +87,6 @@ const dataStyle: DataStyleConfig = {
     fill: "var(--neutral-on-background-weak)",
     fontSize: 11,
     line: false,
-  },
-};
-
-const effects: EffectsConfig = {
-  mask: {
-    cursor: false,
-    x: 50,
-    y: 0,
-    radius: 100,
-  },
-  gradient: {
-    display: false,
-    opacity: 60,
-    x: 50,
-    y: 0,
-    width: 100,
-    height: 60,
-    tilt: 0,
-    colorStart: "brand-background-strong",
-    colorEnd: "page-background",
-  },
-  dots: {
-    display: false,
-    opacity: 50,
-    size: "2",
-    color: "brand-background-strong",
-  },
-  grid: {
-    display: false,
-    opacity: 12,
-    color: "accent-alpha-weak",
-    width: "2rem",
-    height: "2rem",
-  },
-  lines: {
-    display: false,
-    opacity: 100,
-    color: "neutral-alpha-weak",
-    size: "16",
-    thickness: 1,
-    angle: 45,
   },
 };
 
@@ -225,6 +176,5 @@ export {
   schema,
   sameAs,
   socialSharing,
-  effects,
   dataStyle,
 };

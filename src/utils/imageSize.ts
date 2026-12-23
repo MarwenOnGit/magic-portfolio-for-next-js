@@ -23,7 +23,8 @@ export function getImageSize(src: string): ImageSize | null {
     fs.closeSync(fd);
     size = parse(buf.subarray(0, bytes));
   } catch {
-    size = null;
+    console.warn(`Missing picture: public${src}`);
+    return null; // not cached: it may be there a moment later
   }
 
   cache.set(src, size);
@@ -42,7 +43,11 @@ function parse(b: Buffer): ImageSize | null {
   }
 
   // WebP: RIFF....WEBP + VP8 / VP8L / VP8X chunk
-  if (b.length > 30 && b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+  if (
+    b.length > 30 &&
+    b.toString("ascii", 0, 4) === "RIFF" &&
+    b.toString("ascii", 8, 12) === "WEBP"
+  ) {
     const chunk = b.toString("ascii", 12, 16);
     if (chunk === "VP8 ") {
       return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };

@@ -21,6 +21,7 @@ export {
   schema,
   sameAs,
   socialSharing,
-  effects,
   dataStyle,
 } from "./once-ui.config";
+
+export { colors, difficulties, otherDifficulty } from "./theme.config";

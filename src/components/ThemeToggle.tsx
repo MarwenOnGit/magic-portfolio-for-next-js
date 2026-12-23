@@ -1,30 +1,33 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Row, ToggleButton, useTheme } from "@once-ui-system/core";
+import { useTheme } from "@once-ui-system/core";
+import { useEffect, useState } from "react";
+import styles from "./ThemeToggle.module.scss";
+
+const modes = [
+  { theme: "light", label: "Day" },
+  { theme: "dark", label: "Night" },
+] as const;
 
 export const ThemeToggle: React.FC = () => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  // the server can't know the visitor's choice; until then CSS marks it (see .scss)
   const [mounted, setMounted] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState("light");
-
-  useEffect(() => {
-    setMounted(true);
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, []);
-
-  useEffect(() => {
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, [theme]);
-
-  const icon = currentTheme === "dark" ? "light" : "dark";
-  const nextTheme = currentTheme === "light" ? "dark" : "light";
+  useEffect(() => setMounted(true), []);
 
   return (
-    <ToggleButton
-      prefixIcon={icon}
-      onClick={() => setTheme(nextTheme)}
-      aria-label={`Switch to ${nextTheme} mode`}
-    />
+    <div role="group" aria-label="Theme" className={styles.toggle}>
+      {modes.map(({ theme, label }) => (
+        <button
+          key={theme}
+          type="button"
+          data-mode={theme}
+          aria-pressed={mounted ? resolvedTheme === theme : undefined}
+          onClick={() => setTheme(theme)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   );
 };

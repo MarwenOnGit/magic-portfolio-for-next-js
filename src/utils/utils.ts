@@ -16,9 +16,21 @@ type Metadata = {
   summary: string;
   image?: string;
   images: string[];
-  tag?: string;
+  tag?: string | string[];
   team: Team[];
   link?: string;
+  /** path of the machine's or module's picture; pixelated for you */
+  badge?: string;
+  difficulty?: string;
+  os?: string;
+  /** how many people had solved it, you included */
+  rank?: number;
+  rooted?: string;
+  points?: number;
+  xp?: number;
+  /** notes only: puts the tool in "Tools I built" on the home page */
+  tool?: string;
+  toolLine?: string;
 };
 
 import { notFound } from "next/navigation";
@@ -29,6 +41,11 @@ function getMDXFiles(dir: string) {
   }
 
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
+}
+
+// YAML turns an unquoted 2026-10-24 into a Date; the rest of the site expects text
+function dateText(value: unknown): string {
+  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? "");
 }
 
 function readMDXFile(filePath: string) {
@@ -42,13 +59,22 @@ function readMDXFile(filePath: string) {
   const metadata: Metadata = {
     title: data.title || "",
     subtitle: data.subtitle || "",
-    publishedAt: data.publishedAt,
+    publishedAt: dateText(data.publishedAt),
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],
     tag: data.tag || [],
     team: data.team || [],
     link: data.link || "",
+    badge: data.badge,
+    difficulty: data.difficulty,
+    os: data.os,
+    rank: data.rank,
+    rooted: dateText(data.rooted),
+    points: data.points,
+    xp: data.xp,
+    tool: data.tool,
+    toolLine: data.toolLine,
   };
 
   return { metadata, content };

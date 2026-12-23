@@ -1,0 +1,26 @@
+// The parent sets the size, 84px unless it says otherwise.
+.badge {
+  display: block;
+  flex: none;
+  width: var(--badge, 84px);
+  height: var(--badge, 84px);
+  container-type: inline-size;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+  color: #e4f1ed;
+  font-size: 62cqw;
+  line-height: 1;
+}
