@@ -7,8 +7,9 @@ npm run new:note "Title"             # listed under Notes
 
 1. The command creates the post from a template in this folder and tells you where it is.
    Fill in the lines at the top and write below them.
-2. Save the machine's logo as `badge.png` in the folder it names (any size, square is best).
-   It gets cut round and turned into pixel art for you.
+2. For a writeup, save the machine's logo as `badge.png` in the folder it names (any size,
+   square is best). It gets cut round and turned into pixel art for you. A note already has a
+   logo, picked at random from the ones no other note uses.
 3. `npm run dev` shows the result at http://localhost:3000.
 
 That's all. The slide, its label, the blood, the header, the lists, the contents, the share
@@ -23,6 +24,14 @@ card, the sitemap and the RSS feed are made from those lines. The home page show
 - Numbered lists look like steps.
 - `<` and `{` mean something in .mdx files. Inside code they're fine, in normal text write
   `\<` and `\{`.
+
+## Logos for notes
+
+They are in `public/images/logos/`. To give a note another one, change its `badge:` line, for
+example to `"/images/logos/donut.svg"`. Any square picture you add to that folder joins the draw.
+
+To draw one yourself, copy an .svg from there. They are 84 by 84, and lists show them at a third
+of that size, so lines thinner than 3 can disappear.
 
 ## Changing the site
 

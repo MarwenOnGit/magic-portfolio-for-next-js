@@ -1,7 +1,7 @@
 // Quick checks for the logic behind the posts. Run with: npm run check
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import matter from "gray-matter";
@@ -106,6 +106,8 @@ assert.ok(
 const folder = mkdtempSync(join(tmpdir(), "new-post-"));
 const create = (...args: string[]) =>
   spawnSync("node", [resolve("scripts/new-post.mjs"), ...args], { cwd: folder }).status;
+const logos = readdirSync("public/images/logos");
+const logoOf = (post: string) => logos.find((logo) => post.includes(`"/images/logos/${logo}"`));
 for (const [kind, posts] of [
   ["writeup", "blog/posts"],
   ["note", "work/projects"],
@@ -114,12 +116,28 @@ for (const [kind, posts] of [
   const post = readFileSync(join(folder, "src/app", posts, "the-two-million-box.mdx"), "utf8");
   const { data } = matter(post);
   assert.ok(data.title.startsWith('The "Two" & Million: $& box'), "odd characters survive");
-  assert.equal(data.badge, "/images/projects/the-two-million-box/badge.png");
+  const logo =
+    kind === "writeup" ? "projects/the-two-million-box/badge.png" : `logos/${logoOf(post)}`;
+  assert.equal(data.badge, `/images/${logo}`);
   assert.match(data.publishedAt, /^\d{4}-\d\d-\d\d$/);
   assert.ok(!post.includes("{{"), "every blank is filled in");
   assert.equal(create(kind, 'The "Two" & Million: $& box'), 1, "a post is never overwritten");
 }
 assert.equal(create("writeup"), 1, "a post needs a name");
+
+// a note gets a logo no other note has, and when they run out it still gets one
+const notes = join(folder, "src/app/work/projects");
+const [free, ...taken] = logos;
+rmSync(join(notes, "the-two-million-box.mdx"));
+writeFileSync(join(notes, "others.mdx"), taken.map((logo) => `/images/logos/${logo}`).join("\n"));
+for (const [title, unused] of [
+  ["First", free],
+  ["Second", ""],
+]) {
+  assert.equal(create("note", title), 0);
+  const logo = logoOf(readFileSync(join(notes, `${title.toLowerCase()}.mdx`), "utf8"));
+  assert.ok(unused ? logo === unused : logo, `${title}: ${logo}`);
+}
 rmSync(folder, { recursive: true });
 
 console.log("check: ok");

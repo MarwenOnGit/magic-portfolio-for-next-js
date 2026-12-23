@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" shape-rendering="crispEdges" stroke-linejoin="round">
+<path fill="#8fb3ad" d="M0 0h84v84H0z"/>
+<path fill="#cfe3de" d="M0 0h46L0 46z"/>
+<path fill="#4f7873" d="M84 84H38L84 38z"/>
+<circle cx="42" cy="42" r="37" fill="#0a1514"/>
+<clipPath id="c">
+<circle cx="42" cy="42" r="34.5"/>
+</clipPath>
+<g clip-path="url(#c)">
+<path fill="#14505c" d="M0 0h84v84H0z"/>
+<path fill="#1f7480" d="M0 0h84v14H0zM22 0 6 56h14L40 0zm30 0 6 46h12L68 0z"/>
+<path fill="#0d2f3a" d="M0 70h84v14H0z"/>
+</g>
+<circle cx="20" cy="30" r="5" fill="#cfe3de"/>
+<circle cx="20" cy="30" r="3" fill="#1f7480"/>
+<path fill="#ffffff" d="M18 28h2v2h-2z"/>
+<circle cx="65.5" cy="28.5" r="6" fill="#cfe3de"/>
+<circle cx="65.5" cy="28.5" r="4" fill="#1f7480"/>
+<path fill="#ffffff" d="M62 26h2v2h-2z"/>
+<circle cx="58" cy="14" r="4" fill="#cfe3de"/>
+<circle cx="58" cy="14" r="2" fill="#1f7480"/>
+<path fill="#ffffff" d="M56 12h2v2h-2z"/>
+<path stroke="#170709" stroke-width="3" fill="#1b2428" d="M35 35c-15 5-22 25-14 37 13 6 29 6 42 0 8-12 1-32-14-37z"/>
+<path stroke="#170709" stroke-width="3" fill="#2f3d42" d="M36 33 26 18l10 4 6-8 6 8 10-4-10 15z"/>
+<path fill="#8a9c9f" d="M40 20h3v8h-3zm-7 4h3v3h-3z"/>
+<path fill="#c4121f" d="M33 31.5h18V37H33z"/>
+<path fill="none" stroke="#8a9c9f" stroke-width="3" d="M26 47c-4 7-4 15-1 21"/>
+<path fill="none" stroke="#55666b" stroke-width="3" d="M36 43c-4 8-4 15-2 22m18-20c4 7 4 14 2 21"/>
+<path fill="#c4121f" d="M66.8 63.7Q67.9 64.6 66.5 65.7Q65.1 66.9 65.8 68.7Q66.5 70.5 64.1 70.4Q61.7 70.3 60.3 71.1Q58.9 72.0 58.5 70.3Q58.0 68.6 56.5 68.6Q55.0 68.5 55.3 66.9Q55.5 65.4 54.4 62.9Q53.3 60.5 55.9 60.9Q58.4 61.2 58.6 59.1Q58.8 56.9 60.6 58.3Q62.5 59.8 64.1 59.9Q65.8 60.0 65.7 61.4Q65.7 62.9 66.8 63.7z"/>
+<path fill="#ff7f72" d="M58 62h3v3h-3z"/>
+<path fill="#c4121f" d="M74.0 56.4Q75.0 56.7 74.0 57.3Q73.1 57.8 73.1 58.5Q73.2 59.3 72.2 59.1Q71.2 59.0 70.7 59.6Q70.1 60.3 69.9 59.5Q69.7 58.7 68.7 58.8Q67.7 58.9 68.3 58.1Q69.0 57.2 68.5 56.6Q68.0 56.0 68.8 55.6Q69.5 55.2 69.9 54.7Q70.3 54.1 70.8 54.4Q71.4 54.6 72.2 54.3Q72.9 54.0 73.0 55.0Q73.0 56.0 74.0 56.4z"/>
+<path fill="#c4121f" d="M68 46h3v3h-3zm7 2h3v3h-3z"/>
+</svg>

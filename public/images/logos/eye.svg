@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" shape-rendering="crispEdges" stroke-linejoin="round">
+<path fill="#8fb3ad" d="M0 0h84v84H0z"/>
+<path fill="#cfe3de" d="M0 0h46L0 46z"/>
+<path fill="#4f7873" d="M84 84H38L84 38z"/>
+<circle cx="42" cy="42" r="37" fill="#0a1514"/>
+<clipPath id="c">
+<circle cx="42" cy="42" r="34.5"/>
+</clipPath>
+<g clip-path="url(#c)">
+<path fill="#1d3733" d="M0 0h84v84H0z"/>
+<path fill="#2b5f5a" d="M0 0h84v16L0 40z"/>
+</g>
+<path stroke="#170709" stroke-width="3" fill="#f4f1e9" d="M8 44c12-22 56-22 68 0-12 21-56 21-68 0z"/>
+<path fill="#a99d84" d="M10 43c12-20 52-20 64 0-13-13-51-13-64 0z"/>
+<path fill="none" stroke="#df2a30" stroke-width="2" d="M13 45l8-3 5 3m-7 5 7 1M71 45l-8-3-5 3m7 6-7 1"/>
+<circle stroke="#170709" stroke-width="3" cx="42" cy="44" r="15" fill="#b98a2c"/>
+<circle cx="42" cy="44" r="11" fill="#e6be55"/>
+<path stroke="#7d5718" stroke-width="2" d="M42 31v26M29 44h26M33 35l18 18m0-18L33 53"/>
+<circle cx="42" cy="44" r="6.5" fill="#170709"/>
+<path fill="#ffffff" d="M45 35h5v5h-5z"/>
+<path fill="#c4121f" d="M22 55c12 7 28 7 40 0-10 10-30 10-40 0z"/>
+<path fill="#c4121f" d="M52.0 57h6v14a3.0 3.0 0 0 1-6 0z"/>
+<path fill="#c4121f" d="M30.5 59h5v5a2.5 2.5 0 0 1-5 0z"/>
+<path fill="#ff7f72" d="M53 62h2v7h-2z"/>
+<path fill="none" stroke="#170709" stroke-width="4" d="M12 29C26 14 58 14 72 29"/>
+</svg>

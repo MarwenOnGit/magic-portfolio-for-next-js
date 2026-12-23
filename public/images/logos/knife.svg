@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" shape-rendering="crispEdges" stroke-linejoin="round">
+<path fill="#8fb3ad" d="M0 0h84v84H0z"/>
+<path fill="#cfe3de" d="M0 0h46L0 46z"/>
+<path fill="#4f7873" d="M84 84H38L84 38z"/>
+<circle cx="42" cy="42" r="37" fill="#0a1514"/>
+<clipPath id="c">
+<circle cx="42" cy="42" r="34.5"/>
+</clipPath>
+<g clip-path="url(#c)">
+<path fill="#8fb3ad" d="M0 0h84v84H0z"/>
+<path fill="#b4d0ca" d="M0 0h52L0 52z"/>
+<path fill="#4f7873" d="M84 50v34H50z"/>
+</g>
+<g transform="translate(42 41) rotate(45)">
+<path stroke="#170709" stroke-width="3" fill="#f1f5f4" d="M-6-8h24c9 0 14 5 17 13-9 4-24 4-41 4z"/>
+<path fill="#c3d0d0" d="M-6-6.5h24c6 0 10 3 13 8H-6z"/>
+<path fill="#8a9c9f" d="M-6-6.5h24l4 1.5v2H-6z"/>
+<path fill="#c4121f" d="M34 4.5C31-2 27-6.5 18-6.5h-3c2 4-5 5-1 8 4 2-5 3-2 6 9 .3 16-.5 22-3z"/>
+<path fill="#df2a30" d="M18-5c6 0 9 2 12 6h-4c-2-3-5-3-8-3z"/>
+<path fill="#a30e1a" d="M12 5.5c8 .3 15-.2 22-1.5-6 3-13 4-22 3.5z"/>
+<path stroke="#170709" stroke-width="3" fill="#e6be55" d="M-11-10h5v20h-5z"/>
+<path stroke="#170709" stroke-width="3" fill="#68301a" d="M-11-7h-19c-6 0-7 16 0 16 5 0 6-3 19-2z"/>
+<path fill="#a35a31" d="M-12-6h-18v4h18z"/>
+<path fill="#e6be55" d="M-20-1h4v4h-4zm-8 0h4v4h-4z"/>
+</g>
+<path fill="#c4121f" d="M44.0 60h6v7a3.0 3.0 0 0 1-6 0z"/>
+<path fill="#c4121f" d="M52.5 65h5v4a2.5 2.5 0 0 1-5 0z"/>
+</svg>

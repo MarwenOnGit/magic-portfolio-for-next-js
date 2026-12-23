@@ -24,14 +24,12 @@ export async function pixelBadge(src: string | undefined, size: number): Promise
 }
 
 async function pixelate(file: string, size: number): Promise<string> {
-  const { data } = await sharp(file)
+  const picture = sharp(file)
     .flatten({ background: "#f4f1e9" })
-    .resize(size, size, { fit: "cover" })
-    .modulate({ saturation: 1.2 })
-    .linear(1.12, -15)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+    .resize(size, size, { fit: "cover" });
+  // photos need stronger colours at this size, drawings already have the right ones
+  if (!file.endsWith(".svg")) picture.modulate({ saturation: 1.2 }).linear(1.12, -15);
+  const data = await picture.ensureAlpha().raw().toBuffer();
 
   // cut the circle by hand: a smooth edge would turn blurry at 3x
   const middle = (size - 1) / 2;
