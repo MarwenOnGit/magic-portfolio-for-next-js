@@ -1,0 +1,106 @@
+.block {
+  position: relative;
+  margin: 24px 0;
+  background: var(--code);
+  color: var(--code-ink);
+
+  // very long output scrolls in place instead of stretching the page
+  pre {
+    max-height: 560px;
+    margin: 0;
+    padding: 18px 22px 20px;
+    overflow: auto;
+    scrollbar-color: #4f7873 transparent;
+    font-family: var(--font-code), ui-monospace, Menlo, Consolas, monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+
+  code {
+    font: inherit;
+  }
+
+  button {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    padding: 5px 12px 7px;
+    border: 0;
+    background: #27403c;
+    color: var(--code-ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    &:hover {
+      background: var(--blood);
+      color: #fff;
+    }
+  }
+
+  &:hover button,
+  button:focus-visible {
+    opacity: 1;
+  }
+
+  // no hover on touch screens: keep the button there, and the code clear of it
+  @media (hover: none) {
+    button {
+      opacity: 1;
+    }
+
+    pre {
+      padding-top: 46px;
+    }
+  }
+
+  // ---- syntax colours, the same by day and by night ----
+
+  :global(.token) {
+    &:global(.comment),
+    &:global(.prolog),
+    &:global(.doctype),
+    &:global(.shebang) {
+      color: #8aa8a2;
+    }
+
+    &:global(.string),
+    &:global(.char),
+    &:global(.attr-value),
+    &:global(.regex),
+    &:global(.url) {
+      color: #f0d9a0;
+    }
+
+    &:global(.keyword),
+    &:global(.function),
+    &:global(.builtin),
+    &:global(.tag),
+    &:global(.atrule),
+    &:global(.important),
+    &:global(.deleted) {
+      color: #ff9d90;
+    }
+
+    &:global(.number),
+    &:global(.boolean),
+    &:global(.constant),
+    &:global(.variable),
+    &:global(.attr-name),
+    &:global(.property),
+    &:global(.class-name),
+    &:global(.inserted) {
+      color: #8fd6c6;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .block pre {
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,108 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 0 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-top: 3px solid var(--line);
+}
+
+.row.row {
+  display: flex;
+  gap: 28px;
+  height: 100%;
+  padding: 24px 0 26px;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+  }
+}
+
+.slide,
+.badge {
+  transition: transform 0.15s steps(4);
+}
+
+.row:hover .slide,
+.row:hover .badge,
+.row:focus-visible .slide,
+.row:focus-visible .badge {
+  transform: translateY(-12px);
+}
+
+.row:hover .title {
+  color: var(--red);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+// a word too long for a phone makes the title smaller
+.title {
+  --size: 34px;
+  font-size: clamp(20px, 99cqw / var(--word), var(--size));
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.name {
+  --size: 48px;
+  line-height: 0.9;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.label {
+  color: var(--red);
+}
+
+// Long summaries stop after a few lines; the post has the rest.
+.summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .row.row {
+    gap: 20px;
+  }
+
+  .name {
+    --size: 40px;
+  }
+
+  .title:not(.name) {
+    --size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .badge {
+    transition: none;
+  }
+}

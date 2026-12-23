@@ -1,46 +1,42 @@
-import { Column, Meta, Schema } from "@once-ui-system/core";
-import { SectionHead } from "@/components/SectionHead";
-import { baseURL, about, person, work } from "@/resources";
-import { Projects } from "@/components/work/Projects";
-import { getPosts } from "@/utils/utils";
+import { Meta, Schema } from "@once-ui-system/core";
+import { PageHead } from "@/components/PageHead";
+import { PostList } from "@/components/PostList";
+import { PostRow } from "@/components/PostRow";
+import { about, baseURL, person, work } from "@/resources";
+import { getNotes } from "@/utils/posts";
 
-export async function generateMetadata() {
+export function generateMetadata() {
   return Meta.generate({
     title: work.title,
     description: work.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
+    baseURL,
+    image: "/og/work.png",
     path: work.path,
   });
 }
 
-export default async function Work() {
-  const allProjects = getPosts(["src", "app", "work", "projects"]);
-
+export default function Notes() {
   return (
-    <Column maxWidth="l" paddingTop="32">
+    <>
       <Schema
         as="webPage"
         baseURL={baseURL}
         path={work.path}
         title={work.title}
         description={work.description}
-        image={`/api/og/generate?title=${encodeURIComponent(work.title)}`}
+        image="/og/work.png"
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <SectionHead
-        as="h1"
-        index="02"
-        kicker="Evidence locker"
-        title={work.label}
-        count={allProjects.length}
-        unit="exhibits"
-      />
-      <Projects />
-    </Column>
+      <PageHead title={work.label} intro={work.intro} />
+      <PostList>
+        {getNotes().map((post) => (
+          <PostRow key={post.slug} post={post} section="/work" />
+        ))}
+      </PostList>
+    </>
   );
 }

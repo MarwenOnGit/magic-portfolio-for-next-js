@@ -4,17 +4,20 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 
-import {
-  Background,
-  Column,
-  Flex,
-  Meta,
-  opacity,
-  RevealFx,
-  SpacingToken,
-} from "@once-ui-system/core";
+import { Column, Flex, Meta } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
-import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
+import { baseURL, colors, fonts, style, dataStyle, home } from "@/resources";
+
+// theme.config.ts -> CSS variables. The first rule covers visitors without JavaScript.
+const variables = (set: Record<string, string>) =>
+  Object.entries(set)
+    .map(([name, value]) => `--${name}:${value}`)
+    .join(";");
+const themeCss = [
+  `:root{${variables({ ...colors.always, ...(style.theme === "light" ? colors.day : colors.night) })}}`,
+  `:root[data-theme="light"]{${variables(colors.day)}}`,
+  `:root[data-theme="dark"]{${variables(colors.night)}}`,
+].join("");
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -22,7 +25,7 @@ export async function generateMetadata() {
     description: home.description,
     baseURL: baseURL,
     path: home.path,
-    image: home.image,
+    image: "/og/home.png",
   });
 }
 
@@ -45,6 +48,7 @@ export default async function RootLayout({
       )}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: themeCss }} />
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{
@@ -81,7 +85,11 @@ export default async function RootLayout({
                     return themeValue;
                   };
                   
-                  // Apply saved theme (fall back to the configured default, not raw system pref)
+                  // First visit: save the default. Once UI only trusts the saved value and
+                  // would otherwise switch to the system's theme as soon as it loads.
+                  if (!localStorage.getItem('data-theme') && defaultTheme !== 'system') {
+                    localStorage.setItem('data-theme', defaultTheme);
+                  }
                   const savedTheme = localStorage.getItem('data-theme') || defaultTheme;
                   const resolvedTheme = resolveTheme(savedTheme);
                   root.setAttribute('data-theme', resolvedTheme);
@@ -113,54 +121,10 @@ export default async function RootLayout({
           padding="0"
           horizontal="center"
         >
-          <RevealFx fill position="absolute">
-            <Background
-              mask={{
-                x: effects.mask.x,
-                y: effects.mask.y,
-                radius: effects.mask.radius,
-                cursor: effects.mask.cursor,
-              }}
-              gradient={{
-                display: effects.gradient.display,
-                opacity: effects.gradient.opacity as opacity,
-                x: effects.gradient.x,
-                y: effects.gradient.y,
-                width: effects.gradient.width,
-                height: effects.gradient.height,
-                tilt: effects.gradient.tilt,
-                colorStart: effects.gradient.colorStart,
-                colorEnd: effects.gradient.colorEnd,
-              }}
-              dots={{
-                display: effects.dots.display,
-                opacity: effects.dots.opacity as opacity,
-                size: effects.dots.size as SpacingToken,
-                color: effects.dots.color,
-              }}
-              grid={{
-                display: effects.grid.display,
-                opacity: effects.grid.opacity as opacity,
-                color: effects.grid.color,
-                width: effects.grid.width,
-                height: effects.grid.height,
-              }}
-              lines={{
-                display: effects.lines.display,
-                opacity: effects.lines.opacity as opacity,
-                size: effects.lines.size as SpacingToken,
-                thickness: effects.lines.thickness,
-                angle: effects.lines.angle,
-                color: effects.lines.color,
-              }}
-            />
-          </RevealFx>
           <Header />
-          <Flex zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
-            <Flex horizontal="center" fillWidth minHeight="0">
-              <RouteGuard>{children}</RouteGuard>
-            </Flex>
-          </Flex>
+          <main className="page">
+            <RouteGuard>{children}</RouteGuard>
+          </main>
           <Footer />
         </Column>
       </Providers>

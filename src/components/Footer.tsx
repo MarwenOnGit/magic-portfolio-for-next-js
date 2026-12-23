@@ -1,40 +1,28 @@
-import { IconButton, SmartLink } from "@once-ui-system/core";
-import { person, social } from "@/resources";
+import { home, person, social } from "@/resources";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <p className={styles.eof}>
-          End of file <span className={styles.slash}>—</span> {person.name}
-        </p>
-        <div className={styles.row}>
-          <span className="dossier-label">
-            © {currentYear} {person.name}
+      <div className={styles.blood}>
+        <div className={styles.inner}>
+          <p className={`pixel ${styles.signoff}`}>{home.signoff}</p>
+          <ul className={`pixel ${styles.social}`}>
+            {social
+              .filter((item) => item.link)
+              .map((item) => (
+                <li key={item.name}>
+                  <a href={item.link}>{item.name}</a>
+                </li>
+              ))}
+          </ul>
+          <p className={styles.small}>
+            © {new Date().getFullYear()} {person.name}
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
-            {" / "}Built with <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
-          </span>
-          <div className={styles.social}>
-            {social.map(
-              (item) =>
-                item.link && (
-                  <IconButton
-                    key={item.name}
-                    href={item.link}
-                    icon={item.icon}
-                    tooltip={item.name}
-                    size="s"
-                    variant="ghost"
-                  />
-                ),
-            )}
-          </div>
+            {" / "}Built with <a href="https://once-ui.com/products/magic-portfolio">Once UI</a>
+          </p>
         </div>
       </div>
-      <div className={styles.mobileSpacer} />
     </footer>
   );
 };

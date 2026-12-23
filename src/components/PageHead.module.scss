@@ -1,0 +1,15 @@
+.head {
+  padding: 40px 0 36px;
+
+  h1 {
+    margin-bottom: 14px;
+    font-size: clamp(72px, 12vw, 120px);
+    line-height: 0.85;
+  }
+
+  p {
+    max-width: 640px;
+    font-size: 21px;
+    color: var(--muted);
+  }
+}

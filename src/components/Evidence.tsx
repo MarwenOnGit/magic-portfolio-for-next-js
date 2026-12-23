@@ -1,14 +1,10 @@
-import { getImageSize } from "@/utils/imageSize";
+import { getImageSize, publicPath } from "@/utils/imageSize";
 import { ZoomImage } from "./ZoomImage";
 import styles from "./Evidence.module.scss";
 
 interface EvidenceProps {
-  src: string;
+  src?: string;
   alt?: string;
-  /** replaces the alt-derived caption */
-  caption?: string;
-  /** count this figure in the article's "Fig. 01, 02…" sequence */
-  numbered?: boolean;
   priority?: boolean;
 }
 
@@ -16,15 +12,17 @@ interface EvidenceProps {
 // caption worth printing.
 const junkAlt = /^(image(\.\w+)?|pasted image.*|.*\.(png|jpe?g|webp|gif))$/i;
 
-// A screenshot filed as evidence: shown at its real size (never upscaled or
-// cropped), mounted on the page with a typed caption, click to enlarge.
-export function Evidence({ src, alt = "", caption, numbered = true, priority }: EvidenceProps) {
-  const size = getImageSize(src);
-  const text = caption ?? (alt && !junkAlt.test(alt.trim()) ? alt : "");
+// A picture in a post: shown at its real size (never upscaled or cropped), with
+// its alt text as the caption, click to enlarge.
+export async function Evidence({ src: typed, alt = "", priority }: EvidenceProps) {
+  if (!typed) return null;
+  const src = publicPath(typed);
+  const size = await getImageSize(src);
+  const caption = junkAlt.test(alt.trim()) ? "" : alt;
 
   return (
     <figure
-      className={`${styles.figure} ${size ? styles.sized : ""} ${numbered ? styles.numbered : ""}`}
+      className={`${styles.figure} ${size ? styles.sized : ""}`}
       // known size: reserve the exact box up front (no layout jump on load)
       style={
         size
@@ -32,10 +30,8 @@ export function Evidence({ src, alt = "", caption, numbered = true, priority }: 
           : undefined
       }
     >
-      <span className={styles.mount}>
-        <ZoomImage src={src} alt={alt} size={size} priority={priority} caption={text} />
-      </span>
-      <figcaption className={`dossier-label ${styles.caption}`}>{text}</figcaption>
+      <ZoomImage src={src} alt={caption} size={size} priority={priority} />
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

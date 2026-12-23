@@ -79,35 +79,23 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   }
 
   if (isPasswordRequired && checkingAuth) {
-    return (
-      <div className={styles.gate}>
-        <span className="dossier-label">
-          <span className="status-dot" /> Verifying clearance…
-        </span>
-      </div>
-    );
+    return <p className={styles.gate}>Checking…</p>;
   }
 
   if (isPasswordRequired && !isAuthenticated) {
     return (
       <form className={styles.gate} onSubmit={handlePasswordSubmit}>
-        <span className="dossier-label">
-          Access level: <strong className="dossier-signal">Restricted</strong>
-        </span>
-        <h1 className={`dossier-title ${styles.title}`}>Classified</h1>
-        <span className={`stamp ${styles.stamp}`}>Clearance required</span>
-        <p className="dossier-label">This file is password protected.</p>
-        <div className={styles.field}>
-          <PasswordInput
-            id="password"
-            label="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            errorMessage={error}
-          />
-        </div>
-        <button type="submit" className={styles.submit}>
-          Unseal file →
+        <h1>Locked</h1>
+        <p>You need a password for this page.</p>
+        <PasswordInput
+          id="password"
+          label="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          errorMessage={error}
+        />
+        <button type="submit" className="btn">
+          Open
         </button>
       </form>
     );

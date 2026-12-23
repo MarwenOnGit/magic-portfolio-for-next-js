@@ -1,0 +1,41 @@
+---
+title: "{{title}} Writeup"
+publishedAt: "{{today}}"
+summary: ""                 # one or two sentences, for the list, search engines and link previews
+tag: "HackTheBox"           # the platform; each one gets its own filter button
+badge: "/images/projects/{{slug}}/badge.png"   # the machine's logo; until the file is there, a letter stands in
+difficulty: "Medium"        # Easy, Medium, Hard, Insane or Pro Lab: decides how much blood is on the slide
+os: "Linux"
+rank:                       # 161 if you were the 161st person to solve it
+rooted: "{{today}}"         # the day you solved it
+xp:                         # or points:
+---
+
+{/* Comments like this one never show up on the site. Leave out what you don't need:
+    an empty line at the top of this file simply isn't shown. */}
+
+What is this machine about, in two or three sentences?
+
+## Attack chain
+
+1. **Recon**: what you found first.
+2. **Foothold**: how you got in.
+3. **User**: how you became a user.
+4. **Root**: how you finished it.
+
+## Recon
+
+{/* Pictures go in public/images/projects/{{slug}}/. The text in the brackets is the caption:
+    ![The login page](/images/projects/{{slug}}/login.png) */}
+
+```bash
+nmap -sC -sV 10.129.0.1
+```
+
+## Foothold
+
+## User
+
+## Root
+
+## What I learned

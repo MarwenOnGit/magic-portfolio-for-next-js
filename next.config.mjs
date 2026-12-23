@@ -9,6 +9,11 @@ const withMDX = mdx({
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
+  // loads its languages by file name, which only works outside the bundle
+  serverExternalPackages: ["prismjs"],
+  // Every page is built ahead, so the server needs no pictures. Without this each of its
+  // functions gets a copy of /public, and hosts refuse them once they grow past 250 MB.
+  outputFileTracingExcludes: { "/**": ["./public/**/*"] },
   images: {
     remotePatterns: [
       {
@@ -20,7 +25,7 @@ const nextConfig = {
         protocol: "https",
         hostname: "academy.hackthebox.com",
         pathname: "**",
-      }
+      },
     ],
   },
   sassOptions: {
