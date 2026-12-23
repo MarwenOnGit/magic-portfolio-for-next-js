@@ -27,7 +27,8 @@ export function firstTag(tag?: string | string[]): string | undefined {
 
 /** What a post's badge shows when it has no picture. A tool goes by its own name. */
 export function letterOf({ metadata }: Post): string {
-  return (metadata.tool ?? metadata.title).charAt(0).toUpperCase();
+  const name = metadata.tool ?? metadata.title;
+  return (name.match(/[\p{L}\p{N}]/u) ?? [...name])[0].toUpperCase();
 }
 
 /** Minutes to read prose, ignoring fenced code (tool output isn't "read"). */
@@ -39,8 +40,8 @@ export function readingMinutes(mdx: string): number {
 
 /** What a writeup's label says, in which ink, and how big its drop is. */
 export function slideOf({ metadata }: Post) {
-  const text = metadata.difficulty ?? firstTag(metadata.tag) ?? "";
-  // "hard" is fine too
-  const known = Object.keys(difficulties).find((d) => d.toLowerCase() === text.toLowerCase());
-  return known ? { label: known, ...difficulties[known] } : { label: text, ...otherDifficulty };
+  const { difficulty, tag } = metadata;
+  return difficulty
+    ? { label: difficulty, ...difficulties[difficulty] }
+    : { label: firstTag(tag) ?? "", ...otherDifficulty };
 }

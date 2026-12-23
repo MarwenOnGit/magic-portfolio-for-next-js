@@ -1,6 +1,10 @@
+import { publicPath } from "@/utils/imageSize";
 import { getPosts } from "@/utils/utils";
 import { baseURL, blog, person } from "@/resources";
 import { NextResponse } from "next/server";
+
+const xml = (text: string) => text.replace(/[<>&]/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const address = (picture: string) => xml(new URL(publicPath(picture), baseURL).href);
 
 export async function GET() {
   const posts = getPosts(["src", "app", "blog", "posts"]);
@@ -31,13 +35,13 @@ export async function GET() {
       .map(
         (post) => `
     <item>
-      <title>${post.metadata.title}</title>
+      <title>${xml(post.metadata.title)}</title>
       <link>${baseURL}/blog/${post.slug}</link>
       <guid>${baseURL}/blog/${post.slug}</guid>
       <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
-      <description><![CDATA[${post.metadata.summary}]]></description>
-      <enclosure url="${baseURL}${post.metadata.image || `/og/blog/${post.slug}.png`}" type="image/${/\.jpe?g$/.test(post.metadata.image ?? "") ? "jpeg" : "png"}" />
-      ${post.metadata.tag ? `<category>${post.metadata.tag}</category>` : ""}
+      <description>${xml(post.metadata.summary)}</description>
+      <enclosure url="${address(post.metadata.image ?? `/og/blog/${post.slug}.png`)}" type="image/${/\.jpe?g$/.test(post.metadata.image ?? "") ? "jpeg" : "png"}" />
+      ${post.metadata.tag.map((tag) => `<category>${xml(tag)}</category>`).join("")}
       <author>${person.email || "noreply@example.com"} (${person.name})</author>
     </item>`,
       )

@@ -21,10 +21,17 @@ const widths: [string, number][] = [
 export function textWidth(text: string): number {
   let em = 0;
   for (const letter of text) {
-    const pixels = widths.find(([letters]) => letters.includes(letter))?.[1] ?? 8;
+    // emoji and symbols aren't in the font, other fonts draw them up to three times as wide
+    const other = letter < "\u2190" ? 8 : 24;
+    const pixels = widths.find(([letters]) => letters.includes(letter))?.[1] ?? other;
     em += (pixels * 3) / 56 + 0.01; // 0.01 is the letter spacing in custom.css
   }
   return em;
+}
+
+/** Width in em of a title's longest word: the title can't get narrower than that. */
+export function wordWidth(title: string): number {
+  return Math.max(...title.split(/\s+/).map(textWidth));
 }
 
 /**
@@ -33,7 +40,7 @@ export function textWidth(text: string): number {
  */
 export function titleWidth(title: string): number {
   if (title.length <= 14) return textWidth(title);
-  return Math.max(...title.split(/\s+/).map(textWidth), textWidth(title) / 2.4);
+  return Math.max(wordWidth(title), textWidth(title) / 2.4);
 }
 
 /** The largest font size, up to 150px, at which a title fits a box of this size. */

@@ -42,18 +42,23 @@
 .text {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 10px;
   min-width: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
 }
 
+// a word too long for a phone makes the title smaller
 .title {
-  font-size: 34px;
+  --size: 34px;
+  font-size: clamp(20px, 99cqw / var(--word), var(--size));
   line-height: 1;
   text-wrap: balance;
 }
 
 .name {
-  font-size: 48px;
+  --size: 48px;
   line-height: 0.9;
 }
 
@@ -87,11 +92,11 @@
   }
 
   .name {
-    font-size: 40px;
+    --size: 40px;
   }
 
   .title:not(.name) {
-    font-size: 30px;
+    --size: 30px;
   }
 }
 

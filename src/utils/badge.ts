@@ -1,6 +1,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { publicPath } from "./imageSize";
 
 const cache = new Map<string, Promise<string>>();
 
@@ -11,20 +12,21 @@ const cache = new Map<string, Promise<string>>();
  */
 export async function pixelBadge(src: string | undefined, size: number): Promise<string | null> {
   if (!src) return null;
-  const file = path.join(process.cwd(), "public", decodeURIComponent(src));
   try {
+    const file = path.join(process.cwd(), "public", decodeURIComponent(publicPath(src)));
     // the time is part of the key, so a new logo shows up without a restart
     const key = `${file}@${size}@${(await stat(file)).mtimeMs}`;
     if (!cache.has(key)) cache.set(key, pixelate(file, size));
     return await (cache.get(key) as Promise<string>);
   } catch {
-    console.warn(`No badge at public${src}: using a letter instead.`);
+    console.warn(`No badge at public${publicPath(src)}: using a letter instead.`);
     return null;
   }
 }
 
 async function pixelate(file: string, size: number): Promise<string> {
   const picture = sharp(file)
+    .rotate() // phones store photos sideways, this turns them
     .flatten({ background: "#f4f1e9" })
     .resize(size, size, { fit: "cover" });
   // photos need stronger colours at this size, drawings already have the right ones

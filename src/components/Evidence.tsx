@@ -1,4 +1,4 @@
-import { getImageSize } from "@/utils/imageSize";
+import { getImageSize, publicPath } from "@/utils/imageSize";
 import { ZoomImage } from "./ZoomImage";
 import styles from "./Evidence.module.scss";
 
@@ -14,9 +14,10 @@ const junkAlt = /^(image(\.\w+)?|pasted image.*|.*\.(png|jpe?g|webp|gif))$/i;
 
 // A picture in a post: shown at its real size (never upscaled or cropped), with
 // its alt text as the caption, click to enlarge.
-export function Evidence({ src, alt = "", priority }: EvidenceProps) {
-  if (!src) return null;
-  const size = getImageSize(src);
+export async function Evidence({ src: typed, alt = "", priority }: EvidenceProps) {
+  if (!typed) return null;
+  const src = publicPath(typed);
+  const size = await getImageSize(src);
   const caption = junkAlt.test(alt.trim()) ? "" : alt;
 
   return (

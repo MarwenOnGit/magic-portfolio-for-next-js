@@ -18,6 +18,7 @@ if (!folders[kind] || !slug) {
 function pickLogo() {
   const logos = readdirSync(new URL("../public/images/logos", import.meta.url));
   const notes = readdirSync(folders.note)
+    .filter((name) => name.endsWith(".mdx"))
     .map((name) => readFileSync(`${folders.note}/${name}`, "utf8"))
     .join("\n");
   const unused = logos.filter((logo) => !notes.includes(`/images/logos/${logo}`));

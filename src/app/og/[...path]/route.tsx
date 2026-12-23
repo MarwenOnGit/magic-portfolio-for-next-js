@@ -86,11 +86,21 @@ async function loadFont(): Promise<ArrayBuffer | null> {
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  const card = allCards()[(await params).path.join("/")];
+  const cards = allCards();
+  const card = cards[(await params).path.join("/")];
   if (!card) return new Response("Not found", { status: 404 });
+  try {
+    return await draw(card);
+  } catch (error) {
+    // some scripts, such as Arabic, are too much for the library
+    console.warn(`Share cards: can't draw "${card.title}", using the home page's.`, error);
+    return draw(cards["home.png"]);
+  }
+}
 
+async function draw(card: Card): Promise<Response> {
   font ??= loadFont();
-  const [image, badge, disc, pixelFont] = await Promise.all([
+  const [slide, badge, disc, pixelFont] = await Promise.all([
     background(card.drop),
     pixelBadge(card.badge, 84),
     dataUri(sharp(art("disc-84"))),
@@ -101,13 +111,13 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   // the plain font is wider
   const size = fitTitle(card.title, room, 290 - 44 * lineRows) * (pixelFont ? 1 : 0.7);
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div
       style={{
         display: "flex",
         width: "100%",
         height: "100%",
-        backgroundImage: `url(${image})`,
+        backgroundImage: `url(${slide})`,
         color: colors.always["slide-ink"],
         fontFamily: "Pixel",
       }}
@@ -175,4 +185,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
       fonts: pixelFont ? [{ name: "Pixel", data: pixelFont, style: "normal" }] : undefined,
     },
   );
+  // it is only drawn when somebody reads it, so read it here, where problems get caught
+  return new Response(await image.arrayBuffer(), { headers: image.headers });
 }

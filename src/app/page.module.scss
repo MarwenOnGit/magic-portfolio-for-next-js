@@ -141,7 +141,9 @@
 
   :global(.pixel) {
     flex: 0 0 116px;
+    max-width: 100%;
     font-size: 32px;
+    overflow-wrap: break-word;
     line-height: 1.1;
     color: var(--red);
   }

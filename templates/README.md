@@ -22,8 +22,26 @@ card, the sitemap and the RSS feed are made from those lines. The home page show
 - Code blocks with a language (` ```bash `, ` ```python `, ` ```powershell `...) get colours,
   without one they stay plain. Every block has a copy button and scrolls when it's too wide.
 - Numbered lists look like steps.
-- `<` and `{` mean something in .mdx files. Inside code they're fine, in normal text write
-  `\<` and `\{`.
+- Payloads and placeholders: `<target-ip>`, `{{7*7}}` and `<script>` show up the way you typed
+  them. Nothing in a post ever runs.
+- A few tags keep their meaning, as long as they have no attributes: `<br>`, `<kbd>`, `<sub>`,
+  `<sup>`, `<details>` with `<summary>`, `<table>` (colspan and rowspan are fine) and `<aside>`,
+  a box for side remarks.
+- `<!-- comments -->` and `{/* comments */}` stay private. Put one in backticks if readers should
+  see it.
+- Pictures in any size, saved in the folder the command names. Don't link to pictures on other
+  sites: they disappear one day, and some in the older notes already have.
+
+## Before you push
+
+`npm run build` builds the site the way Vercel does. If a post has a mistake, it stops and tells
+you where:
+
+    src/app/blog/posts/lame.mdx
+      difficulty is "Meduim", it has to be one of Easy, Medium, Pro Lab, Hard, Insane
+
+A missing picture stops it too. If you push without trying it, Vercel runs into the same message
+and visitors keep seeing the old version until it's fixed.
 
 ## Logos for notes
 

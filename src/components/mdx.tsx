@@ -3,7 +3,12 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import type React from "react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Evidence } from "@/components/Evidence";
-import { type Heading as ContentsEntry, rehypeArticle, remarkTables } from "@/utils/mdxPlugins";
+import {
+  type Heading as ContentsEntry,
+  plainMarkdown,
+  rehypeArticle,
+  remarkTables,
+} from "@/utils/mdxPlugins";
 
 import {
   Accordion,
@@ -51,12 +56,8 @@ function OrderedList({ start = 1, children }: React.OlHTMLAttributes<HTMLOListEl
   );
 }
 
-const components = {
-  a: CustomLink,
-  img: Evidence,
-  pre: Pre,
-  ol: OrderedList,
-  // Once UI components that can be used directly in an .mdx file
+// Once UI components that can be used directly in an .mdx file
+const onceUi = {
   Accordion,
   AccordionGroup,
   Button,
@@ -73,11 +74,13 @@ const components = {
   Text,
 };
 
+const components = { a: CustomLink, img: Evidence, pre: Pre, ol: OrderedList, ...onceUi };
+
 /** Turns a post into its article and the entries for its contents list. */
 export async function renderPost(source: string) {
   const contents: ContentsEntry[] = [];
   const { content } = await compileMDX({
-    source,
+    source: plainMarkdown(source, Object.keys(onceUi)),
     components: components as never,
     options: {
       mdxOptions: {
