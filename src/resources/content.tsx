@@ -64,7 +64,7 @@ const home: Home = {
     ],
   },
   // The list fills itself from notes that have `tool:` in their frontmatter.
-  tools: { label: "Tools", title: "Tools I built" },
+  tools: { title: "Tools I built" },
   // In the blood at the bottom of every page, next to the social links.
   signoff: "Need something broken into?",
 };
