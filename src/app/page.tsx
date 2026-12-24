@@ -79,7 +79,7 @@ export default function Home() {
           </ol>
         </section>
         {tools.length > 0 && (
-          <section id="tools">
+          <section>
             <h2>{home.tools.title}</h2>
             <ul className={styles.tools}>
               {tools.map(({ slug, metadata }) => (

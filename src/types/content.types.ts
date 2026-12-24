@@ -94,8 +94,8 @@ export interface Home extends BasePageConfig {
   legend: React.ReactNode;
   /** Numbered house rules */
   code: { title: string; rules: string[] };
-  /** `label` is the menu entry; the list comes from notes with `tool:` in their frontmatter */
-  tools: { label: string; title: string };
+  /** The list comes from notes with `tool:` in their frontmatter */
+  tools: { title: string };
   /** Big line in the footer, next to the social links */
   signoff: string;
 }

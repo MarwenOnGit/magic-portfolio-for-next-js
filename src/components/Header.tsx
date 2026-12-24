@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { about, blog, display, gallery, home, person, routes, work } from "@/resources";
+import { about, blog, display, gallery, person, routes, work } from "@/resources";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
 // Menu entries in display order; each needs its page switched on in `routes`.
 const navItems = [
-  { href: "/blog", page: "/blog", label: blog.label },
-  { href: "/#tools", page: "/work", label: home.tools.label },
-  { href: "/work", page: "/work", label: work.label },
-  { href: "/gallery", page: "/gallery", label: gallery.label },
-  { href: "/about", page: "/about", label: about.label },
+  { href: "/blog", label: blog.label },
+  { href: "/work", label: work.label },
+  { href: "/gallery", label: gallery.label },
+  { href: "/about", label: about.label },
 ] as const;
 
 export const Header = () => {
@@ -31,8 +30,8 @@ export const Header = () => {
       )}
       <nav aria-label="Main">
         {navItems.map(
-          ({ href, page, label }) =>
-            routes[page] && (
+          ({ href, label }) =>
+            routes[href] && (
               <Link
                 key={href}
                 href={href}
